@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+
+# Compilación
+dist/
+.next/
+build/
+
+# Variables locales
+.env
+.env.*
+!.env.example
+
+# Metadatos locales de Vercel
+.vercel/
+
+# Sistema / editor
+.DS_Store
