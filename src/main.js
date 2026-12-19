@@ -1,3 +1,7 @@
+import { initContactForm } from './contact-form.js';
+
+initContactForm();
+
 const THEME_KEY = 'otace-theme';
 const root = document.documentElement;
 

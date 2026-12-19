@@ -236,3 +236,116 @@ details.otace-details[open] > div > ul > li {
     transform: none !important;
   }
 }
+
+/* ---------- Contact form ---------- */
+.form-label {
+  font-family: "Inter Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #161a30;
+}
+
+.dark .form-label {
+  color: #f3f4f6;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid #d5d8e6;
+  border-radius: 10px;
+  background-color: #f7f8fc;
+  color: #161a30;
+  font-family: "Inter Variable", sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.dark .form-control {
+  border-color: #2d354c;
+  background-color: #111730;
+  color: #f3f4f6;
+}
+
+.form-control::placeholder {
+  color: #727690;
+  opacity: 1;
+}
+
+.dark .form-control::placeholder {
+  color: #8b95a5;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #3c3b6e;
+  box-shadow: 0 0 0 3px rgba(60, 59, 110, 0.16);
+  background-color: #ffffff;
+}
+
+.dark .form-control:focus {
+  border-color: #e8ecf2;
+  box-shadow: 0 0 0 3px rgba(232, 236, 242, 0.14);
+  background-color: #171f3d;
+}
+
+textarea.form-control {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.form-checkbox {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: #3c3b6e;
+}
+
+.dark .form-checkbox {
+  accent-color: #e8ecf2;
+}
+
+.form-status {
+  min-height: 24px;
+  margin: 0;
+  font-family: "Inter Variable", sans-serif;
+  font-size: 14px;
+  line-height: 21px;
+  color: #42455d;
+}
+
+.dark .form-status {
+  color: #b8c0cc;
+}
+
+.form-status[data-state="success"] {
+  color: #3c3b6e;
+  font-weight: 600;
+}
+
+.dark .form-status[data-state="success"] {
+  color: #f3f4f6;
+}
+
+.form-status[data-state="error"] {
+  color: #b22234;
+  font-weight: 600;
+}
+
+.dark .form-status[data-state="error"] {
+  color: #ff6b78;
+}
+
+/* Honeypot: present for bots, removed from visual and assistive reading */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

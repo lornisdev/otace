@@ -4,13 +4,21 @@ Sitio web de **OTACE CA**, empresa venezolana de formación y desarrollo de capa
 
 ![Vista previa del sitio de OTACE CA](docs/preview-light.png)
 
+![Formulario de contacto](docs/contact-form-light.png)
+
+## Vista pública
+
+- GitHub Pages: <https://lornisdev.github.io/otace/> (despliegue automático al hacer push a `main`).
+- Vercel: el repositorio ya incluye `vercel.json`; queda pendiente conectar el proyecto cuando haya sesión válida en Vercel.
+
 ## Stack
 
 - [Vite](https://vite.dev/) 8
 - [Tailwind CSS](https://tailwindcss.com/) 3.4
 - JavaScript vanilla
+- Supabase para persistir consultas (tabla `contact_leads` con RLS)
 - Fuentes **Manrope** e **Inter** autoalojadas con Fontsource
-- Sin backend: los canales de contacto son enlaces directos
+- Supabase como backend del formulario; los canales directos siguen siendo enlaces sin intermediarios
 
 ## Desarrollo
 
@@ -46,7 +54,10 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 │       └── team/              # Retratos del equipo
 ├── src/
 │   ├── main.js                # Tema, menú, acordeón, navegación y radar
+│   ├── contact-form.js        # Envío de consultas a Supabase
+│   ├── supabase.js            # Cliente de Supabase
 │   └── style.css              # Tailwind, fuentes y estilos propios
+├── supabase/migrations/       # Esquema y políticas RLS de contact_leads
 ├── docs/                      # Capturas de referencia
 ├── DESIGN_SYSTEM.md           # Lenguaje visual del export de Stitch
 ├── tailwind.config.js
@@ -59,7 +70,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Quiénes somos:** presentación de OTACE CA y perfiles de Ing. Lornis Hervilla e Ing. Enrique Rivero.
 - **Filosofía de trabajo:** banda oscura con el Modelo Excelencia 360 y seis acordeones.
 - **Catálogo:** 10 charlas y 18 formaciones, agrupadas en tres categorías.
-- **Contáctanos:** WhatsApp, Telegram, correo y llamadas directas.
+- **Contáctanos:** WhatsApp, Telegram, correo, llamadas directas y formulario de contacto persistido en Supabase.
 
 ## Comportamiento
 
@@ -69,7 +80,30 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Navegación:** enlace activo según la sección visible, menú móvil accesible y enlace para saltar al contenido.
 - **Responsive:** una columna en móvil, dos columnas en perfiles desde `md`, y layout completo desde `lg`.
 - **Accesibilidad:** foco visible, contraste alto, textos alternativos, ARIA en el radar y el menú, y respeto a `prefers-reduced-motion`.
+- **Formulario:** valida en cliente, guarda la consulta en `contact_leads` y no permite lecturas públicas. Si faltan las variables de Supabase, muestra un aviso y deriva a WhatsApp.
 - **Rendimiento:** Tailwind compilado, fuentes locales y sin dependencias de CDN.
+
+## Supabase
+
+El formulario de contacto inserta consultas en `public.contact_leads`. La tabla y sus políticas están en `supabase/migrations/20261219000000_contact_leads.sql`.
+
+- RLS habilitado.
+- La clave pública solo tiene permiso de inserción sobre las columnas del formulario.
+- No hay permiso público de lectura, actualización ni borrado.
+- Para revisar las consultas, usa el **Table Editor** o el **SQL Editor** de Supabase con una cuenta administradora.
+
+### Activación
+
+1. Ejecuta el contenido de `supabase/migrations/20261219000000_contact_leads.sql` en el SQL Editor del proyecto `pclntvdmqotqjhiwjpnm`.
+2. En local, crea `.env.local` a partir de `.env.example` y completa la publishable key (`sb_publishable_…`).
+3. En Vercel, define estas variables de entorno para Production y Preview:
+
+```text
+VITE_SUPABASE_URL=https://pclntvdmqotqjhiwjpnm.supabase.co
+VITE_SUPABASE_ANON_KEY=<publishable key del proyecto>
+```
+
+Nunca uses la `service_role` / secret key en variables `VITE_*` ni en el navegador.
 
 ## Datos pendientes antes de publicar
 

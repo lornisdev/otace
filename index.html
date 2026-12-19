@@ -402,7 +402,7 @@
 </div>
 </div>
 <div class="pt-gutter-sm">
-<a class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="#contactanos">
+<a class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="#formulario">
 <span data-design-text-token="label-lg">Solicitar información</span>
 </a>
 </div>
@@ -490,7 +490,87 @@
 </footer>
 </article>
 </div>
-</div>
+      <!-- Formulario de contacto -->
+      <div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-xl" id="formulario">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent">Formulario</p>
+            <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary text-balance" id="lead-form-title">Déjanos un mensaje</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Si prefieres que te contactemos, cuéntanos qué necesita tu equipo o tu organización. Te responderemos por correo o teléfono.
+            </p>
+            <p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Usamos estos datos solo para responder tu consulta.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="lead-form-fallback" hidden>
+              El formulario estará disponible pronto. Mientras tanto, escríbenos por
+              <a class="font-semibold text-light-primary dark:text-dark-primary underline underline-offset-4" href="https://wa.me/584166116629?text=Hola%20OTACE%20CA%2C%20quisiera%20conversar%20sobre%20formaci%C3%B3n%20para%20mi%20equipo." target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+            </p>
+
+            <form class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md" id="lead-form" aria-labelledby="lead-form-title">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label class="form-label" for="lead-name">Nombre y apellido *</label>
+                  <input class="form-control" id="lead-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120" placeholder="Tu nombre">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label class="form-label" for="lead-organization">Organización</label>
+                  <input class="form-control" id="lead-organization" name="organization" type="text" autocomplete="organization" maxlength="160" placeholder="Opcional">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label class="form-label" for="lead-email">Correo electrónico *</label>
+                  <input class="form-control" id="lead-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nombre@empresa.com">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label class="form-label" for="lead-phone">Teléfono / WhatsApp</label>
+                  <input class="form-control" id="lead-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Opcional">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="form-label" for="lead-interest">Me interesa</label>
+                <select class="form-control" id="lead-interest" name="interest">
+                  <option value="">Selecciona una opción</option>
+                  <option value="Charlas y conversatorios">Charlas y conversatorios</option>
+                  <option value="Formaciones">Formaciones</option>
+                  <option value="Diagnóstico o propuesta a medida">Diagnóstico y propuesta a medida</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="form-label" for="lead-message">Mensaje *</label>
+                <textarea class="form-control" id="lead-message" name="message" rows="5" required minlength="10" maxlength="4000" placeholder="Cuéntanos brevemente qué necesitas"></textarea>
+              </div>
+
+              <label class="flex items-start gap-gutter-sm font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" for="lead-consent">
+                <input class="form-checkbox mt-[2px]" id="lead-consent" name="consent" type="checkbox" required>
+                <span>Acepto que OTACE CA use estos datos para responder mi consulta. *</span>
+              </label>
+
+              <div class="hp-field" aria-hidden="true">
+                <label for="lead-website">No completar</label>
+                <input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md pt-gutter-xs">
+                <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2" id="lead-submit" type="submit">
+                  Enviar consulta
+                </button>
+                <p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Los campos marcados con * son obligatorios.
+                </p>
+              </div>
+
+              <p class="form-status" id="lead-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+      </div>
 </section>
 </main>
 <!-- 7. Footer -->
