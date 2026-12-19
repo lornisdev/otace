@@ -1,12 +1,114 @@
-# OTACE — Catálogo de cursos
+# OTACE CA — Sitio web
 
-Sitio web de **OTACE** para publicar su catálogo de cursos.
+Sitio web de **OTACE CA**, empresa venezolana de formación y desarrollo de capacidades. Presenta el Modelo Excelencia 360, el catálogo de charlas y formaciones y los canales de contacto.
 
-> Repositorio en preparación: aquí se construirá la web del catálogo.
+![Vista previa del sitio de OTACE CA](docs/preview-light.png)
 
-- **Repositorio:** https://github.com/lornisdev/otace
+## Stack
 
-## Estado
+- [Vite](https://vite.dev/) 8
+- [Tailwind CSS](https://tailwindcss.com/) 3.4
+- JavaScript vanilla
+- Fuentes **Manrope** e **Inter** autoalojadas con Fontsource
+- Sin backend: los canales de contacto son enlaces directos
 
-Pendiente de desarrollo. El contenido del catálogo y el diseño del sitio se
-incorporarán en las siguientes iteraciones.
+## Desarrollo
+
+```bash
+npm install
+npm run dev
+```
+
+Luego abre <http://127.0.0.1:5173>.
+
+Para compilar:
+
+```bash
+npm run build
+npm run preview
+```
+
+El resultado queda en `dist/` y está listo para publicarse en Vercel con:
+
+- **Framework Preset:** Vite
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+
+## Estructura
+
+```text
+.
+├── index.html                 # Página única y contenido
+├── public/
+│   ├── favicon.png
+│   └── assets/
+│       ├── brand/             # Marca OTACE CA
+│       └── team/              # Retratos del equipo
+├── src/
+│   ├── main.js                # Tema, menú, acordeón, navegación y radar
+│   └── style.css              # Tailwind, fuentes y estilos propios
+├── docs/                      # Capturas de referencia
+├── DESIGN_SYSTEM.md           # Lenguaje visual del export de Stitch
+├── tailwind.config.js
+└── vite.config.js
+```
+
+## Secciones
+
+- **Inicio:** propuesta de valor, radar Excelencia 360, CTAs y pilares de trabajo.
+- **Quiénes somos:** presentación de OTACE CA y perfiles de Ing. Lornis Hervilla e Ing. Enrique Rivero.
+- **Filosofía de trabajo:** banda oscura con el Modelo Excelencia 360 y seis acordeones.
+- **Catálogo:** 10 charlas y 18 formaciones, agrupadas en tres categorías.
+- **Contáctanos:** WhatsApp, Telegram, correo y llamadas directas.
+
+## Comportamiento
+
+- **Modo oscuro:** sigue la preferencia del sistema, se guarda en `localStorage` y se puede alternar sin recargar.
+- **Acordeón exclusivo:** al abrir un ítem se cierran los demás, incluidos los de Filosofía y Catálogo.
+- **Signos `+` / `−`:** controlados por CSS, sin chevrones.
+- **Navegación:** enlace activo según la sección visible, menú móvil accesible y enlace para saltar al contenido.
+- **Responsive:** una columna en móvil, dos columnas en perfiles desde `md`, y layout completo desde `lg`.
+- **Accesibilidad:** foco visible, contraste alto, textos alternativos, ARIA en el radar y el menú, y respeto a `prefers-reduced-motion`.
+- **Rendimiento:** Tailwind compilado, fuentes locales y sin dependencias de CDN.
+
+## Datos pendientes antes de publicar
+
+### Correo y Telegram
+
+No se proporcionaron el correo institucional ni el usuario de Telegram. Están marcados en `index.html`:
+
+- `[CORREO_DE_OTACE_CA]` → reemplazar por el correo real y actualizar el `mailto:`.
+- `[USUARIO_DE_TELEGRAM]` → reemplazar por el usuario real y actualizar el enlace `https://t.me/…`.
+- También actualizar los enlaces de las tarjetas de **Correo** y **Telegram**.
+- Los dos `TODO` están junto a esas tarjetas.
+
+WhatsApp y llamadas ya están operativos:
+
+- WhatsApp: +58 416 611 6629
+- Llamadas: +58 416 611 6629 y +58 424 854 8527
+
+Los enlaces usan el formato internacional sin espacios: `tel:+584166116629`, `tel:+584248548527` y `wa.me/584166116629`.
+
+### Fotografía de Enrique Rivero
+
+La foto se tomó del equipo público de ELANTAR Tech y es de baja resolución. Si existe una versión de mayor calidad, reemplaza `public/assets/team/enrique-rivero.webp` conservando el recorte cuadrado.
+
+## Contenido y fuentes
+
+- **Modelo y filosofía:** `excelencia360.pdf` e informe ejecutivo consolidado del proyecto.
+- **Catálogo de charlas y formaciones:** `Catalogo_formaciones_Lornis_Hervilla.pdf`.
+- **Perfil de Lornis:** documento curricular `Lornis Hervilla_IT_Manager_022025.docx` y catálogo.
+- **Perfil de Enrique:** perfil público de LinkedIn y equipo de ELANTAR Tech.
+
+Las listas de ejemplo que trajo el export de Stitch fueron sustituidas por los títulos y descripciones reales. No se inventaron clientes, testimonios, precios, cifras ni certificaciones.
+
+## Paleta y tipografía
+
+| Uso | Claro | Oscuro |
+|---|---|---|
+| Fondo | `#FFFFFF` / `#F7F8FC` | `#0B1021` / `#111730` |
+| Primario | `#3C3B6E` | `#E8ECF2` |
+| Acento | `#B22234` | `#FF6B78` |
+| Texto | `#161A30` | `#F3F4F6` |
+
+Titulares en **Manrope**, textos y etiquetas en **Inter**. El rojo se reserva para acciones principales y señales de estado.
