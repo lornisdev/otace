@@ -191,22 +191,67 @@ updateCurrentSection();
 
 const radarPolygon = document.getElementById('radar-capability-poly');
 const radarVertices = document.querySelectorAll('.radar-vertex');
-const radarBar = document.getElementById('radar-growth-bar');
-const radarTrack = document.getElementById('radar-growth-track');
 const radarStageLabel = document.getElementById('radar-stage-label');
+const radarRange = document.getElementById('radar-control');
+const radarModeButton = document.getElementById('radar-scroll-mode');
+const radarHint = document.getElementById('radar-hint');
+const radarCard = document.getElementById('radar-card');
+const heroSection = document.getElementById('inicio');
+const heroSticky = document.getElementById('hero-sticky');
+const scrollDrivenQuery = window.matchMedia('(min-width: 1024px) and (min-height: 700px), (min-width: 768px) and (min-height: 1000px)');
 
-if (radarPolygon && radarVertices.length === 6 && radarBar && radarTrack && radarStageLabel) {
+if (
+  radarPolygon &&
+  radarVertices.length === 6 &&
+  radarStageLabel &&
+  radarRange &&
+  radarCard &&
+  heroSection &&
+  heroSticky
+) {
   const cx = 230;
   const cy = 195;
   const angles = [-90, -30, 30, 90, 150, 210].map((deg) => (deg * Math.PI) / 180);
-  const stages = [
-    { name: 'Diagnóstico', progress: 28, radii: [46, 42, 48, 44, 40, 45] },
-    { name: 'Formación modular', progress: 54, radii: [72, 66, 74, 68, 64, 70] },
-    { name: 'Acompañamiento', progress: 78, radii: [94, 90, 92, 88, 86, 90] },
-    { name: 'Excelencia 360', progress: 100, radii: [110, 110, 102, 110, 110, 100] },
+  const scrollMin = 28;
+  const scrollMax = 100;
+
+  // The same visual path used by the original one-time animation, now mapped
+  // to a continuous 0-100 control. The 28 mark is the diagnostic starting point.
+  const anchors = [
+    { value: 0, radii: [30, 28, 32, 30, 26, 30] },
+    { value: 28, radii: [46, 42, 48, 44, 40, 45] },
+    { value: 54, radii: [72, 66, 74, 68, 64, 70] },
+    { value: 78, radii: [94, 90, 92, 88, 86, 90] },
+    { value: 100, radii: [110, 110, 102, 110, 110, 100] },
   ];
 
-  function renderRadar(radii, progress, labelText) {
+  let manualMode = false;
+  let radarFrame = 0;
+
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+  function stageFor(value) {
+    if (value < 34) return 'Diagnóstico';
+    if (value < 61) return 'Formación modular';
+    if (value < 84) return 'Acompañamiento';
+    return 'Excelencia 360';
+  }
+
+  function radiiFor(value) {
+    const upperIndex = anchors.findIndex((anchor) => anchor.value >= value);
+    if (upperIndex <= 0) return anchors[0].radii;
+
+    const lower = anchors[upperIndex - 1];
+    const upper = anchors[upperIndex];
+    const segment = (value - lower.value) / (upper.value - lower.value);
+
+    return lower.radii.map((radius, index) => {
+      const finalRadius = upper.radii[index];
+      return radius + (finalRadius - radius) * clamp(segment, 0, 1);
+    });
+  }
+
+  function renderRadar(radii) {
     const points = radii.map((radius, index) => {
       const x = (cx + radius * Math.cos(angles[index])).toFixed(1);
       const y = (cy + radius * Math.sin(angles[index])).toFixed(1);
@@ -216,51 +261,99 @@ if (radarPolygon && radarVertices.length === 6 && radarBar && radarTrack && rada
     });
 
     radarPolygon.setAttribute('points', points.join(' '));
-    radarBar.style.width = `${Math.round(progress)}%`;
-    radarTrack.setAttribute('aria-valuenow', String(Math.round(progress)));
-    radarTrack.setAttribute('aria-valuetext', labelText);
-    radarStageLabel.textContent = labelText;
   }
 
-  const finalStage = stages[stages.length - 1];
+  function applyRadarValue(value) {
+    const current = clamp(Math.round(value), 0, 100);
+    const currentStage = stageFor(current);
 
-  if (reducedMotion.matches) {
-    renderRadar(finalStage.radii, finalStage.progress, finalStage.name);
-  } else {
-    const transitionMs = 1400;
-    const holdMs = 700;
-    const stepMs = transitionMs + holdMs;
-    let startedAt = null;
+    renderRadar(radiiFor(current));
+    radarRange.value = String(current);
+    radarRange.style.setProperty('--radar-progress', `${current}%`);
+    radarRange.setAttribute('aria-valuetext', `${currentStage}, ${current} %`);
+    radarStageLabel.textContent = currentStage;
+  }
 
-    const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  function progressFromScroll() {
+    if (reducedMotion.matches) return scrollMax;
 
-    function tick(timestamp) {
-      if (startedAt === null) startedAt = timestamp;
-      const elapsed = timestamp - startedAt;
+    // Desktop/tablet: the hero is pinned for ~40vh while the graph grows.
+    if (scrollDrivenQuery.matches) {
+      const scrollableDistance = heroSection.offsetHeight - heroSticky.offsetHeight;
 
-      if (elapsed >= stepMs * stages.length) {
-        renderRadar(finalStage.radii, finalStage.progress, finalStage.name);
-        return;
+      if (scrollableDistance > 1) {
+        const headerHeight = header?.offsetHeight ?? 0;
+        const start = heroSection.offsetTop - headerHeight;
+        const ratio = clamp((window.scrollY - start) / scrollableDistance, 0, 1);
+        return scrollMin + ratio * (scrollMax - scrollMin);
       }
-
-      const index = Math.min(Math.floor(elapsed / stepMs), stages.length - 1);
-      const local = elapsed - index * stepMs;
-      const from = stages[index];
-      const to = stages[Math.min(index + 1, stages.length - 1)];
-
-      if (local <= transitionMs) {
-        const t = easeInOut(local / transitionMs);
-        const radii = from.radii.map((value, i) => value + (to.radii[i] - value) * t);
-        const progress = from.progress + (to.progress - from.progress) * t;
-        renderRadar(radii, progress, t > 0.55 ? to.name : from.name);
-      } else {
-        renderRadar(to.radii, to.progress, to.name);
-      }
-
-      window.requestAnimationFrame(tick);
     }
 
-    renderRadar(stages[0].radii, stages[0].progress, stages[0].name);
-    window.requestAnimationFrame(tick);
+    // Mobile / short viewports: start at the diagnostic mark and reach the
+    // complete model while the radar card has risen into the upper viewport.
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    const cardTop = radarCard.getBoundingClientRect().top + window.scrollY;
+    const end = cardTop - viewportHeight * 0.22;
+    if (end <= 1) return scrollMax;
+    const ratio = clamp(window.scrollY / end, 0, 1);
+    return scrollMin + ratio * (scrollMax - scrollMin);
   }
+
+  function setRadarMode(isManual) {
+    manualMode = isManual;
+
+    if (radarModeButton) radarModeButton.hidden = !isManual;
+    if (!radarHint) return;
+
+    if (isManual) {
+      radarHint.textContent = 'Control manual';
+    } else if (reducedMotion.matches) {
+      radarHint.textContent = 'Arrastra la barra para explorar el modelo.';
+    } else {
+      radarHint.textContent = 'Arrastra la barra o baja la página.';
+    }
+  }
+
+  function updateRadarFromScroll() {
+    if (manualMode || reducedMotion.matches) return;
+    applyRadarValue(progressFromScroll());
+  }
+
+  function scheduleRadarUpdate() {
+    if (manualMode || reducedMotion.matches || radarFrame) return;
+    radarFrame = window.requestAnimationFrame(() => {
+      radarFrame = 0;
+      updateRadarFromScroll();
+    });
+  }
+
+  radarRange.addEventListener('pointerdown', () => {
+    setRadarMode(true);
+  });
+
+  radarRange.addEventListener('input', () => {
+    setRadarMode(true);
+    applyRadarValue(Number(radarRange.value));
+  });
+
+  radarModeButton?.addEventListener('click', () => {
+    setRadarMode(false);
+    applyRadarValue(progressFromScroll());
+    radarRange.focus();
+  });
+
+  window.addEventListener('scroll', scheduleRadarUpdate, { passive: true });
+  window.addEventListener('resize', scheduleRadarUpdate);
+  scrollDrivenQuery.addEventListener?.('change', scheduleRadarUpdate);
+  reducedMotion.addEventListener?.('change', () => {
+    if (reducedMotion.matches) {
+      setRadarMode(false);
+      applyRadarValue(scrollMax);
+    } else {
+      scheduleRadarUpdate();
+    }
+  });
+
+  setRadarMode(false);
+  applyRadarValue(reducedMotion.matches ? scrollMax : progressFromScroll());
 }

@@ -66,7 +66,8 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 
 ## Secciones
 
-- **Inicio:** propuesta de valor, radar Excelencia 360, CTAs y pilares de trabajo.
+- **Inicio:** propuesta de valor, radar Excelencia 360 interactivo y CTAs.
+- **Enfoque:** tres pilares de trabajo: Diagnóstico, Formación modular y Acompañamiento.
 - **Quiénes somos:** presentación de OTACE CA y perfiles de Ing. Lornis Hervilla e Ing. Enrique Rivero.
 - **Filosofía de trabajo:** banda oscura con el Modelo Excelencia 360 y seis acordeones.
 - **Catálogo:** 10 charlas y 18 formaciones, agrupadas en tres categorías.
@@ -74,6 +75,8 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 
 ## Comportamiento
 
+- **Radar interactivo:** la barra permite hacer crecer y decrecer la gráfica; al usarla, el control pasa a modo manual y se puede volver al recorrido con «Volver al recorrido».
+- **Scroll:** en escritorio y tablet el hero se mantiene fijo mientras la gráfica crece; en móvil crece a medida que la tarjeta del radar sube en la pantalla.
 - **Modo oscuro:** sigue la preferencia del sistema, se guarda en `localStorage` y se puede alternar sin recargar.
 - **Acordeón exclusivo:** al abrir un ítem se cierran los demás, incluidos los de Filosofía y Catálogo.
 - **Signos `+` / `−`:** controlados por CSS, sin chevrones.

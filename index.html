@@ -1,16 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html class="scroll-smooth" lang="es-VE"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>OTACE CA — Formación, Facilitación y Desarrollo de Capacidades</title>
-
-
-
-
-
-
-
-
 <meta content="OTACE CA es una empresa venezolana de formación y desarrollo de capacidades. Conoce el Modelo Excelencia 360, el catálogo de charlas y formaciones y los canales de contacto." name="description"/><meta content="OTACE CA" name="author"/><meta content="#FFFFFF" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#0B1021" media="(prefers-color-scheme: dark)" name="theme-color"/><meta content="OTACE CA — Formación, Facilitación y Desarrollo de Capacidades" property="og:title"/><meta content="Formaciones, charlas y acompañamiento para fortalecer capacidades técnicas, gerenciales y humanas con el Modelo Excelencia 360." property="og:description"/><meta content="website" property="og:type"/><meta content="es_VE" property="og:locale"/><meta content="summary_large_image" name="twitter:card"/><link href="./favicon.png" rel="icon" type="image/png"/><script>
     (function () {
       try {
@@ -85,8 +78,9 @@
 </header>
 <main class="flex-1" id="contenido">
 <!-- 2. Hero en dos columnas + franja de pilares -->
-<section class="py-section-sm lg:py-section-lg border-b border-light-outline-variant dark:border-dark-outline-variant" id="inicio">
-<div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col gap-section-sm">
+<section class="hero-scroll border-b border-light-outline-variant dark:border-dark-outline-variant" id="inicio">
+<div class="hero-sticky" id="hero-sticky">
+<div class="max-w-[1200px] w-full mx-auto px-gutter-lg py-section-sm lg:py-section-lg">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
 <p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent" data-design-text-token="label-md">
@@ -109,7 +103,7 @@
 </div>
 <!-- Ilustración SVG propia: radar de seis ejes -->
 <div class="lg:col-span-5 flex justify-center">
-<div class="w-full max-w-[440px] bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg">
+<div class="w-full max-w-[440px] bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg" id="radar-card">
 <svg aria-labelledby="radar-title radar-desc" class="w-full h-auto text-light-primary dark:text-dark-primary" role="img" viewBox="0 0 460 400">
 <title id="radar-title">Modelo Excelencia 360</title>
 <desc id="radar-desc">Diagrama radial de seis capacidades (Comunicación, Servicio, Liderazgo, Conflictos, Equipos e Innovación) alrededor de Excelencia.</desc>
@@ -125,14 +119,14 @@
 <line stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" x1="230" x2="117.4" y1="195" y2="260"></line>
 <line stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" x1="230" x2="117.4" y1="195" y2="130"></line>
 <!-- Capability polygon (animated via JS) -->
-<polygon fill="currentColor" fill-opacity="0.10" id="radar-capability-poly" points="230,85 325.3,140 318.4,246 230,305 134.7,250 143.4,145" stroke="currentColor" stroke-width="1.5"></polygon>
+<polygon fill="currentColor" fill-opacity="0.10" id="radar-capability-poly" points="230.0,149.0 266.4,174.0 271.6,219.0 230.0,239.0 195.4,215.0 191.0,172.5" stroke="currentColor" stroke-width="1.5"></polygon>
 <g aria-hidden="true">
-<circle class="radar-vertex fill-light-secondary dark:fill-dark-secondary-accent" cx="230" cy="85" r="3.5"></circle>
-<circle class="radar-vertex fill-light-secondary dark:fill-dark-secondary-accent" cx="325.3" cy="140" r="3.5"></circle>
-<circle class="radar-vertex fill-light-secondary dark:fill-dark-secondary-accent" cx="318.4" cy="246" r="3.5"></circle>
-<circle class="radar-vertex fill-light-secondary dark:fill-dark-secondary-accent" cx="230" cy="305" r="3.5"></circle>
-<circle class="radar-vertex fill-light-secondary dark:fill-dark-secondary-accent" cx="134.7" cy="250" r="3.5"></circle>
-<circle class="radar-vertex fill-light-secondary dark:fill-dark-secondary-accent" cx="143.4" cy="145" r="3.5"></circle>
+<circle class="radar-vertex fill-light-secondary dark:fill-dark-secondary-accent" cx="230.0" cy="149.0" r="3.5"></circle>
+<circle class="radar-vertex fill-light-secondary dark:fill-dark-secondary-accent" cx="266.4" cy="174.0" r="3.5"></circle>
+<circle class="radar-vertex fill-light-secondary dark:fill-dark-secondary-accent" cx="271.6" cy="219.0" r="3.5"></circle>
+<circle class="radar-vertex fill-light-secondary dark:fill-dark-secondary-accent" cx="230.0" cy="239.0" r="3.5"></circle>
+<circle class="radar-vertex fill-light-secondary dark:fill-dark-secondary-accent" cx="195.4" cy="215.0" r="3.5"></circle>
+<circle class="radar-vertex fill-light-secondary dark:fill-dark-secondary-accent" cx="191.0" cy="172.5" r="3.5"></circle>
 </g>
 <!-- Center node: Excelencia -->
 <circle class="fill-light-surface dark:fill-dark-surface" cx="230" cy="195" r="36" stroke="currentColor" stroke-width="1.5"></circle>
@@ -173,19 +167,22 @@
 <!-- Barra de crecimiento correlacionado con la preparación -->
 <div class="mt-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
 <div class="flex items-center justify-between gap-gutter-sm">
-<span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Vista ilustrativa del modelo</span>
-<span class="font-label text-label-md font-semibold text-light-secondary dark:text-dark-secondary-accent" id="radar-stage-label">Excelencia 360</span>
+<label class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" for="radar-control">Avance ilustrativo</label>
+<span class="font-label text-label-md font-semibold text-light-secondary dark:text-dark-secondary-accent" id="radar-stage-label">Diagnóstico</span>
 </div>
-<div aria-label="Recorrido ilustrativo del modelo Excelencia 360" aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" class="h-2.5 w-full rounded-full bg-light-surface-container-high dark:bg-dark-surface-container overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant" id="radar-growth-track" role="progressbar">
-<div class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" id="radar-growth-bar" style="width: 100%;"></div>
-</div>
-<p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Recorrido ilustrativo: del diagnóstico a la excelencia organizacional.</p>
-</div>
-</div>
+<input aria-label="Avance del Modelo Excelencia 360" aria-describedby="radar-hint" aria-valuetext="Diagnóstico, 28 %" class="radar-range" id="radar-control" max="100" min="0" step="1" style="--radar-progress: 28%" type="range" value="28"/>
+<div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+<p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="radar-hint">Arrastra la barra o baja la página.</p>
+<button class="font-label text-label-md text-light-primary dark:text-dark-primary underline underline-offset-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" hidden="" id="radar-scroll-mode" type="button">Volver al recorrido</button>
 </div>
 </div>
-<!-- Franja con tres pilares -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg pt-gutter-md">
+</div>
+</div>
+</div></div>
+</div>
+</section><section aria-label="Enfoque de trabajo" class="py-section-sm lg:py-section-lg" id="enfoque">
+<div class="max-w-[1200px] mx-auto px-gutter-lg">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
 <article class="otace-card bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-md hover:border-light-primary dark:hover:border-dark-primary" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
 <div class="flex items-center gap-gutter-sm">
 <svg aria-hidden="true" class="w-5 h-5 text-light-secondary dark:text-dark-secondary-accent shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
@@ -226,8 +223,7 @@
                 Seguimiento cercano para que lo aprendido se convierta en hábitos y coordinación diaria.
               </p>
 </article>
-</div>
-</div>
+</div></div>
 </section>
 <!-- 3. Quiénes somos -->
 <section class="py-section-sm lg:py-section-lg" id="quienes-somos">
@@ -490,87 +486,79 @@
 </footer>
 </article>
 </div>
-      <!-- Formulario de contacto -->
-      <div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-xl" id="formulario">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
-          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
-            <p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent">Formulario</p>
-            <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary text-balance" id="lead-form-title">Déjanos un mensaje</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+<!-- Formulario de contacto -->
+<div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-xl" id="formulario">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+<div class="lg:col-span-4 flex flex-col gap-gutter-md">
+<p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent">Formulario</p>
+<h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary text-balance" id="lead-form-title">Déjanos un mensaje</h3>
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
               Si prefieres que te contactemos, cuéntanos qué necesita tu equipo o tu organización. Te responderemos por correo o teléfono.
             </p>
-            <p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+<p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Usamos estos datos solo para responder tu consulta.
             </p>
-          </div>
-
-          <div class="lg:col-span-8">
-            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="lead-form-fallback" hidden>
+</div>
+<div class="lg:col-span-8">
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" hidden="" id="lead-form-fallback">
               El formulario estará disponible pronto. Mientras tanto, escríbenos por
-              <a class="font-semibold text-light-primary dark:text-dark-primary underline underline-offset-4" href="https://wa.me/584166116629?text=Hola%20OTACE%20CA%2C%20quisiera%20conversar%20sobre%20formaci%C3%B3n%20para%20mi%20equipo." target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+              <a class="font-semibold text-light-primary dark:text-dark-primary underline underline-offset-4" href="https://wa.me/584166116629?text=Hola%20OTACE%20CA%2C%20quisiera%20conversar%20sobre%20formaci%C3%B3n%20para%20mi%20equipo." rel="noopener noreferrer" target="_blank">WhatsApp</a>.
             </p>
-
-            <form class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md" id="lead-form" aria-labelledby="lead-form-title">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                <div class="flex flex-col gap-gutter-xs">
-                  <label class="form-label" for="lead-name">Nombre y apellido *</label>
-                  <input class="form-control" id="lead-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120" placeholder="Tu nombre">
-                </div>
-                <div class="flex flex-col gap-gutter-xs">
-                  <label class="form-label" for="lead-organization">Organización</label>
-                  <input class="form-control" id="lead-organization" name="organization" type="text" autocomplete="organization" maxlength="160" placeholder="Opcional">
-                </div>
-                <div class="flex flex-col gap-gutter-xs">
-                  <label class="form-label" for="lead-email">Correo electrónico *</label>
-                  <input class="form-control" id="lead-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nombre@empresa.com">
-                </div>
-                <div class="flex flex-col gap-gutter-xs">
-                  <label class="form-label" for="lead-phone">Teléfono / WhatsApp</label>
-                  <input class="form-control" id="lead-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Opcional">
-                </div>
-              </div>
-
-              <div class="flex flex-col gap-gutter-xs">
-                <label class="form-label" for="lead-interest">Me interesa</label>
-                <select class="form-control" id="lead-interest" name="interest">
-                  <option value="">Selecciona una opción</option>
-                  <option value="Charlas y conversatorios">Charlas y conversatorios</option>
-                  <option value="Formaciones">Formaciones</option>
-                  <option value="Diagnóstico o propuesta a medida">Diagnóstico y propuesta a medida</option>
-                  <option value="Otro">Otro</option>
-                </select>
-              </div>
-
-              <div class="flex flex-col gap-gutter-xs">
-                <label class="form-label" for="lead-message">Mensaje *</label>
-                <textarea class="form-control" id="lead-message" name="message" rows="5" required minlength="10" maxlength="4000" placeholder="Cuéntanos brevemente qué necesitas"></textarea>
-              </div>
-
-              <label class="flex items-start gap-gutter-sm font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" for="lead-consent">
-                <input class="form-checkbox mt-[2px]" id="lead-consent" name="consent" type="checkbox" required>
-                <span>Acepto que OTACE CA use estos datos para responder mi consulta. *</span>
-              </label>
-
-              <div class="hp-field" aria-hidden="true">
-                <label for="lead-website">No completar</label>
-                <input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off">
-              </div>
-
-              <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md pt-gutter-xs">
-                <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2" id="lead-submit" type="submit">
+<form aria-labelledby="lead-form-title" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md" id="lead-form">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<label class="form-label" for="lead-name">Nombre y apellido *</label>
+<input autocomplete="name" class="form-control" id="lead-name" maxlength="120" minlength="2" name="name" placeholder="Tu nombre" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="form-label" for="lead-organization">Organización</label>
+<input autocomplete="organization" class="form-control" id="lead-organization" maxlength="160" name="organization" placeholder="Opcional" type="text"/>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="form-label" for="lead-email">Correo electrónico *</label>
+<input autocomplete="email" class="form-control" id="lead-email" maxlength="254" name="email" placeholder="nombre@empresa.com" required="" type="email"/>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="form-label" for="lead-phone">Teléfono / WhatsApp</label>
+<input autocomplete="tel" class="form-control" id="lead-phone" maxlength="40" name="phone" placeholder="Opcional" type="tel"/>
+</div>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="form-label" for="lead-interest">Me interesa</label>
+<select class="form-control" id="lead-interest" name="interest">
+<option value="">Selecciona una opción</option>
+<option value="Charlas y conversatorios">Charlas y conversatorios</option>
+<option value="Formaciones">Formaciones</option>
+<option value="Diagnóstico o propuesta a medida">Diagnóstico y propuesta a medida</option>
+<option value="Otro">Otro</option>
+</select>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="form-label" for="lead-message">Mensaje *</label>
+<textarea class="form-control" id="lead-message" maxlength="4000" minlength="10" name="message" placeholder="Cuéntanos brevemente qué necesitas" required="" rows="5"></textarea>
+</div>
+<label class="flex items-start gap-gutter-sm font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" for="lead-consent">
+<input class="form-checkbox mt-[2px]" id="lead-consent" name="consent" required="" type="checkbox"/>
+<span>Acepto que OTACE CA use estos datos para responder mi consulta. *</span>
+</label>
+<div aria-hidden="true" class="hp-field">
+<label for="lead-website">No completar</label>
+<input autocomplete="off" id="lead-website" name="website" tabindex="-1" type="text"/>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md pt-gutter-xs">
+<button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2" id="lead-submit" type="submit">
                   Enviar consulta
                 </button>
-                <p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+<p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   Los campos marcados con * son obligatorios.
                 </p>
-              </div>
-
-              <p class="form-status" id="lead-status" role="status" aria-live="polite"></p>
-            </form>
-          </div>
-        </div>
-      </div>
-      </div>
+</div>
+<p aria-live="polite" class="form-status" id="lead-status" role="status"></p>
+</form>
+</div>
+</div>
+</div>
+</div>
 </section>
 </main>
 <!-- 7. Footer -->
@@ -611,5 +599,4 @@
 </div>
 </footer>
 </div>
-
 <script src="/src/main.js" type="module"></script></body></html>
