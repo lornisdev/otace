@@ -77,7 +77,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Enfoque:** tres pilares de trabajo: Diagnóstico, Formación modular y Acompañamiento.
 - **Quiénes somos:** presentación de OTACE CA y perfiles de Ing. Lornis Hervilla e Ing. Enrique Rivero.
 - **Filosofía de trabajo:** banda oscura con el Modelo Excelencia 360, brújula HUD en SVG inline y seis acordeones.
-- **Catálogo:** 10 charlas y 18 formaciones, agrupadas en tres categorías, con un camaleón interactivo que ilustra la adaptación.
+- **Catálogo:** 10 charlas y 18 formaciones, agrupadas en tres categorías, con un camaleón que se enciende al bajar el scroll y refuerza la idea de adaptación.
 - **Contáctanos:** WhatsApp, Telegram, correo, llamadas directas y formulario de contacto persistido en Supabase.
 
 ## Comportamiento
@@ -85,7 +85,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Radar interactivo:** la barra permite hacer crecer y decrecer la gráfica; al usarla, el control pasa a modo manual y se puede volver al recorrido con «Volver al recorrido».
 - **Scroll:** en escritorio y tablet el hero se mantiene fijo mientras la gráfica crece; en móvil crece a medida que la tarjeta del radar sube en la pantalla.
 - **Brújula HUD:** SVG inline con aguja de 28° a 10° accionada por el scroll; el bloque visual queda fijo en escritorio y la lectura `AZIMUTH` se actualiza con la aguja. Respeta `prefers-reduced-motion`.
-- **Camaleón:** reproduce el efecto de cambio de color por oleadas del demo adjunto; arranca al entrar en pantalla y se puede repetir con «Excitar», «Relajar» y el deslizador de intensidad. Respeta `prefers-reduced-motion`.
+- **Camaleón:** reproduce el efecto de cambio de color por oleadas del demo adjunto; la intensidad sigue el scroll (sube al bajar y baja al subir). No tiene botones ni deslizador. Respeta `prefers-reduced-motion`.
 - **Modo oscuro:** sigue la preferencia del sistema, se guarda en `localStorage` y se puede alternar sin recargar.
 - **Acordeón exclusivo:** al abrir un ítem se cierran los demás, incluidos los de Filosofía y Catálogo.
 - **Signos `+` / `−`:** controlados por CSS, sin chevrones.

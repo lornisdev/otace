@@ -4,6 +4,11 @@
  * Replica el efecto del demo adjunto: la foto se recolorea por oleadas desde
  * la cabeza y el halo del panel pasa de cian a rojo. El canvas conserva las
  * escamas porque solo se transforman los píxeles con color y brillo.
+ *
+ * La intensidad ya no se controla con botones: P se calcula a partir de la
+ * posición del bloque visual dentro del viewport. Al bajar el scroll sube hacia
+ * 1; al subir, baja hacia 0. Respeta prefers-reduced-motion mostrando el estado
+ * final sin animación.
  */
 export function initChameleon() {
   const figure = document.querySelector('[data-chameleon]');
@@ -13,17 +18,14 @@ export function initChameleon() {
   if (!figure || !panel || !canvas) return;
 
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  const slider = document.getElementById('chameleon-intensity');
-  const percent = document.getElementById('chameleon-percent');
-  const excite = document.getElementById('chameleon-excite');
-  const relax = document.getElementById('chameleon-relax');
-
-  if (!ctx || !slider || !percent || !excite || !relax) return;
+  if (!ctx) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const controller = new AbortController();
   const SPREAD = 0.45;
   const IMAGE_SRC = './assets/formaciones/chameleon.webp';
+  const START_VIEWPORT_RATIO = 0.85;
+  const END_VIEWPORT_RATIO = 0.25;
   const HUE_MAP = [
     [0, 12],
     [40, 30],
@@ -53,9 +55,7 @@ export function initChameleon() {
   let P = 0;
   let ready = false;
   let rafId = 0;
-  let autoTimer = 0;
-  let isVisible = false;
-  let hasAutoPlayed = false;
+  let lastRenderedP = -1;
 
   const ss = (a, b, x) => {
     x = (x - a) / (b - a);
@@ -63,6 +63,7 @@ export function initChameleon() {
     return x * x * (3 - 2 * x);
   };
   const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
   function hash(x, y) {
     const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
@@ -95,12 +96,6 @@ export function initChameleon() {
       }
     }
     return 12;
-  }
-
-  function setControlsDisabled(disabled) {
-    excite.disabled = disabled;
-    relax.disabled = disabled;
-    slider.disabled = disabled;
   }
 
   function render() {
@@ -164,8 +159,6 @@ export function initChameleon() {
       '--chameleon-glow',
       `${Math.round(lerp(20, 205, e))},${Math.round(lerp(150, 55, e))},${Math.round(lerp(190, 30, e))}`
     );
-    slider.value = Math.round(P * 1000);
-    percent.textContent = `${Math.round(P * 100)} %`;
   }
 
   function initialize() {
@@ -250,117 +243,73 @@ export function initChameleon() {
 
     idx = Int32Array.from(list);
     ready = true;
-    panel.classList.add('is-ready');
-    setControlsDisabled(false);
-    render();
-    maybeAutoPlay();
+    updateProgress();
   }
 
-  function play(target) {
+  function updateProgress() {
     if (!ready) return;
 
-    window.cancelAnimationFrame(rafId);
-    const from = P;
-    const duration = Math.max(600, Math.abs(target - from) * 9000);
-    const t0 = performance.now();
-
     if (reducedMotion.matches) {
-      P = target;
-      render();
+      P = 1;
+      if (lastRenderedP !== P) {
+        lastRenderedP = P;
+        render();
+      }
       return;
     }
 
-    function step(now) {
-      const k = Math.min(1, (now - t0) / duration);
-      const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      P = lerp(from, target, e);
-      render();
-      if (k < 1) rafId = window.requestAnimationFrame(step);
-      else rafId = 0;
-    }
+    const rect = figure.getBoundingClientRect();
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    const startTop = viewportHeight * START_VIEWPORT_RATIO;
+    const endTop = viewportHeight * END_VIEWPORT_RATIO;
+    const range = startTop - endTop;
 
-    rafId = window.requestAnimationFrame(step);
+    P = range > 0 ? clamp((startTop - rect.top) / range, 0, 1) : 0;
+    if (lastRenderedP === P) return;
+    lastRenderedP = P;
+    render();
   }
 
-  function maybeAutoPlay() {
-    if (hasAutoPlayed || reducedMotion.matches || !ready || !isVisible) return;
+  function scheduleUpdate() {
+    if (reducedMotion.matches || rafId) return;
 
-    hasAutoPlayed = true;
-    autoTimer = window.setTimeout(() => {
-      autoTimer = 0;
-      play(1);
-    }, 800);
-  }
-
-  function takeManualControl() {
-    hasAutoPlayed = true;
-    window.clearTimeout(autoTimer);
-    autoTimer = 0;
+    rafId = window.requestAnimationFrame(() => {
+      rafId = 0;
+      updateProgress();
+    });
   }
 
   function handleReducedMotionChange() {
     if (reducedMotion.matches) {
-      window.clearTimeout(autoTimer);
-      autoTimer = 0;
-      window.cancelAnimationFrame(rafId);
-      rafId = 0;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      P = 1;
+      if (lastRenderedP !== P) {
+        lastRenderedP = P;
+        render();
+      }
     } else {
-      maybeAutoPlay();
+      scheduleUpdate();
     }
   }
 
-  setControlsDisabled(true);
   image.addEventListener('load', initialize, { once: true, signal: controller.signal });
   image.decoding = 'async';
   image.src = IMAGE_SRC;
 
-  excite.addEventListener(
-    'click',
-    () => {
-      takeManualControl();
-      play(1);
-    },
-    { signal: controller.signal }
-  );
-  relax.addEventListener(
-    'click',
-    () => {
-      takeManualControl();
-      play(0);
-    },
-    { signal: controller.signal }
-  );
-  slider.addEventListener(
-    'input',
-    () => {
-      if (!ready) return;
-      takeManualControl();
-      window.cancelAnimationFrame(rafId);
-      rafId = 0;
-      P = Number(slider.value) / 1000;
-      render();
-    },
-    { signal: controller.signal }
-  );
-
-  const visibilityObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        isVisible = entry.isIntersecting;
-        if (isVisible) maybeAutoPlay();
-      }
-    },
-    { threshold: 0.45 }
-  );
-  visibilityObserver.observe(figure);
-
-  reducedMotion.addEventListener?.('change', handleReducedMotionChange, { signal: controller.signal });
+  window.addEventListener('scroll', scheduleUpdate, {
+    passive: true,
+    signal: controller.signal,
+  });
+  window.addEventListener('resize', scheduleUpdate, { signal: controller.signal });
+  reducedMotion.addEventListener?.('change', handleReducedMotionChange, {
+    signal: controller.signal,
+  });
 
   const cleanup = () => {
     controller.abort();
-    visibilityObserver.disconnect();
-    window.clearTimeout(autoTimer);
-    autoTimer = 0;
     if (rafId) {
       window.cancelAnimationFrame(rafId);
       rafId = 0;
