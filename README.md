@@ -22,8 +22,9 @@ Sitio web de **OTACE CA**, empresa venezolana de formación y desarrollo de capa
 - JavaScript vanilla
 - Supabase para persistir consultas (tabla `contact_leads` con RLS)
 - Notificaciones de Telegram mediante una Vercel Function (Bot API)
+- Envío de consultas por email con Resend (API HTTP) a `otace.ca@gmail.com`
 - Fuentes **Manrope** e **Inter** autoalojadas con Fontsource
-- Formulario con doble canal: Supabase y notificación a Telegram; los canales directos siguen siendo enlaces sin intermediarios
+- Formulario con triple canal: Supabase, notificación a Telegram y email; los canales directos siguen siendo enlaces sin intermediarios
 
 ## Desarrollo
 
@@ -98,18 +99,23 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Formulario:** valida en cliente, envía la consulta al endpoint de Telegram y la guarda en `contact_leads`; no permite lecturas públicas. Si falla un canal, el otro puede completar la recepción. Al confirmarse el envío muestra un toast accesible, descartable y con cierre automático.
 - **Rendimiento:** Tailwind compilado, fuentes locales y sin dependencias de CDN.
 
-## Notificaciones de Telegram
+## Notificaciones
 
-El formulario hace `POST` a `api/notify.js`, que envía la consulta al grupo **OTACE** mediante la Bot API. El token nunca se expone al navegador.
+El formulario hace `POST` a `api/notify.js`, que envía la consulta al grupo **OTACE** y por email a `otace.ca@gmail.com`. Los secretos nunca se exponen al navegador.
 
 Variables necesarias en Vercel:
 
 ```text
 TELEGRAM_BOT_TOKEN=<token de BotFather>
 TELEGRAM_CHAT_ID=-5507254509
+RESEND_API_KEY=<API key de Resend>
+CONTACT_TO_EMAIL=otace.ca@gmail.com
+CONTACT_FROM_EMAIL=OTACE CA <onboarding@resend.dev>
 ```
 
-La función acepta peticiones desde el dominio de Vercel y desde GitHub Pages. El bot debe estar en el grupo y tener permiso para enviar mensajes.
+Resend se usa mediante su API HTTP porque Vercel recomienda evitar SMTP directo desde funciones. Mientras no se verifique un dominio, el remitente de pruebas `onboarding@resend.dev` solo puede enviar a la cuenta que creó la cuenta de Resend; por eso la cuenta debe registrarse con `otace.ca@gmail.com`. Para usar un remitente propio o enviar a otros destinatarios hay que verificar un dominio.
+
+La función intenta los canales configurados; si uno falla, el otro puede completar la entrega. El bot debe estar en el grupo y tener permiso para enviar mensajes. El endpoint acepta peticiones del dominio de Vercel y de GitHub Pages.
 
 ## Supabase
 
@@ -135,14 +141,13 @@ Nunca uses la `service_role` / secret key en variables `VITE_*` ni en el navegad
 
 ## Datos pendientes antes de publicar
 
-### Correo y enlace público de Telegram
+### Enlace público de Telegram
 
-El formulario ya notifica al grupo privado de Telegram. Siguen pendientes el correo institucional y el usuario público de Telegram para las tarjetas de contacto. Están marcados en `index.html`:
+El correo institucional y el destino del formulario ya están configurados en `otace.ca@gmail.com`. Sigue pendiente el usuario público de Telegram para la tarjeta de contacto:
 
-- `[CORREO_DE_OTACE_CA]` → reemplazar por el correo real y actualizar el `mailto:`.
 - `[USUARIO_DE_TELEGRAM]` → reemplazar por el usuario real y actualizar el enlace `https://t.me/…`.
-- También actualizar los enlaces de las tarjetas de **Correo** y **Telegram**.
-- Los dos `TODO` están junto a esas tarjetas.
+- También actualizar el enlace de la tarjeta de **Telegram**.
+- El `TODO` está junto a esa tarjeta.
 
 WhatsApp y llamadas ya están operativos:
 
