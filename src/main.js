@@ -1,8 +1,10 @@
 import { initContactForm } from './contact-form.js';
 import { initCompass } from './compass.js';
+import { initChameleon } from './chameleon.js';
 
 initContactForm();
 initCompass();
+initChameleon();
 
 const THEME_KEY = 'otace-theme';
 const root = document.documentElement;

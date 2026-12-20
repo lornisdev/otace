@@ -6,6 +6,8 @@ Sitio web de **OTACE CA**, empresa venezolana de formación y desarrollo de capa
 
 ![Brújula HUD en Filosofía de trabajo](docs/compass-integrated.png)
 
+![Camaleón reactivo en el catálogo de formaciones](docs/chameleon-formaciones.png)
+
 ![Formulario de contacto](docs/contact-form-light.png)
 
 ## Vista pública
@@ -53,10 +55,12 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 │   ├── favicon.png
 │   └── assets/
 │       ├── brand/             # Marca OTACE CA
+│       ├── formaciones/       # Imagen del camaleón
 │       └── team/              # Retratos del equipo
 ├── src/
 │   ├── main.js                # Tema, menú, acordeón, navegación y radar
 │   ├── compass.js             # Aguja de la brújula reactiva al scroll
+│   ├── chameleon.js           # Efecto de color del camaleón
 │   ├── contact-form.js        # Envío de consultas a Supabase
 │   ├── supabase.js            # Cliente de Supabase
 │   └── style.css              # Tailwind, fuentes y estilos propios
@@ -73,7 +77,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Enfoque:** tres pilares de trabajo: Diagnóstico, Formación modular y Acompañamiento.
 - **Quiénes somos:** presentación de OTACE CA y perfiles de Ing. Lornis Hervilla e Ing. Enrique Rivero.
 - **Filosofía de trabajo:** banda oscura con el Modelo Excelencia 360, brújula HUD en SVG inline y seis acordeones.
-- **Catálogo:** 10 charlas y 18 formaciones, agrupadas en tres categorías.
+- **Catálogo:** 10 charlas y 18 formaciones, agrupadas en tres categorías, con un camaleón interactivo que ilustra la adaptación.
 - **Contáctanos:** WhatsApp, Telegram, correo, llamadas directas y formulario de contacto persistido en Supabase.
 
 ## Comportamiento
@@ -81,12 +85,13 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Radar interactivo:** la barra permite hacer crecer y decrecer la gráfica; al usarla, el control pasa a modo manual y se puede volver al recorrido con «Volver al recorrido».
 - **Scroll:** en escritorio y tablet el hero se mantiene fijo mientras la gráfica crece; en móvil crece a medida que la tarjeta del radar sube en la pantalla.
 - **Brújula HUD:** SVG inline con aguja de 28° a 10° accionada por el scroll; el bloque visual queda fijo en escritorio y la lectura `AZIMUTH` se actualiza con la aguja. Respeta `prefers-reduced-motion`.
+- **Camaleón:** reproduce el efecto de cambio de color por oleadas del demo adjunto; arranca al entrar en pantalla y se puede repetir con «Excitar», «Relajar» y el deslizador de intensidad. Respeta `prefers-reduced-motion`.
 - **Modo oscuro:** sigue la preferencia del sistema, se guarda en `localStorage` y se puede alternar sin recargar.
 - **Acordeón exclusivo:** al abrir un ítem se cierran los demás, incluidos los de Filosofía y Catálogo.
 - **Signos `+` / `−`:** controlados por CSS, sin chevrones.
 - **Navegación:** enlace activo según la sección visible, menú móvil accesible y enlace para saltar al contenido.
 - **Responsive:** una columna en móvil, dos columnas en perfiles desde `md`, y layout completo desde `lg`.
-- **Accesibilidad:** foco visible, contraste alto, textos alternativos, ARIA en el radar, la brújula y el menú, y respeto a `prefers-reduced-motion`.
+- **Accesibilidad:** foco visible, contraste alto, textos alternativos, ARIA en el radar, la brújula, el camaleón y el menú, y respeto a `prefers-reduced-motion`.
 - **Formulario:** valida en cliente, guarda la consulta en `contact_leads` y no permite lecturas públicas. Si faltan las variables de Supabase, muestra un aviso y deriva a WhatsApp.
 - **Rendimiento:** Tailwind compilado, fuentes locales y sin dependencias de CDN.
 
@@ -141,6 +146,7 @@ La foto se tomó del equipo público de ELANTAR Tech y es de baja resolución. S
 - **Perfil de Lornis:** documento curricular `Lornis Hervilla_IT_Manager_022025.docx` y catálogo.
 - **Perfil de Enrique:** perfil público de LinkedIn y equipo de ELANTAR Tech.
 - **Brújula:** versión digitalizada en SVG de `gemini-svg.svg`; se inserta inline para animar `#compass-needle` y `#azimuth-label`.
+- **Camaleón:** efecto adaptado de `El camaleón que se enciende.html`; la foto se guarda optimizada en `public/assets/formaciones/chameleon.webp`.
 
 Las listas de ejemplo que trajo el export de Stitch fueron sustituidas por los títulos y descripciones reales. No se inventaron clientes, testimonios, precios, cifras ni certificaciones.
 

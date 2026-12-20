@@ -501,3 +501,113 @@ textarea.form-control {
     letter-spacing: 0.4px;
   }
 }
+
+/* ---------- Camaleón de Contenidos adaptables ---------- */
+.chameleon-panel {
+  --chameleon-glow: 20, 150, 190;
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background:
+    radial-gradient(60% 55% at 50% 42%, rgba(var(--chameleon-glow), 0.32), transparent 70%),
+    #050506;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.35),
+    0 0 80px rgba(var(--chameleon-glow), 0.2);
+  color: #f1ece4;
+  font-family: "Inter Variable", "Inter", sans-serif;
+  text-align: center;
+}
+
+.chameleon-canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(60vh, 540px);
+  margin: 0 auto;
+  border-radius: 6px;
+  background: #050506;
+}
+
+.chameleon-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 440px;
+  margin: 16px auto 0;
+  text-align: left;
+}
+
+.chameleon-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.chameleon-button {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f1ece4;
+  font-family: "Manrope Variable", "Manrope", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.chameleon-button:hover {
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.chameleon-button--primary {
+  border-color: #b22234;
+  background: #b22234;
+  color: #fff;
+}
+
+.chameleon-button--primary:hover {
+  border-color: #cc2a3e;
+  background: #cc2a3e;
+}
+
+.chameleon-button:disabled,
+.chameleon-range:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.chameleon-button:focus-visible,
+.chameleon-range:focus-visible {
+  outline: 2px solid #7ce8ff;
+  outline-offset: 2px;
+}
+
+.chameleon-range-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(241, 236, 228, 0.68);
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.chameleon-percent {
+  flex-shrink: 0;
+  color: #f1ece4;
+  font-variant-numeric: tabular-nums;
+}
+
+.chameleon-range {
+  width: 100%;
+  accent-color: #c62b3d;
+  cursor: pointer;
+}
