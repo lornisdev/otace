@@ -476,3 +476,28 @@ textarea.form-control {
   cursor: default;
   opacity: 0.6;
 }
+
+/* ---------- Brújula HUD de Filosofía ---------- */
+#compass-needle {
+  transform-origin: 390px 420px;
+  transform-box: view-box;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #compass-needle {
+    transition: none;
+  }
+}
+
+@media (max-width: 520px) {
+  #philosophy-compass .hud-aux {
+    display: none;
+  }
+
+  #philosophy-compass #azimuth-label {
+    font-size: 26px;
+    letter-spacing: 0.4px;
+  }
+}

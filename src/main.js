@@ -1,6 +1,8 @@
 import { initContactForm } from './contact-form.js';
+import { initCompass } from './compass.js';
 
 initContactForm();
+initCompass();
 
 const THEME_KEY = 'otace-theme';
 const root = document.documentElement;
