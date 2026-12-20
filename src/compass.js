@@ -1,7 +1,7 @@
 /**
  * Brújula de #filosofia.
  *
- * La aguja barre de 10° a 95° según el avance del bloque visual de #filosofia
+ * La aguja barre de 95° a 10° según el avance del bloque visual de #filosofia
  * por el viewport. El cálculo se hace con getBoundingClientRect y se suaviza
  * con una transición CSS; aquí solo se escriben el ángulo y la lectura HUD.
  */
@@ -13,8 +13,8 @@ export function initCompass() {
 
   if (!section || !compassVisual || !needle || !azimuthLabel) return;
 
-  const START_ANGLE = 10;
-  const END_ANGLE = 95;
+  const START_ANGLE = 95;
+  const END_ANGLE = 10;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const controller = new AbortController();
 
