@@ -503,24 +503,6 @@ textarea.form-control {
 }
 
 /* ---------- Camaleón de Contenidos adaptables ---------- */
-.chameleon-panel {
-  --chameleon-glow: 20, 150, 190;
-  position: relative;
-  overflow: hidden;
-  padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  background:
-    radial-gradient(60% 55% at 50% 42%, rgba(var(--chameleon-glow), 0.32), transparent 70%),
-    #050506;
-  box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.35),
-    0 0 80px rgba(var(--chameleon-glow), 0.2);
-  color: #f1ece4;
-  font-family: "Inter Variable", "Inter", sans-serif;
-  text-align: center;
-}
-
 .chameleon-canvas {
   display: block;
   width: auto;
@@ -529,5 +511,4 @@ textarea.form-control {
   max-height: min(60vh, 540px);
   margin: 0 auto;
   border-radius: 6px;
-  background: #050506;
 }

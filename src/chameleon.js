@@ -2,20 +2,20 @@
  * Camaleón de #formaciones.
  *
  * Replica el efecto del demo adjunto: la foto se recolorea por oleadas desde
- * la cabeza y el halo del panel pasa de cian a rojo. El canvas conserva las
- * escamas porque solo se transforman los píxeles con color y brillo.
+ * la cabeza. El canvas conserva las escamas porque solo se transforman los
+ * píxeles con color y brillo. La imagen y la rama se recortan sobre fondo
+ * transparente, así que la sección se ve a través.
  *
- * La intensidad ya no se controla con botones: P se calcula a partir de la
- * posición del bloque visual dentro del viewport. Al bajar el scroll sube hacia
- * 1; al subir, baja hacia 0. Respeta prefers-reduced-motion mostrando el estado
- * final sin animación.
+ * La intensidad no se controla con botones: P sigue el recorrido completo de
+ * la sección por el viewport. Empieza a cambiar cuando la sección entra y
+ * continúa durante todo su desplazamiento; al subir, retrocede. Respeta
+ * prefers-reduced-motion mostrando el estado final sin animación.
  */
 export function initChameleon() {
-  const figure = document.querySelector('[data-chameleon]');
-  const panel = document.getElementById('chameleon-panel');
+  const section = document.getElementById('formaciones');
   const canvas = document.getElementById('chameleon-canvas');
 
-  if (!figure || !panel || !canvas) return;
+  if (!section || !canvas) return;
 
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return;
@@ -24,8 +24,6 @@ export function initChameleon() {
   const controller = new AbortController();
   const SPREAD = 0.45;
   const IMAGE_SRC = './assets/formaciones/chameleon.webp';
-  const START_VIEWPORT_RATIO = 0.85;
-  const END_VIEWPORT_RATIO = 0.25;
   const HUE_MAP = [
     [0, 12],
     [40, 30],
@@ -153,12 +151,6 @@ export function initChameleon() {
     }
 
     ctx.putImageData(out, 0, 0);
-
-    const e = ss(0, 1, P);
-    panel.style.setProperty(
-      '--chameleon-glow',
-      `${Math.round(lerp(20, 205, e))},${Math.round(lerp(150, 55, e))},${Math.round(lerp(190, 30, e))}`
-    );
   }
 
   function initialize() {
@@ -258,13 +250,14 @@ export function initChameleon() {
       return;
     }
 
-    const rect = figure.getBoundingClientRect();
+    const rect = section.getBoundingClientRect();
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-    const startTop = viewportHeight * START_VIEWPORT_RATIO;
-    const endTop = viewportHeight * END_VIEWPORT_RATIO;
-    const range = startTop - endTop;
+    const range = viewportHeight + rect.height;
 
-    P = range > 0 ? clamp((startTop - rect.top) / range, 0, 1) : 0;
+    // Recorrido completo de #formaciones: 0 al entrar por abajo, 1 al salir por arriba.
+    // El suavizado evita que el cambio se perciba como un salto al empezar o terminar.
+    const progress = range > 0 ? clamp((viewportHeight - rect.top) / range, 0, 1) : 0;
+    P = progress * progress * (3 - 2 * progress);
     if (lastRenderedP === P) return;
     lastRenderedP = P;
     render();

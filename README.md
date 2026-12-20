@@ -85,7 +85,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Radar interactivo:** la barra permite hacer crecer y decrecer la gráfica; al usarla, el control pasa a modo manual y se puede volver al recorrido con «Volver al recorrido».
 - **Scroll:** en escritorio y tablet el hero se mantiene fijo mientras la gráfica crece; en móvil crece a medida que la tarjeta del radar sube en la pantalla.
 - **Brújula HUD:** SVG inline con aguja de 28° a 10° accionada por el scroll; el bloque visual queda fijo en escritorio y la lectura `AZIMUTH` se actualiza con la aguja. Respeta `prefers-reduced-motion`.
-- **Camaleón:** reproduce el efecto de cambio de color por oleadas del demo adjunto; la intensidad sigue el scroll (sube al bajar y baja al subir). No tiene botones ni deslizador. Respeta `prefers-reduced-motion`.
+- **Camaleón:** reproduce el efecto de cambio de color por oleadas del demo adjunto; la intensidad recorre toda la sección con el scroll (empieza al entrar, sube al bajar y retrocede al subir), con suavizado. No tiene botones ni deslizador. La imagen está recortada sobre fondo transparente: solo se ven el camaleón y la rama. Respeta `prefers-reduced-motion`.
 - **Modo oscuro:** sigue la preferencia del sistema, se guarda en `localStorage` y se puede alternar sin recargar.
 - **Acordeón exclusivo:** al abrir un ítem se cierran los demás, incluidos los de Filosofía y Catálogo.
 - **Signos `+` / `−`:** controlados por CSS, sin chevrones.
