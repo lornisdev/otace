@@ -1,9 +1,9 @@
 /**
  * Brújula de #filosofia.
  *
- * La aguja barre 80° (de 28° a -52°) según el avance del bloque visual de
- * #filosofia por el viewport. El cálculo se hace con getBoundingClientRect y se
- * suaviza con una transición CSS; aquí solo se escriben el ángulo y la lectura HUD.
+ * La aguja barre de 10° a 95° según el avance del bloque visual de #filosofia
+ * por el viewport. El cálculo se hace con getBoundingClientRect y se suaviza
+ * con una transición CSS; aquí solo se escriben el ángulo y la lectura HUD.
  */
 export function initCompass() {
   const section = document.getElementById('filosofia');
@@ -13,9 +13,8 @@ export function initCompass() {
 
   if (!section || !compassVisual || !needle || !azimuthLabel) return;
 
-  const START_ANGLE = 28;
-  const SWEEP_ANGLE = 80;
-  const END_ANGLE = START_ANGLE - SWEEP_ANGLE;
+  const START_ANGLE = 10;
+  const END_ANGLE = 95;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const controller = new AbortController();
 
@@ -27,7 +26,7 @@ export function initCompass() {
   function setAngle(angle) {
     const normalized = ((angle % 360) + 360) % 360;
     const formatted = normalized.toFixed(1).padStart(5, '0');
-    const direction = angle < 0 ? 'N-NW' : 'N-NE';
+    const direction = angle < 45 ? 'N-NE' : angle < 90 ? 'NE' : 'E';
 
     needle.style.transform = `rotate(${angle.toFixed(2)}deg)`;
 
