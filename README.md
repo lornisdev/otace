@@ -21,8 +21,9 @@ Sitio web de **OTACE CA**, empresa venezolana de formación y desarrollo de capa
 - [Tailwind CSS](https://tailwindcss.com/) 3.4
 - JavaScript vanilla
 - Supabase para persistir consultas (tabla `contact_leads` con RLS)
+- Notificaciones de Telegram mediante una Vercel Function (Bot API)
 - Fuentes **Manrope** e **Inter** autoalojadas con Fontsource
-- Supabase como backend del formulario; los canales directos siguen siendo enlaces sin intermediarios
+- Formulario con doble canal: Supabase y notificación a Telegram; los canales directos siguen siendo enlaces sin intermediarios
 
 ## Desarrollo
 
@@ -51,6 +52,8 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 ```text
 .
 ├── index.html                 # Página única y contenido
+├── api/
+│   └── notify.js              # Vercel Function: consulta → Telegram
 ├── public/
 │   ├── favicon.png
 │   └── assets/
@@ -78,7 +81,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Quiénes somos:** presentación de OTACE CA y perfiles de Ing. Lornis Hervilla e Ing. Enrique Rivero.
 - **Filosofía de trabajo:** banda oscura con el Modelo Excelencia 360, brújula HUD en SVG inline y seis acordeones.
 - **Catálogo:** 10 charlas y 18 formaciones, agrupadas en tres categorías, con un camaleón que se enciende al bajar el scroll y refuerza la idea de adaptación.
-- **Contáctanos:** WhatsApp, Telegram, correo, llamadas directas y formulario de contacto persistido en Supabase.
+- **Contáctanos:** WhatsApp, Telegram, correo, llamadas directas y formulario de contacto persistido en Supabase con notificación a Telegram.
 
 ## Comportamiento
 
@@ -92,8 +95,21 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Navegación:** enlace activo según la sección visible, menú móvil accesible y enlace para saltar al contenido.
 - **Responsive:** una columna en móvil, dos columnas en perfiles desde `md`, y layout completo desde `lg`.
 - **Accesibilidad:** foco visible, contraste alto, textos alternativos, ARIA en el radar, la brújula, el camaleón y el menú, y respeto a `prefers-reduced-motion`.
-- **Formulario:** valida en cliente, guarda la consulta en `contact_leads` y no permite lecturas públicas. Si faltan las variables de Supabase, muestra un aviso y deriva a WhatsApp.
+- **Formulario:** valida en cliente, envía la consulta al endpoint de Telegram y la guarda en `contact_leads`; no permite lecturas públicas. Si falla un canal, el otro puede completar la recepción.
 - **Rendimiento:** Tailwind compilado, fuentes locales y sin dependencias de CDN.
+
+## Notificaciones de Telegram
+
+El formulario hace `POST` a `api/notify.js`, que envía la consulta al grupo **OTACE** mediante la Bot API. El token nunca se expone al navegador.
+
+Variables necesarias en Vercel:
+
+```text
+TELEGRAM_BOT_TOKEN=<token de BotFather>
+TELEGRAM_CHAT_ID=-5507254509
+```
+
+La función acepta peticiones desde el dominio de Vercel y desde GitHub Pages. El bot debe estar en el grupo y tener permiso para enviar mensajes.
 
 ## Supabase
 
@@ -119,9 +135,9 @@ Nunca uses la `service_role` / secret key en variables `VITE_*` ni en el navegad
 
 ## Datos pendientes antes de publicar
 
-### Correo y Telegram
+### Correo y enlace público de Telegram
 
-No se proporcionaron el correo institucional ni el usuario de Telegram. Están marcados en `index.html`:
+El formulario ya notifica al grupo privado de Telegram. Siguen pendientes el correo institucional y el usuario público de Telegram para las tarjetas de contacto. Están marcados en `index.html`:
 
 - `[CORREO_DE_OTACE_CA]` → reemplazar por el correo real y actualizar el `mailto:`.
 - `[USUARIO_DE_TELEGRAM]` → reemplazar por el usuario real y actualizar el enlace `https://t.me/…`.

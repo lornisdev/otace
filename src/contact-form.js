@@ -2,18 +2,39 @@ import { supabase } from './supabase.js';
 
 export function initContactForm() {
   const form = document.getElementById('lead-form');
-  const fallback = document.getElementById('lead-form-fallback');
   const status = document.getElementById('lead-status');
   const submitButton = document.getElementById('lead-submit');
 
   if (!form) return;
 
-  // Keep the page useful if the Supabase environment variables are not set.
-  if (!supabase) {
-    form.hidden = true;
-    fallback?.removeAttribute('hidden');
-    return;
-  }
+  const notifyEndpoint =
+    import.meta.env.VITE_NOTIFY_ENDPOINT ||
+    (window.location.hostname.endsWith('github.io')
+      ? 'https://otace-ten.vercel.app/api/notify'
+      : '/api/notify');
+
+  const notifyLead = async (payload) => {
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+
+    try {
+      const response = await fetch(notifyEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.error || `No se pudo notificar (${response.status}).`);
+      }
+
+      return response.json().catch(() => ({ ok: true }));
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
+  };
 
   const fields = {
     name: document.getElementById('lead-name'),
@@ -80,13 +101,39 @@ export function initContactForm() {
     setStatus('Enviando tu consulta…');
 
     try {
-      const { error } = await supabase.from('contact_leads').insert(payload);
-      if (error) throw error;
+      const databaseRequest = supabase
+        ? supabase.from('contact_leads').insert(payload)
+        : Promise.resolve({ error: null });
+      const [databaseResult, notifyResult] = await Promise.allSettled([
+        databaseRequest,
+        notifyLead(payload),
+      ]);
+
+      const databaseOk =
+        databaseResult.status === 'fulfilled' && !databaseResult.value?.error;
+      const notifyOk = notifyResult.status === 'fulfilled';
+
+      if (!databaseOk) {
+        console.error(
+          'No se pudo guardar la consulta:',
+          databaseResult.status === 'fulfilled'
+            ? databaseResult.value?.error
+            : databaseResult.reason
+        );
+      }
+
+      if (!notifyOk) {
+        console.error('No se pudo notificar la consulta:', notifyResult.reason);
+      }
+
+      if (!databaseOk && !notifyOk) {
+        throw new Error('No se pudo guardar ni notificar la consulta.');
+      }
 
       form.reset();
       setStatus('Gracias. Recibimos tu consulta; te escribiremos pronto.', 'success');
     } catch (error) {
-      console.error('No se pudo guardar la consulta:', error);
+      console.error('No se pudo enviar la consulta:', error);
       setStatus(
         'No pudimos enviar tu consulta. Inténtalo de nuevo o escríbenos por WhatsApp.',
         'error'
