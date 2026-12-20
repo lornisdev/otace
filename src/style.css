@@ -554,3 +554,396 @@ textarea.form-control {
     transition: none;
   }
 }
+
+/* ---------- Acceso y panel de miembros ---------- */
+.auth-dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.auth-dialog::backdrop {
+  background: rgb(11 16 33 / 0.58);
+  backdrop-filter: blur(3px);
+}
+
+.auth-dialog-panel {
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 1.5rem;
+  box-shadow: 0 24px 70px rgb(11 16 33 / 0.28);
+}
+
+.auth-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  color: #42455d;
+}
+
+.auth-dialog-close:hover {
+  background: #eff1f8;
+}
+
+.dark .auth-dialog-close {
+  color: #b8c0cc;
+}
+
+.dark .auth-dialog-close:hover {
+  background: #202a4e;
+}
+
+.auth-dialog-close:focus-visible,
+.auth-tab:focus-visible,
+.auth-google:focus-visible,
+.auth-submit:focus-visible,
+.auth-link:focus-visible,
+.auth-logout:focus-visible {
+  outline: 2px solid #3c3b6e;
+  outline-offset: 2px;
+}
+
+.dark .auth-dialog-close:focus-visible,
+.dark .auth-tab:focus-visible,
+.dark .auth-google:focus-visible,
+.dark .auth-submit:focus-visible,
+.dark .auth-link:focus-visible,
+.dark .auth-logout:focus-visible {
+  outline-color: #e8ecf2;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  padding: 0.25rem;
+  border-radius: 0.65rem;
+  background: #eff1f8;
+}
+
+.dark .auth-tabs {
+  background: #202a4e;
+}
+
+.auth-tab {
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #42455d;
+}
+
+.dark .auth-tab {
+  color: #b8c0cc;
+}
+
+.auth-tab[aria-selected="true"] {
+  background: #ffffff;
+  color: #3c3b6e;
+  box-shadow: 0 1px 5px rgb(11 16 33 / 0.1);
+}
+
+.dark .auth-tab[aria-selected="true"] {
+  background: #111730;
+  color: #f3f4f6;
+}
+
+.auth-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  border: 1px solid #d5d8e6;
+  border-radius: 0.55rem;
+  background: #ffffff;
+  color: #161a30;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.auth-google:hover {
+  background: #f7f8fc;
+}
+
+.dark .auth-google {
+  border-color: #2d354c;
+  background: #111730;
+  color: #f3f4f6;
+}
+
+.dark .auth-google:hover {
+  background: #202a4e;
+}
+
+.auth-separator {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.1rem 0 0.8rem;
+  color: #42455d;
+  font-size: 0.75rem;
+}
+
+.auth-separator::before,
+.auth-separator::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d5d8e6;
+}
+
+.dark .auth-separator {
+  color: #b8c0cc;
+}
+
+.dark .auth-separator::before,
+.dark .auth-separator::after {
+  background: #2d354c;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.auth-form .form-control {
+  margin-bottom: 0.25rem;
+}
+
+.auth-submit {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  border-radius: 0.55rem;
+  background: #b22234;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.auth-submit:hover {
+  background: #951b2a;
+}
+
+.auth-link {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  color: #3c3b6e;
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark .auth-link {
+  color: #e8ecf2;
+}
+
+.auth-logout {
+  margin-top: 0.75rem;
+  color: #b22234;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark .auth-logout {
+  color: #ff6b78;
+}
+
+.auth-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.5rem;
+  color: #42455d;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.dark .auth-check {
+  color: #b8c0cc;
+}
+
+.auth-check input {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.08rem;
+  flex-shrink: 0;
+  accent-color: #3c3b6e;
+}
+
+/* ---------- Trivia y administración ---------- */
+.platform-card {
+  border: 1px solid #d5d8e6;
+  border-radius: 0.8rem;
+  background: #ffffff;
+  padding: 1.25rem;
+}
+
+.dark .platform-card {
+  border-color: #2d354c;
+  background: #111730;
+}
+
+.platform-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  border-bottom: 1px solid #d5d8e6;
+  padding-bottom: 0.75rem;
+}
+
+.dark .platform-tabs {
+  border-color: #2d354c;
+}
+
+.platform-tab {
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #42455d;
+}
+
+.platform-tab[aria-selected="true"] {
+  background: #3c3b6e;
+  color: #ffffff;
+}
+
+.dark .platform-tab {
+  color: #b8c0cc;
+}
+
+.dark .platform-tab[aria-selected="true"] {
+  background: #e8ecf2;
+  color: #111730;
+}
+
+.platform-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.platform-table th,
+.platform-table td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid #e4e7f2;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dark .platform-table th,
+.dark .platform-table td {
+  border-color: #2d354c;
+}
+
+.platform-table th {
+  color: #42455d;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dark .platform-table th {
+  color: #b8c0cc;
+}
+
+.trivia-option {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d5d8e6;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: #161a30;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-align: left;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.trivia-option:hover:not(:disabled) {
+  border-color: #3c3b6e;
+  background: #f7f8fc;
+}
+
+.dark .trivia-option {
+  border-color: #2d354c;
+  background: #111730;
+  color: #f3f4f6;
+}
+
+.dark .trivia-option:hover:not(:disabled) {
+  border-color: #e8ecf2;
+  background: #202a4e;
+}
+
+.trivia-option:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.trivia-option[data-selected="true"] {
+  border-color: #3c3b6e;
+  background: #ececff;
+}
+
+.dark .trivia-option[data-selected="true"] {
+  border-color: #e8ecf2;
+  background: #202a4e;
+}
+
+.trivia-progress {
+  height: 0.45rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e4e7f2;
+}
+
+.dark .trivia-progress {
+  background: #2d354c;
+}
+
+.trivia-progress-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: #b22234;
+  transition: width 0.12s linear;
+}
+
+.dark .trivia-progress-fill {
+  background: #ff6b78;
+}
+
+@media (max-width: 640px) {
+  .auth-dialog-panel {
+    padding: 1.1rem;
+  }
+
+  .platform-table {
+    font-size: 0.72rem;
+  }
+}
+
+.nav-link {
+  white-space: nowrap;
+}

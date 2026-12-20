@@ -1,0 +1,1206 @@
+{
+  "topic": "Calidad",
+  "slug": "calidad",
+  "questions": [
+    {
+      "id": "cal-easy-001",
+      "difficulty": "easy",
+      "question": "¿Qué significa calidad en el contexto de la gestión de la calidad?",
+      "options": [
+        "El conjunto de costos de fabricación de un producto terminado.",
+        "La cantidad de ventas alcanzadas en un mercado.",
+        "El tiempo que tarda un proveedor en entregar insumos.",
+        "El grado en que un producto o servicio cumple los requisitos."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-easy-002",
+      "difficulty": "easy",
+      "question": "En calidad, ¿a quién se considera cliente de una organización?",
+      "options": [
+        "Solo a la persona que compra el producto en una tienda de la ciudad.",
+        "La persona u organización que recibe un producto o servicio.",
+        "Únicamente a los accionistas de la empresa.",
+        "Al proveedor que entrega los insumos."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-easy-003",
+      "difficulty": "easy",
+      "question": "¿Qué significa la sigla PDCA en el ciclo de mejora?",
+      "options": [
+        "Prevenir, Diseñar, Controlar y Auditar.",
+        "Planear, Delegar, Comprobar y Ajustar.",
+        "Planificar, Hacer, Verificar y Actuar.",
+        "Programar, Desarrollar, Corregir y Aprobar."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-easy-004",
+      "difficulty": "easy",
+      "question": "¿Cuál es el propósito principal del enfoque al cliente en un sistema de gestión de la calidad?",
+      "options": [
+        "Comprender y satisfacer las principales necesidades y expectativas del cliente.",
+        "Aumentar la producción sin considerar los requisitos ni las expectativas del cliente.",
+        "Reducir el número de clientes para atenderlos mejor.",
+        "Reemplazar los requisitos del cliente por los del proveedor."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-easy-005",
+      "difficulty": "easy",
+      "question": "¿Qué es una no conformidad?",
+      "options": [
+        "El incumplimiento de un requisito establecido.",
+        "Una oportunidad de mejora que aún no ha sido aprobada.",
+        "Un objetivo de calidad que se superó.",
+        "Una desviación permitida por la dirección."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-easy-006",
+      "difficulty": "easy",
+      "question": "¿Cuál es el propósito de una acción correctiva?",
+      "options": [
+        "Corregir el documento que contiene el error sin analizar sus causas.",
+        "Aplicar una sanción al responsable de la falla.",
+        "Eliminar la causa de una no conformidad para que no se repita.",
+        "Registrar la no conformidad sin realizar cambios."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-easy-007",
+      "difficulty": "easy",
+      "question": "¿Qué es un proceso?",
+      "options": [
+        "Un documento que detalla la misión, la visión y los valores de la organización.",
+        "Una inspección final aplicada a todos los productos.",
+        "Actividades interrelacionadas que transforman entradas en salidas.",
+        "Un puesto de trabajo con responsabilidades puntuales."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-easy-008",
+      "difficulty": "easy",
+      "question": "¿Qué es la norma ISO 9001?",
+      "options": [
+        "Una ley que obliga a todas las empresas a certificarse.",
+        "Una norma internacional de requisitos para la gestión de la calidad.",
+        "Un reglamento técnico que fija las especificaciones de cada producto.",
+        "Un método estadístico para calcular la capacidad de los procesos."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-easy-009",
+      "difficulty": "easy",
+      "question": "¿Qué es un indicador de calidad?",
+      "options": [
+        "Una opinión informal acerca de la calidad percibida.",
+        "Un documento que describe cómo realizar una tarea.",
+        "Una medida que evalúa el desempeño de un proceso.",
+        "Una meta cualitativa que no puede medirse."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-easy-010",
+      "difficulty": "easy",
+      "question": "¿Para qué se utiliza una hoja de verificación o lista de chequeo en calidad?",
+      "options": [
+        "Para representar la jerarquía de puestos y las líneas de mando de la empresa.",
+        "Para calcular el precio de venta de un producto.",
+        "Para registrar de manera ordenada la ocurrencia de eventos.",
+        "Para definir la estructura del presupuesto anual."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-easy-011",
+      "difficulty": "easy",
+      "question": "¿Cuál es una regla básica de la lluvia de ideas?",
+      "options": [
+        "Generar ideas sin criticarlas en la sesión de trabajo.",
+        "Aceptar solo las ideas propuestas por la dirección.",
+        "Eliminar de inmediato las ideas que parezcan poco viables.",
+        "Limitar la participación a una sola persona por área."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-easy-012",
+      "difficulty": "easy",
+      "question": "¿Qué idea central resume el principio de Pareto aplicado a la calidad?",
+      "options": [
+        "Todas las causas de un problema tienen siempre la misma importancia.",
+        "Pocas causas suelen explicar la mayor parte del efecto observado.",
+        "La calidad depende únicamente del número de inspecciones realizadas.",
+        "Todo problema debe resolverse empezando por su síntoma más visible."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-easy-013",
+      "difficulty": "easy",
+      "question": "¿Para qué se usa un diagrama de causa y efecto, también llamado diagrama de Ishikawa?",
+      "options": [
+        "Para calcular el valor de la depreciación de un equipo.",
+        "Para identificar posibles causas de un problema.",
+        "Para asignar los turnos de trabajo del personal operativo.",
+        "Para medir la satisfacción del cliente con una encuesta."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-easy-014",
+      "difficulty": "easy",
+      "question": "¿Qué se busca con el control estadístico de procesos?",
+      "options": [
+        "Aumentar el número de productos fabricados sin importar la variación.",
+        "Eliminar la necesidad de documentar los procedimientos.",
+        "Sustituir por completo las auditorías internas.",
+        "Monitorear la variación para distinguir causas comunes de especiales."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-easy-015",
+      "difficulty": "easy",
+      "question": "¿Qué es el riesgo en el contexto de los sistemas de gestión?",
+      "options": [
+        "Una falla que ya ocurrió y fue documentada.",
+        "El costo de las materias primas de un producto terminado.",
+        "Una acción correctiva que aún no se ha verificado.",
+        "El efecto de la incertidumbre sobre los resultados."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-easy-016",
+      "difficulty": "easy",
+      "question": "¿Qué es la mejora continua?",
+      "options": [
+        "Un esfuerzo permanente por mejorar la capacidad de cumplir requisitos.",
+        "Una actividad que se realiza una sola vez al año para corregir errores.",
+        "La repetición de las mismas tareas sin modificar los procesos.",
+        "La reducción de controles para disminuir el costo de producción."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-easy-017",
+      "difficulty": "easy",
+      "question": "¿Qué es un procedimiento en un sistema de gestión?",
+      "options": [
+        "Un resultado tangible que se entrega al cliente.",
+        "Un registro histórico de los errores cometidos en la producción.",
+        "Una meta de desempeño establecida para un año.",
+        "Una forma especificada de realizar una actividad."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-easy-018",
+      "difficulty": "easy",
+      "question": "¿Quién es responsable de establecer la política de calidad de una organización?",
+      "options": [
+        "El área de compras.",
+        "Los clientes de la organización.",
+        "El auditor externo que otorga la certificación.",
+        "La alta dirección de la organización."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-easy-019",
+      "difficulty": "easy",
+      "question": "¿Qué es una auditoría de calidad?",
+      "options": [
+        "Una reunión informal para escuchar quejas de los empleados.",
+        "Un examen independiente para verificar el cumplimiento de criterios.",
+        "Un conteo físico del inventario disponible en el almacén de la organización.",
+        "Un análisis de costos para fijar el precio de un producto."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-easy-020",
+      "difficulty": "easy",
+      "question": "¿Qué es la satisfacción del cliente?",
+      "options": [
+        "La percepción del cliente sobre el cumplimiento de sus necesidades y expectativas.",
+        "La cantidad de productos que el cliente compra cada mes.",
+        "La opinión del personal sobre la empresa y sus condiciones laborales.",
+        "El precio que el cliente está dispuesto a pagar por un producto según su percepción de la marca."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-medium-001",
+      "difficulty": "medium",
+      "question": "¿Cuál es la diferencia entre verificación y validación?",
+      "options": [
+        "La verificación se aplica solo a documentos y la validación solo a servicios.",
+        "La verificación confirma el cumplimiento de requisitos; la validación, que el producto satisface su uso previsto.",
+        "La verificación la realiza el cliente y la validación el proveedor.",
+        "La validación confirma el cumplimiento de especificaciones; la verificación confirma la satisfacción del cliente."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-medium-002",
+      "difficulty": "medium",
+      "question": "¿Para qué se utiliza la técnica de los cinco porqués?",
+      "options": [
+        "Para indagar en las relaciones causa-efecto hasta llegar a una causa raíz.",
+        "Para contar cuántas fallas ocurren durante un turno completo de trabajo en la planta.",
+        "Para asignar cinco responsables a cada tarea.",
+        "Para clasificar los productos de una línea en cinco categorías."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-medium-003",
+      "difficulty": "medium",
+      "question": "¿Qué hace el enfoque Kaizen?",
+      "options": [
+        "Sustituye la mejora por auditorías externas periódicas.",
+        "Aplica únicamente mejoras tecnológicas de gran escala.",
+        "Se enfoca en reducir los salarios para disminuir costos.",
+        "Promueve la mejora incremental en el lugar de trabajo."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-medium-004",
+      "difficulty": "medium",
+      "question": "¿Qué es un dispositivo poka-yoke?",
+      "options": [
+        "Un mecanismo que previene los errores humanos en un proceso.",
+        "Un tipo de auditoría de segunda parte aplicada a proveedores.",
+        "Un gráfico para seguir la variación de un proceso.",
+        "Una estimación de los costos de la calidad."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-medium-005",
+      "difficulty": "medium",
+      "question": "¿Cuál es el propósito principal de la metodología Lean?",
+      "options": [
+        "Eliminar actividades que no agregan valor al cliente.",
+        "Aumentar al máximo la capacidad de inventario.",
+        "Agregar controles documentales a todas las tareas.",
+        "Reducir la variedad de productos y atender un solo cliente."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-medium-006",
+      "difficulty": "medium",
+      "question": "¿Qué busca principalmente Six Sigma?",
+      "options": [
+        "Eliminar la planificación de los procesos.",
+        "Sustituir la medición por opiniones de los operarios.",
+        "Reducir la variación y los defectos de los procesos.",
+        "Incrementar la variación para detectar fallas más rápido."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-medium-007",
+      "difficulty": "medium",
+      "question": "¿Cuál es un ejemplo de costo de prevención de la calidad?",
+      "options": [
+        "El retrabajo de un producto antes de entregarlo.",
+        "La capacitación del personal en calidad.",
+        "Las quejas atendidas después de la venta.",
+        "La inspección final de los productos."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-medium-008",
+      "difficulty": "medium",
+      "question": "¿Cuál es un ejemplo de costo de falla externa?",
+      "options": [
+        "La planificación de la producción diaria de la planta industrial.",
+        "La calibración de los instrumentos.",
+        "La inspección de materias primas.",
+        "La atención de un reclamo por un producto defectuoso."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-medium-009",
+      "difficulty": "medium",
+      "question": "¿Cuál es la diferencia entre corrección y acción correctiva?",
+      "options": [
+        "La corrección elimina la no conformidad; la acción correctiva elimina la causa.",
+        "La corrección elimina la causa; la acción correctiva elimina la no conformidad.",
+        "La corrección se aplica a auditorías y la acción correctiva a inspecciones.",
+        "La corrección requiere análisis de causa raíz y la acción correctiva no."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-medium-010",
+      "difficulty": "medium",
+      "question": "¿Qué significa verificar la eficacia de una acción correctiva?",
+      "options": [
+        "Comprobar que el documento fue firmado por los responsables.",
+        "Contar cuántas acciones se implementaron en el periodo.",
+        "Registrar la acción en el listado de pendientes.",
+        "Comprobar que la acción eliminó la causa del problema."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-medium-011",
+      "difficulty": "medium",
+      "question": "¿Qué es la evidencia objetiva en una auditoría?",
+      "options": [
+        "La opinión personal del auditor sobre el desempeño del área auditada durante el periodo.",
+        "Una promesa verbal de mejora realizada por el auditado.",
+        "Información verificable que demuestra el cumplimiento o incumplimiento de un criterio.",
+        "El presupuesto asignado al área auditada."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-medium-012",
+      "difficulty": "medium",
+      "question": "¿Qué es una auditoría de tercera parte?",
+      "options": [
+        "Una auditoría realizada por el cliente de la organización.",
+        "Una auditoría realizada por un organismo certificador independiente.",
+        "Una auditoría realizada por el personal del mismo proceso que se audita.",
+        "Una auditoría realizada por un proveedor de confianza."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-medium-013",
+      "difficulty": "medium",
+      "question": "¿Por qué un auditor interno no debe auditar su propio trabajo?",
+      "options": [
+        "Porque no conoce suficientemente el proceso.",
+        "Porque la norma lo prohíbe solo en ciertos sectores.",
+        "Para preservar la independencia de la auditoría.",
+        "Porque el auditor debe limitarse a revisar documentos."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-medium-014",
+      "difficulty": "medium",
+      "question": "¿Qué es la trazabilidad de un producto?",
+      "options": [
+        "La capacidad de vender el producto en varios países de la región y del mundo.",
+        "La capacidad de rastrear el historial, la aplicación y la ubicación.",
+        "El tiempo total que tarda el producto en fabricarse.",
+        "El número de inspecciones que se le realizaron."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-medium-015",
+      "difficulty": "medium",
+      "question": "¿Qué es un registro de calidad?",
+      "options": [
+        "Un documento que se actualiza con cada versión del proceso y sus formatos.",
+        "Una meta establecida por la dirección.",
+        "Un instrumento de medición calibrado.",
+        "Información documentada que evidencia resultados o actividades."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-medium-016",
+      "difficulty": "medium",
+      "question": "¿Qué característica debe tener un objetivo de calidad?",
+      "options": [
+        "Ser general y no cuantificable.",
+        "Ser medible y coherente con la política de calidad.",
+        "Depender exclusivamente de la opinión de un cliente.",
+        "Cambiar cada semana sin registrar el motivo."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-medium-017",
+      "difficulty": "medium",
+      "question": "¿Para qué sirve la política de calidad?",
+      "options": [
+        "Describe las instrucciones detalladas para operar cada máquina.",
+        "Establece el compromiso de la organización con la calidad.",
+        "Contiene el listado de proveedores aprobados.",
+        "Registra los resultados de las auditorías del año."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-medium-018",
+      "difficulty": "medium",
+      "question": "¿Cuál es la diferencia entre eficacia y eficiencia?",
+      "options": [
+        "La eficacia se refiere a los costos y la eficiencia a los plazos.",
+        "La eficacia es cumplir el presupuesto anual y la eficiencia es cumplir la meta de ventas del año.",
+        "La eficacia es lograr los resultados previstos; la eficiencia es optimizar los recursos.",
+        "La eficacia es producir más rápido y la eficiencia es producir más."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-medium-019",
+      "difficulty": "medium",
+      "question": "¿Qué es un KPI?",
+      "options": [
+        "Un indicador clave de desempeño.",
+        "Un método de auditoría de procesos.",
+        "Un formato de instructivo de trabajo.",
+        "Un tipo de no conformidad mayor."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-medium-020",
+      "difficulty": "medium",
+      "question": "¿Qué representa la sigla SIPOC en el mapeo de procesos?",
+      "options": [
+        "Sistema, inspección, producto, operación y control.",
+        "Selección, identificación, planificación, observación y corrección.",
+        "Seguimiento, indicadores, planes, objetivos y costos.",
+        "Proveedores, entradas, proceso, salidas y clientes."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-medium-021",
+      "difficulty": "medium",
+      "question": "¿Para qué sirve un mapa de proceso?",
+      "options": [
+        "Para documentar únicamente las sanciones del personal de la empresa.",
+        "Para calcular el valor de los activos de la empresa.",
+        "Para visualizar la secuencia y las interrelaciones de un proceso.",
+        "Para reemplazar los requisitos legales aplicables."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-medium-022",
+      "difficulty": "medium",
+      "question": "¿Por qué se dice que una queja del cliente es información valiosa?",
+      "options": [
+        "Porque elimina la necesidad de medir la satisfacción de los clientes.",
+        "Porque demuestra que el producto no requiere cambios.",
+        "Porque revela expectativas no satisfechas y oportunidades de mejora.",
+        "Porque reemplaza la auditoría interna del proceso."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-medium-023",
+      "difficulty": "medium",
+      "question": "¿Cuál es la finalidad del despliegue de la función de calidad, conocido como QFD?",
+      "options": [
+        "Traducir las necesidades del cliente en requisitos de diseño.",
+        "Asignar responsabilidades disciplinarias al personal de la organización.",
+        "Aumentar el tamaño del lote para reducir costos.",
+        "Sustituir los estándares de calidad por metas de ventas."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-medium-024",
+      "difficulty": "medium",
+      "question": "¿Qué es la estratificación en el análisis de datos de calidad?",
+      "options": [
+        "Eliminar los valores que no coinciden con el promedio del conjunto de datos.",
+        "Separar los datos en grupos para detectar patrones y diferencias.",
+        "Reemplazar los datos medidos por estimaciones.",
+        "Redondear todos los valores a la misma cifra."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-medium-025",
+      "difficulty": "medium",
+      "question": "¿Qué muestra un histograma?",
+      "options": [
+        "La relación causa-efecto entre dos variables.",
+        "La distribución de frecuencias de los datos.",
+        "La secuencia de pasos de un procedimiento.",
+        "La jerarquía de responsabilidades de un área."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-medium-026",
+      "difficulty": "medium",
+      "question": "¿Para qué se utiliza un diagrama de dispersión?",
+      "options": [
+        "Para mostrar la estructura organizacional.",
+        "Para priorizar proveedores según su ubicación.",
+        "Para describir las etapas de un proceso.",
+        "Para observar la relación entre dos variables."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-medium-027",
+      "difficulty": "medium",
+      "question": "¿Cuál es el propósito de un gráfico de control?",
+      "options": [
+        "Mostrar la evolución de las ventas mensuales por región, producto y vendedor.",
+        "Comparar el desempeño de los empleados en una evaluación anual.",
+        "Distinguir la variación esperada de la provocada por una causa especial.",
+        "Definir los requisitos legales de un producto."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-medium-028",
+      "difficulty": "medium",
+      "question": "¿Qué diferencia hay entre una causa común y una causa especial de variación?",
+      "options": [
+        "La común es inherente al proceso; la especial proviene de un factor externo.",
+        "La común solo ocurre en los servicios; la especial solo en la manufactura industrial.",
+        "La común se puede eliminar sin datos; la especial no.",
+        "La común es siempre humana; la especial es siempre mecánica."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-medium-029",
+      "difficulty": "medium",
+      "question": "¿Por qué se utiliza el muestreo en lugar de inspeccionar el 100 % de los productos en algunos casos?",
+      "options": [
+        "Porque reduce costos y tiempo cuando el riesgo es aceptable.",
+        "Porque garantiza que ningún producto defectuoso llegue al cliente.",
+        "Porque elimina la variación del proceso de producción.",
+        "Porque permite prescindir de las especificaciones del producto."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-medium-030",
+      "difficulty": "medium",
+      "question": "¿Qué es la calibración de un instrumento de medición?",
+      "options": [
+        "Limpiar y lubricar el equipo para prolongar su vida útil.",
+        "Ajustar el precio de venta del producto medido.",
+        "Certificar que el instrumento nunca se equivoca.",
+        "Comparar su indicación con una referencia trazable."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-hard-001",
+      "difficulty": "hard",
+      "question": "¿Cuál es la diferencia principal entre Cp y Cpk?",
+      "options": [
+        "Cp mide la capacidad potencial; Cpk considera el centrado.",
+        "Cp se aplica solo a datos de atributos y Cpk a datos continuos.",
+        "Cp se calcula con especificaciones y Cpk con los límites de control.",
+        "Cpk es siempre mayor que Cp."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-002",
+      "difficulty": "hard",
+      "question": "Un proceso tiene un Cp alto y un Cpk bajo. ¿Qué indica esa situación?",
+      "options": [
+        "La variación del proceso es muy alta y no tiene capacidad potencial.",
+        "El proceso está centrado y cumple ampliamente las especificaciones establecidas por el cliente.",
+        "Tiene capacidad potencial, pero está descentrado respecto a las especificaciones.",
+        "Los límites de especificación se calcularon con datos del proceso."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-hard-003",
+      "difficulty": "hard",
+      "question": "¿Cuál es la diferencia entre los límites de control y los límites de especificación?",
+      "options": [
+        "Los límites de control los fija el cliente; los de especificación se calculan con los datos.",
+        "Los límites de control son siempre más amplios que los de especificación.",
+        "Los límites de control reflejan el proceso; los de especificación, el diseño.",
+        "Ambos se calculan con la misma fórmula y tienen el mismo significado."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-hard-004",
+      "difficulty": "hard",
+      "question": "¿Por qué la capacidad del proceso debe evaluarse cuando el proceso está en control estadístico?",
+      "options": [
+        "Porque los procesos inestables tienen siempre mejor capacidad.",
+        "Porque solo entonces la variación es predecible y la capacidad, confiable.",
+        "Porque el control estadístico elimina la necesidad de especificaciones.",
+        "Porque así se pueden usar datos de atributos en lugar de variables continuas."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-005",
+      "difficulty": "hard",
+      "question": "En un gráfico de control, un punto fuera de los límites de control sugiere...",
+      "options": [
+        "Que el proceso está funcionando correctamente sin variación.",
+        "La presencia de una causa especial que conviene investigar.",
+        "Que los límites de especificación deben ampliarse.",
+        "Que el tamaño de la muestra debe reducirse a cero."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-006",
+      "difficulty": "hard",
+      "question": "¿Qué efecto suele tener el ajuste excesivo o sobreajuste de un proceso (tampering)?",
+      "options": [
+        "Reduce siempre la variación porque corrige desviaciones.",
+        "Elimina la necesidad de usar gráficos de control.",
+        "Mejora la capacidad sin afectar el desempeño del proceso.",
+        "Puede aumentar la variación ante causas comunes."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-hard-007",
+      "difficulty": "hard",
+      "question": "¿Qué gráfico de control se usa de forma habitual para la proporción de unidades no conformes?",
+      "options": [
+        "El gráfico X-bar y R.",
+        "El gráfico c solo para variables continuas.",
+        "El gráfico p, para proporciones.",
+        "El histograma acumulado."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-hard-008",
+      "difficulty": "hard",
+      "question": "¿Para qué tipo de datos se usa un gráfico X-bar y R?",
+      "options": [
+        "Para proporciones de unidades conformes.",
+        "Para datos continuos medidos en subgrupos.",
+        "Para el número de defectos por unidad cuando no hay subgrupos.",
+        "Para datos nominales sin orden."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-009",
+      "difficulty": "hard",
+      "question": "¿Qué representa la línea central en un gráfico de control?",
+      "options": [
+        "El límite de especificación superior del cliente.",
+        "El valor máximo permitido por la norma ISO 9001 para el proceso.",
+        "El valor promedio estimado del estadístico del proceso.",
+        "La meta de producción establecida por la dirección."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-hard-010",
+      "difficulty": "hard",
+      "question": "¿Qué significa que un proceso esté en control estadístico?",
+      "options": [
+        "Que todos los productos cumplen las especificaciones.",
+        "Que no existe ninguna variación en los datos.",
+        "Que la capacidad del proceso es igual a cero.",
+        "Que su variación se debe solo a causas comunes."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-hard-011",
+      "difficulty": "hard",
+      "question": "¿Por qué la inspección al 100 % no suele ser la mejor estrategia para garantizar la calidad?",
+      "options": [
+        "Porque impide identificar los productos conformes.",
+        "Porque es costosa y no elimina las causas de los defectos.",
+        "Porque reduce la variación del proceso a cero en todos los casos.",
+        "Porque no permite usar especificaciones de calidad."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-012",
+      "difficulty": "hard",
+      "question": "¿Qué riesgo existe al aceptar un lote con base en una muestra?",
+      "options": [
+        "Que el lote tenga unidades no conformes no muestreadas.",
+        "Que la muestra altere las características de todo el lote.",
+        "Que la inspección por muestreo elimine las causas de variación.",
+        "Que el cliente se entere de que se usó una muestra."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-013",
+      "difficulty": "hard",
+      "question": "¿Qué muestra una curva de característica operativa (curva CO) de un plan de muestreo?",
+      "options": [
+        "El costo total de inspección por unidad producida.",
+        "La probabilidad de aceptar un lote según su calidad.",
+        "El tiempo que tarda el proveedor en entregar el lote.",
+        "La capacidad del proceso cuando no hay especificaciones."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-014",
+      "difficulty": "hard",
+      "question": "¿Cuál es la diferencia entre repetibilidad y reproducibilidad en un estudio de medición?",
+      "options": [
+        "La repetibilidad evalúa un mismo operador; la reproducibilidad, varios operadores.",
+        "La repetibilidad se aplica a atributos y la reproducibilidad a variables.",
+        "La repetibilidad mide el error del cliente y la reproducibilidad el del proveedor.",
+        "La reproducibilidad solo se evalúa en laboratorios certificados."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-015",
+      "difficulty": "hard",
+      "question": "¿Qué significa trazabilidad metrológica?",
+      "options": [
+        "Que los productos se pueden ubicar en el almacén mediante un código de barras.",
+        "Que las mediciones se vinculen con referencias mediante calibraciones.",
+        "Que los instrumentos se compran siempre al mismo proveedor.",
+        "Que los resultados se registran en un formato electrónico."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-016",
+      "difficulty": "hard",
+      "question": "¿Qué es la incertidumbre de medición?",
+      "options": [
+        "El parámetro que caracteriza la dispersión de los valores medidos.",
+        "El error sistemático que siempre tiene el instrumento de medición.",
+        "La diferencia entre el valor medido y el valor de venta.",
+        "La cantidad de calibraciones realizadas en un año."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-017",
+      "difficulty": "hard",
+      "question": "En el enfoque clásico del AMEF, ¿qué tres factores se combinan para calcular el número de prioridad de riesgo (NPR)?",
+      "options": [
+        "Costo, tiempo y alcance.",
+        "Frecuencia, impacto ambiental y número de proveedores.",
+        "Severidad, ocurrencia y detección.",
+        "Número de auditorías, hallazgos y acciones correctivas."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-hard-018",
+      "difficulty": "hard",
+      "question": "En un AMEF, ¿qué implica una calificación alta en el factor de detección?",
+      "options": [
+        "Que el control tiene menor probabilidad de detectar la falla.",
+        "Que la falla es siempre grave para el cliente que recibe el producto.",
+        "Que la falla ocurre con mucha frecuencia.",
+        "Que la causa de la falla ya fue eliminada."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-019",
+      "difficulty": "hard",
+      "question": "¿Cómo se construye una matriz de riesgo básica?",
+      "options": [
+        "Sumando el número de empleados y el número de proveedores.",
+        "Dividiendo el presupuesto del área entre el número total de auditorías del año.",
+        "Ordenando los riesgos alfabéticamente por su nombre.",
+        "Combinando la probabilidad de ocurrencia con el impacto de cada riesgo."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-hard-020",
+      "difficulty": "hard",
+      "question": "¿Qué exige el pensamiento basado en riesgos en ISO 9001:2015?",
+      "options": [
+        "Que todas las empresas cuenten con un mapa de riesgos certificado por un auditor externo.",
+        "Que la organización determine riesgos y oportunidades y los aborde.",
+        "Que se elimine la planificación preventiva de los procesos.",
+        "Que los riesgos se registren únicamente después de una auditoría."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-021",
+      "difficulty": "hard",
+      "question": "¿Qué cambio introduce ISO 9001:2015 respecto de la acción preventiva?",
+      "options": [
+        "Elimina la obligación de identificar riesgos en los procesos.",
+        "Reemplaza las acciones correctivas por acciones preventivas.",
+        "No exige acción preventiva separada y refuerza el enfoque de riesgos.",
+        "Exige un procedimiento obligatorio para toda acción preventiva que se implemente."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-hard-022",
+      "difficulty": "hard",
+      "question": "¿Qué término utiliza ISO 9001:2015 para abarcar documentos y registros?",
+      "options": [
+        "Manual de calidad y procedimientos.",
+        "Información documentada.",
+        "Evidencia objetiva y hallazgo.",
+        "Datos y variables de control."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-023",
+      "difficulty": "hard",
+      "question": "¿ISO 9001:2015 exige que la organización elabore un manual de calidad?",
+      "options": [
+        "Sí, el manual es obligatorio para certificarse.",
+        "Sí, y debe incluir los procedimientos de cada área de la organización.",
+        "No lo exige; la organización decide la información documentada.",
+        "No lo exige, pero prohíbe elaborarlo."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-hard-024",
+      "difficulty": "hard",
+      "question": "¿Qué garantiza la certificación de un sistema de gestión de la calidad conforme a ISO 9001?",
+      "options": [
+        "Que el sistema cumple los requisitos en el alcance auditado.",
+        "Que todos los productos fabricados sean de alta calidad y consistentes.",
+        "Que la organización no tendrá quejas de sus clientes.",
+        "Que el proceso productivo no tendrá ninguna variación."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-025",
+      "difficulty": "hard",
+      "question": "¿Qué determina el alcance de un sistema de gestión de la calidad?",
+      "options": [
+        "El número total de clientes atendidos durante el último año calendario.",
+        "Los límites y la aplicabilidad del sistema dentro de la organización.",
+        "El precio de venta de los productos principales.",
+        "La cantidad de empleados del área de calidad."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-026",
+      "difficulty": "hard",
+      "question": "¿Cuál de los siguientes es una entrada típica de la revisión por la dirección?",
+      "options": [
+        "Los resultados de auditorías y la retroalimentación del cliente.",
+        "Los objetivos de ventas de la competencia en el mercado local y regional.",
+        "Las fechas de vacaciones del personal.",
+        "El valor de los activos fijos de la empresa."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-027",
+      "difficulty": "hard",
+      "question": "¿Qué significa que la alta dirección demuestre liderazgo en el sistema de gestión de la calidad?",
+      "options": [
+        "Que designe todas las tareas operativas al área de calidad.",
+        "Que delegue la política de calidad en el auditor externo de la organización.",
+        "Que supervise personalmente cada inspección de producto.",
+        "Que asume la responsabilidad de la eficacia y la integra en el negocio."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-hard-028",
+      "difficulty": "hard",
+      "question": "Según ISO 9001, ¿qué requisitos debe determinar la organización al ofrecer un producto o servicio?",
+      "options": [
+        "Los requisitos del cliente, los legales y los necesarios para el uso previsto.",
+        "Solo los requisitos que el cliente comunica por escrito.",
+        "Únicamente los requisitos sanitarios establecidos por la autoridad competente del país.",
+        "Solo los requisitos técnicos del área de producción."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-029",
+      "difficulty": "hard",
+      "question": "¿Qué debe hacer una organización cuando detecta un producto no conforme?",
+      "options": [
+        "Entregarlo al cliente y documentar la queja.",
+        "Reetiquetarlo como producto conforme sin más análisis.",
+        "Aplazar la decisión hasta la próxima revisión por la dirección.",
+        "Tomar acciones para impedir su uso o entrega no intencionados."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-hard-030",
+      "difficulty": "hard",
+      "question": "¿Qué corresponde hacer si la verificación muestra que una acción correctiva no fue eficaz?",
+      "options": [
+        "Cerrar la acción y registrarla como completada.",
+        "Eliminar la no conformidad del registro.",
+        "Revisar la causa y emprender nuevas acciones.",
+        "Transferir el problema al cliente."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-hard-031",
+      "difficulty": "hard",
+      "question": "¿Qué debe hacer un auditor al detectar una no conformidad?",
+      "options": [
+        "Corregir el proceso durante la auditoría sin documentar nada.",
+        "Registrar la evidencia y describir el requisito incumplido.",
+        "Sancionar al responsable del área auditada.",
+        "Ampliar el alcance de la auditoría hasta encontrar la causa raíz."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-032",
+      "difficulty": "hard",
+      "question": "¿Cuándo se puede cerrar una no conformidad surgida de una auditoría?",
+      "options": [
+        "Cuando el auditado responde que corregirá el problema.",
+        "Cuando se verifica la implementación y la eficacia.",
+        "Cuando se aprueba el informe final de auditoría.",
+        "Cuando se asigna un responsable sin fecha de cumplimiento."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-033",
+      "difficulty": "hard",
+      "question": "¿Por qué una auditoría basada en muestras no puede garantizar la detección de todas las no conformidades?",
+      "options": [
+        "Porque los auditores carecen de acceso a los registros.",
+        "Porque las no conformidades detectadas no pueden documentarse en el informe.",
+        "Porque examina solo parte de la información y de las actividades.",
+        "Porque la norma prohíbe registrar hallazgos."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-hard-034",
+      "difficulty": "hard",
+      "question": "¿Qué característica debe tener una declaración de no conformidad en un informe de auditoría?",
+      "options": [
+        "Debe ser precisa y estar respaldada por evidencia objetiva.",
+        "Debe incluir la causa raíz y la solución definitiva.",
+        "Debe mencionar nombres de personas para asignar responsabilidad.",
+        "Debe formularse como una opinión general del auditor."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-035",
+      "difficulty": "hard",
+      "question": "¿Por qué la independencia del auditor es importante?",
+      "options": [
+        "Porque parte del supuesto de que el auditado no tiene registros.",
+        "Porque exime de aplicar los criterios de auditoría.",
+        "Porque sustituye la necesidad de evidencia objetiva.",
+        "Porque permite emitir conclusiones imparciales y objetivas."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-hard-036",
+      "difficulty": "hard",
+      "question": "¿Qué relación existe entre las acciones correctivas y la gestión de riesgos en ISO 9001?",
+      "options": [
+        "Las acciones correctivas eliminan la obligación de gestionar riesgos.",
+        "Al corregir, la organización debe actualizar los riesgos y oportunidades.",
+        "Los riesgos solo se actualizan cuando lo exige el cliente en el contrato de suministro.",
+        "Las acciones correctivas se registran como oportunidades de negocio."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-037",
+      "difficulty": "hard",
+      "question": "¿Cuál es la diferencia entre un síntoma y una causa raíz?",
+      "options": [
+        "El síntoma es siempre la causa y la causa raíz es el efecto.",
+        "El síntoma se identifica con datos y la causa raíz con opiniones.",
+        "El síntoma solo existe en servicios y la causa raíz solo en manufactura.",
+        "El síntoma es la manifestación del problema; la causa raíz, su origen."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-hard-038",
+      "difficulty": "hard",
+      "question": "Al aplicar los cinco porqués, ¿cuándo es razonable detener la indagación?",
+      "options": [
+        "Cuando se han formulado exactamente cinco preguntas, sin importar el resultado.",
+        "Cuando se identifica a la persona que cometió el error.",
+        "Cuando la causa abordada evita que el problema se repita.",
+        "Cuando ya se dispone de una acción correctiva."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-hard-039",
+      "difficulty": "hard",
+      "question": "¿Por qué conviene estratificar los datos antes de construir un diagrama de Pareto?",
+      "options": [
+        "Porque la estratificación elimina la necesidad de priorizar.",
+        "Porque el diagrama de Pareto solo admite categorías cronológicas.",
+        "Porque al separar los datos se evita medir la frecuencia.",
+        "Porque las causas principales pueden variar entre categorías."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-hard-040",
+      "difficulty": "hard",
+      "question": "¿Qué busca un análisis de causa raíz?",
+      "options": [
+        "Identificar el factor que origina el problema.",
+        "Documentar los errores cometidos por el personal.",
+        "Calcular la capacidad del proceso.",
+        "Aumentar el número de inspecciones finales."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-041",
+      "difficulty": "hard",
+      "question": "¿Qué incluye el costo de la mala calidad?",
+      "options": [
+        "Solo los salarios del área de calidad.",
+        "Únicamente el costo de las materias primas.",
+        "Las inversiones en capacitación y planificación de la calidad.",
+        "Retrabajo, desperdicio, garantías y devoluciones."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-hard-042",
+      "difficulty": "hard",
+      "question": "¿Cuál es la diferencia entre un indicador adelantado y uno rezagado?",
+      "options": [
+        "El adelantado anticipa; el rezagado muestra resultados pasados.",
+        "El adelantado se mide en dinero y el rezagado en unidades de tiempo.",
+        "El adelantado lo usa el cliente y el rezagado la dirección.",
+        "El adelantado se basa en opiniones y el rezagado en datos."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-043",
+      "difficulty": "hard",
+      "question": "¿Qué debe cumplir un objetivo de mejora para ser útil?",
+      "options": [
+        "Ser general, flexible y sin fecha de cumplimiento.",
+        "Depender de factores externos que no se pueden controlar.",
+        "Aplicarse solo a los procesos que presentan quejas de los clientes.",
+        "Ser específico, medible, alcanzable y tener un plazo definido."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-hard-044",
+      "difficulty": "hard",
+      "question": "¿Qué debe incluir necesariamente la definición de un indicador para que sea gestionable?",
+      "options": [
+        "Su fórmula, frecuencia de medición, meta y responsable.",
+        "El nombre del cliente que lo solicitó.",
+        "El costo total de la auditoría asociada al proceso evaluado.",
+        "La lista de proveedores participantes."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-045",
+      "difficulty": "hard",
+      "question": "¿Cuál es la diferencia entre dato e información?",
+      "options": [
+        "El dato es una conclusión y la información es una observación.",
+        "El dato se obtiene solo de encuestas y la información de registros internos.",
+        "El dato es un valor sin contexto; la información es el dato interpretado.",
+        "La información es siempre numérica y el dato es cualitativo."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-hard-046",
+      "difficulty": "hard",
+      "question": "¿Cuál de las siguientes es una forma de desperdicio en Lean?",
+      "options": [
+        "El diseño de un producto nuevo.",
+        "La atención de un cliente.",
+        "La sobreproducción de bienes.",
+        "La planificación de la demanda."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "cal-hard-047",
+      "difficulty": "hard",
+      "question": "¿Qué busca el mapeo del flujo de valor (VSM)?",
+      "options": [
+        "Definir la estructura salarial y los incentivos de todos los operarios de la planta.",
+        "Identificar actividades que agregan valor y desperdicios del flujo.",
+        "Sustituir los indicadores de calidad por indicadores financieros.",
+        "Auditar exclusivamente a los proveedores externos."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "cal-hard-048",
+      "difficulty": "hard",
+      "question": "¿Qué es el trabajo estandarizado?",
+      "options": [
+        "Un método que impide modificar cualquier proceso de la organización.",
+        "Una técnica para aumentar la variedad de productos.",
+        "Un requisito legal aplicable solo a laboratorios.",
+        "La forma documentada y repetible de realizar un proceso."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "cal-hard-049",
+      "difficulty": "hard",
+      "question": "¿Qué significa el paso Actuar en el ciclo PDCA?",
+      "options": [
+        "Estandarizar los cambios eficaces y ajustar el ciclo.",
+        "Implementar el plan por primera vez.",
+        "Recolectar los datos de resultados del proceso y analizarlos.",
+        "Definir el problema y sus causas."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "cal-hard-050",
+      "difficulty": "hard",
+      "question": "En el modelo de Kano, ¿cómo se llama el requisito cuya presencia agrada al cliente, pero cuya ausencia no genera insatisfacción?",
+      "options": [
+        "Atributo básico o esperado.",
+        "Atributo de desempeño o unidimensional.",
+        "Atributo indiferente.",
+        "Atributo atractivo o encantador."
+      ],
+      "correctIndex": 3
+    }
+  ]
+}

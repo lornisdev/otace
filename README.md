@@ -23,6 +23,9 @@ Sitio web de **OTACE CA**, empresa venezolana de formación y desarrollo de capa
 - Supabase para persistir consultas (tabla `contact_leads` con RLS)
 - Notificaciones de Telegram mediante una Vercel Function (Bot API)
 - Envío de consultas por email con Resend (API HTTP) a `otace.ca@gmail.com`
+- Supabase Auth con Google y email/contraseña; roles `user`, `admin` y `super_admin`
+- Vercel Web Analytics y API de insights para el panel administrativo
+- Trivia con banco de 300 preguntas, ranking y editor administrativo
 - Fuentes **Manrope** e **Inter** autoalojadas con Fontsource
 - Formulario con triple canal: Supabase, notificación a Telegram y email; los canales directos siguen siendo enlaces sin intermediarios
 
@@ -54,7 +57,8 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 .
 ├── index.html                 # Página única y contenido
 ├── api/
-│   └── notify.js              # Vercel Function: consulta → Telegram
+│   ├── notify.js              # Vercel Function: consulta → Telegram/email
+│   └── admin/analytics.js     # Vercel Function: Web Analytics para admin
 ├── public/
 │   ├── favicon.png
 │   └── assets/
@@ -65,10 +69,14 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 │   ├── main.js                # Tema, menú, acordeón, navegación y radar
 │   ├── compass.js             # Aguja de la brújula reactiva al scroll
 │   ├── chameleon.js           # Efecto de color del camaleón
-│   ├── contact-form.js        # Envío de consultas a Supabase
+│   ├── contact-form.js        # Envío de consultas a Supabase/Telegram/email
 │   ├── supabase.js            # Cliente de Supabase
+│   ├── auth.js                # Sesión, registro, Google y perfil
+│   ├── trivia.js              # Juego, temporizador y ranking
+│   ├── admin.js               # Usuarios, leads, accesos y editor de trivia
 │   └── style.css              # Tailwind, fuentes y estilos propios
-├── supabase/migrations/       # Esquema y políticas RLS de contact_leads
+├── supabase/migrations/       # Perfiles, roles, trivia, ranking y contacto
+├── supabase/seed/trivia/      # Bancos JSON de preguntas (300)
 ├── docs/                      # Capturas de referencia
 ├── DESIGN_SYSTEM.md           # Lenguaje visual del export de Stitch
 ├── tailwind.config.js
@@ -83,6 +91,33 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Filosofía de trabajo:** banda oscura con el Modelo Excelencia 360, brújula HUD en SVG inline y seis acordeones.
 - **Catálogo:** 10 charlas y 18 formaciones, agrupadas en tres categorías, con un camaleón que se enciende al bajar el scroll y refuerza la idea de adaptación.
 - **Contáctanos:** WhatsApp, Telegram, correo, llamadas directas y formulario de contacto persistido en Supabase con notificación a Telegram.
+- **Trivia:** área de miembros con tres temas, modalidades de 6/12/20 preguntas, temporizador configurable y ranking.
+- **Administración:** usuarios, leads, accesos y editor del banco de preguntas.
+
+## Área de miembros
+
+- Autenticación con **Supabase Auth**: Google y email/contraseña con confirmación.
+- Roles: `user` por defecto, `admin` para `enriquerivero1974@gmail.com` y `super_admin` para `lornisdev@gmail.com` y `lhervi@yahoo.com`.
+- El rol se asigna automáticamente por correo desde el trigger `handle_new_user`; no existe un selector de rol para iniciar sesión.
+- Perfil: nombre visible y visibilidad en el ranking. La visibilidad está desactivada por defecto.
+- Yahoo OAuth queda para una fase posterior; la cuenta de respaldo puede usar email/contraseña.
+
+### Trivia
+
+- Tres temas: Liderazgo, Gestión de proyectos y Calidad.
+- 300 preguntas: 100 por tema, con 20 fáciles, 30 intermedias y 50 difíciles.
+- Selección aleatoria con distribución: 6 → 1/2/3; 12 → 2/4/6; 20 → 4/6/10.
+- 4 alternativas, una correcta, y 10 segundos por defecto (configurable de 3 a 120).
+- Ranking por tema y cantidad de preguntas, mejor intento por usuario, ordenado por aciertos y mejor tiempo total.
+- El nombre se muestra solo si el usuario activa la visibilidad.
+- La validación de respuestas, puntaje y tiempo se realizan en funciones de Supabase; las respuestas correctas no se envían al navegador.
+
+### Panel de administración
+
+- Administradores: usuarios, leads, trivia y accesos.
+- Superadministradores: además pueden cambiar roles.
+- Accesos: últimos 30 días desde Vercel Web Analytics.
+- Edición de trivia: filtros, edición individual, alta, exportación e importación JSON.
 
 ## Comportamiento
 
@@ -119,6 +154,13 @@ La función intenta los canales configurados; si uno falla, el otro puede comple
 
 ## Supabase
 
+### Activación de Auth y Google
+
+1. En **Authentication → URL Configuration**, define como Site URL `https://otace-ten.vercel.app` y agrega los redirects `https://otace-ten.vercel.app/**`, `https://lornisdev.github.io/otace/**` y `http://127.0.0.1:5173/**`.
+2. En **Authentication → Providers → Google**, activa Google con Client ID y Client Secret de Google Cloud. El callback de Supabase es `https://pclntvdmqotqjhiwjpnm.supabase.co/auth/v1/callback`.
+3. Mantén activada la confirmación de correo para los registros con contraseña.
+4. Para notificaciones de Supabase Auth en producción, configura un SMTP propio; la API key de Resend del formulario no configura automáticamente el correo de Auth.
+
 El formulario de contacto inserta consultas en `public.contact_leads`. La tabla y sus políticas están en `supabase/migrations/20261219000000_contact_leads.sql`.
 
 - RLS habilitado.
@@ -128,7 +170,10 @@ El formulario de contacto inserta consultas en `public.contact_leads`. La tabla 
 
 ### Activación
 
-1. Ejecuta el contenido de `supabase/migrations/20261219000000_contact_leads.sql` en el SQL Editor del proyecto `pclntvdmqotqjhiwjpnm`.
+1. Ejecuta en orden las migraciones en el SQL Editor del proyecto `pclntvdmqotqjhiwjpnm`:
+   - `supabase/migrations/20261219000000_contact_leads.sql`
+   - `supabase/migrations/20261220000000_member_platform.sql`
+   - `supabase/migrations/20261220000100_trivia_seed.sql`
 2. En local, crea `.env.local` a partir de `.env.example` y completa la publishable key (`sb_publishable_…`).
 3. En Vercel, define estas variables de entorno para Production y Preview:
 
@@ -139,7 +184,25 @@ VITE_SUPABASE_ANON_KEY=<publishable key del proyecto>
 
 Nunca uses la `service_role` / secret key en variables `VITE_*` ni en el navegador.
 
+### Vercel Web Analytics
+
+1. Activa **Web Analytics** en el proyecto de Vercel.
+2. Crea un token de lectura y define `VERCEL_ANALYTICS_TOKEN`, `VERCEL_PROJECT_ID` y, si aplica, `VERCEL_TEAM_ID`.
+3. El panel de admin consulta los últimos 30 días a través de `api/admin/analytics.js`.
+
 ## Datos pendientes antes de publicar
+
+### Email del formulario
+
+Falta cargar `RESEND_API_KEY` en Vercel. Sin esa clave el formulario sigue notificando por Telegram, pero no enviará correo. La cuenta de Resend debe crearse con `otace.ca@gmail.com` para usar el remitente de pruebas.
+
+### Google y correos de Auth
+
+Falta configurar el proveedor Google en Supabase y, si se quiere un remitente propio para las verificaciones, un SMTP en Supabase Auth. La configuración de URLs está descrita arriba.
+
+### Estadísticas de Vercel
+
+Falta activar Web Analytics en el proyecto, crear el token de lectura y cargar `VERCEL_ANALYTICS_TOKEN` y `VERCEL_PROJECT_ID` en Vercel.
 
 ### Enlace público de Telegram
 
@@ -155,6 +218,10 @@ WhatsApp y llamadas ya están operativos:
 - Llamadas: +58 416 611 6629 y +58 424 854 8527
 
 Los enlaces usan el formato internacional sin espacios: `tel:+584166116629`, `tel:+584248548527` y `wa.me/584166116629`.
+
+### Biblioteca de contenidos, eventos y encuestas
+
+Quedan pendientes los archivos y contenidos reales (libros, artículos, audios), el calendario de eventos y las encuestas. La infraestructura de roles y acceso ya está lista para incorporarlos en una fase posterior.
 
 ### Fotografía de Enrique Rivero
 

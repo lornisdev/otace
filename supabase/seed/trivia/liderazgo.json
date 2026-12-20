@@ -1,0 +1,1206 @@
+{
+  "topic": "Liderazgo",
+  "slug": "liderazgo",
+  "questions": [
+    {
+      "id": "lid-easy-001",
+      "difficulty": "easy",
+      "question": "¿Qué característica describe mejor a un líder que orienta al equipo hacia un propósito común?",
+      "options": [
+        "Toma todas las decisiones sin consultar al equipo.",
+        "Evita comunicar metas para que cada persona decida por su cuenta.",
+        "Define una dirección clara y ayuda al equipo a comprometerse con ella.",
+        "Se concentra solo en supervisar tareas del día a día."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-easy-002",
+      "difficulty": "easy",
+      "question": "Un colaborador comparte una preocupación. ¿Qué práctica muestra escucha activa?",
+      "options": [
+        "Cambiar de tema si el asunto es incómodo.",
+        "Interrumpir para corregir de inmediato.",
+        "Parafrasear lo que dijo y hacer preguntas para comprender mejor.",
+        "Preparar la respuesta mientras la otra persona habla."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-easy-003",
+      "difficulty": "easy",
+      "question": "¿Cuál es el propósito principal de delegar una tarea?",
+      "options": [
+        "Desarrollar capacidades y liberar tiempo del líder sin perder la responsabilidad por el resultado.",
+        "Deshacerse de las tareas que el líder no quiere hacer.",
+        "Transferir la responsabilidad final del resultado a quien recibe la tarea.",
+        "Evitar dar instrucciones para que la persona aprenda por ensayo y error."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-easy-004",
+      "difficulty": "easy",
+      "question": "¿Cuál es una buena práctica al dar retroalimentación orientada a la mejora?",
+      "options": [
+        "Evaluar a la persona en lugar de sus conductas.",
+        "Dar la retroalimentación solo cuando hay una crisis.",
+        "Esperar la evaluación anual para mencionar cualquier problema.",
+        "Describir conductas concretas y su impacto, y acordar siguientes pasos."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-easy-005",
+      "difficulty": "easy",
+      "question": "¿Qué tipo de reconocimiento suele reforzar mejor una conducta que se quiere repetir?",
+      "options": [
+        "Anunciar el logro sin mencionar a la persona.",
+        "Agradecer de forma específica y oportuna la conducta y su impacto.",
+        "Entregar un premio genérico sin explicar el motivo.",
+        "Reconocer solo a quien más horas trabaja, sin importar resultados."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-easy-006",
+      "difficulty": "easy",
+      "question": "Dos integrantes discuten por cómo repartir tareas. ¿Cuál es una respuesta constructiva del líder?",
+      "options": [
+        "Imponer una solución sin explicar el motivo.",
+        "Ignorar la discusión para que se resuelva sola.",
+        "Apoyar a quien tenga más antigüedad sin escuchar.",
+        "Escuchar ambas posiciones y facilitar un acuerdo."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-easy-007",
+      "difficulty": "easy",
+      "question": "¿Para qué sirve una visión organizacional bien formulada?",
+      "options": [
+        "Evitar que surjan cambios mediante reglas rígidas y controles frecuentes.",
+        "Reemplazar las metas operativas por mensajes inspiradores.",
+        "Fijar con precisión cada tarea diaria y controlar su cumplimiento.",
+        "Orientar decisiones y dar sentido al trabajo del equipo."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-easy-008",
+      "difficulty": "easy",
+      "question": "¿Qué significa actuar con integridad como líder?",
+      "options": [
+        "Ocultar errores para proteger la imagen pública del área.",
+        "Alinear las decisiones con los valores y cumplir lo prometido.",
+        "Aceptar atajos si benefician al equipo.",
+        "Usar los valores solo en presentaciones."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-easy-009",
+      "difficulty": "easy",
+      "question": "¿Cuál es una manera formativa de responder ante un error del equipo?",
+      "options": [
+        "Castigar sin relacionar la sanción con los hechos.",
+        "Buscar culpables antes de revisar el proceso.",
+        "Prohibir que se hable del error.",
+        "Analizar qué ocurrió y qué aprendizajes se pueden aplicar."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-easy-010",
+      "difficulty": "easy",
+      "question": "¿Qué práctica ayuda a desarrollar autonomía en el equipo?",
+      "options": [
+        "Revisar cada decisión antes de ejecutarla.",
+        "Cambiar las prioridades sin avisar.",
+        "Acordar objetivos y límites, y dar espacio para decidir cómo.",
+        "Asignar tareas sin explicar el resultado ni los criterios."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-easy-011",
+      "difficulty": "easy",
+      "question": "¿Qué conducta fortalece la confianza de un equipo en su líder?",
+      "options": [
+        "Cumplir los compromisos y reconocer abiertamente los errores propios.",
+        "Prometer resultados sin revisar la capacidad del equipo.",
+        "Cambiar de criterio según la opinión del último interlocutor.",
+        "Compartir información solo cuando es obligatorio."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-easy-012",
+      "difficulty": "easy",
+      "question": "¿Qué característica cumple una meta SMART?",
+      "options": [
+        "Es específica, medible, alcanzable, relevante y tiene un plazo.",
+        "Depende solo de factores externos y no de acciones concretas.",
+        "Es tan difícil que el equipo no puede influir en ella.",
+        "Es general, sin indicadores ni fecha."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-easy-013",
+      "difficulty": "easy",
+      "question": "¿Cuál es una práctica de liderazgo que contribuye a la motivación intrínseca?",
+      "options": [
+        "Aumentar solo la cantidad de tareas repetitivas.",
+        "Supervisar cada paso y corregir todo de inmediato.",
+        "Dar autonomía, sentido al trabajo y oportunidades de aprender.",
+        "Anunciar premios sin relación con el desempeño."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-easy-014",
+      "difficulty": "easy",
+      "question": "¿Qué hace más probable que un mensaje importante llegue con claridad?",
+      "options": [
+        "Usar tecnicismos para mostrar dominio del tema.",
+        "Incluir toda la información posible sin priorizar ni verificar la comprensión.",
+        "Definir el mensaje, usar un canal adecuado y verificar la comprensión.",
+        "Enviar el mensaje una sola vez por un canal informal."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-easy-015",
+      "difficulty": "easy",
+      "question": "¿Por qué el ejemplo del líder importa en la cultura del equipo?",
+      "options": [
+        "Porque las personas observan qué conductas se premian o se toleran.",
+        "Porque solo importa el desempeño individual.",
+        "Porque reemplaza la necesidad de normas escritas y de seguimiento.",
+        "Porque el equipo no puede cuestionar al líder ni sus decisiones."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-easy-016",
+      "difficulty": "easy",
+      "question": "¿Por qué es importante definir expectativas claras al inicio de un proyecto?",
+      "options": [
+        "Porque alinean el resultado, los roles y los criterios de éxito.",
+        "Porque impiden que el equipo haga preguntas.",
+        "Porque eliminan la necesidad de dar seguimiento.",
+        "Porque garantizan que el proyecto no tendrá riesgos ni cambios."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-easy-017",
+      "difficulty": "easy",
+      "question": "¿Qué rasgo de un equipo debe favorecer un líder?",
+      "options": [
+        "Competencia interna por ocultar información.",
+        "Responsabilidad compartida por los resultados y apoyo mutuo.",
+        "Acuerdos solo informales y sin seguimiento.",
+        "Dependencia de una sola persona para todo."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-easy-018",
+      "difficulty": "easy",
+      "question": "Ante una decisión rutinaria y reversible, ¿qué enfoque resulta razonable?",
+      "options": [
+        "Esperar unanimidad en todos los casos.",
+        "Decidir con información suficiente y responsabilidades claras, sin demorar innecesariamente.",
+        "Delegarla sin definir responsables.",
+        "Recolectar toda la información posible aunque el costo supere el beneficio."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-easy-019",
+      "difficulty": "easy",
+      "question": "¿Qué situación representa un conflicto de interés?",
+      "options": [
+        "Un líder pide cotizaciones a varios proveedores.",
+        "Un líder participa en la evaluación de un proveedor del que es socio.",
+        "Un líder escucha a un cliente que presentó un reclamo.",
+        "Un líder documenta una decisión para revisión."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-easy-020",
+      "difficulty": "easy",
+      "question": "¿Cuál es una diferencia central entre gestionar y liderar?",
+      "options": [
+        "Liderar implica evitar todo control de procesos.",
+        "Gestionar solo ocurre en el sector privado y liderar solo en el público.",
+        "Gestionar requiere carisma y liderar no.",
+        "Gestionar ordena recursos y procesos; liderar inspira y moviliza hacia un propósito."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-medium-001",
+      "difficulty": "medium",
+      "question": "Según el modelo de liderazgo situacional de Hersey y Blanchard, ¿qué combinación describe el estilo de dirigir?",
+      "options": [
+        "Baja orientación a la tarea y alta orientación a la relación.",
+        "Alta orientación a la tarea y baja orientación a la relación.",
+        "Alta orientación a la tarea y alta orientación a la relación.",
+        "Baja orientación a la tarea y baja orientación a la relación."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-medium-002",
+      "difficulty": "medium",
+      "question": "Según los estilos de liderazgo descritos por Daniel Goleman, ¿cuál se asocia con movilizar a las personas hacia una visión compartida?",
+      "options": [
+        "Visionario.",
+        "Coaching.",
+        "Democrático.",
+        "Afiliativo."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-medium-003",
+      "difficulty": "medium",
+      "question": "Un colaborador competente y motivado recibe una tarea nueva. ¿Qué nivel de delegación es razonable?",
+      "options": [
+        "Hacer la tarea primero y pedirle que la reproduzca.",
+        "Asignarle la tarea sin resultado ni plazos.",
+        "Definir el resultado y los límites, y dejar que decida el cómo.",
+        "Indicarle paso a paso cada acción y revisar cada correo."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-medium-004",
+      "difficulty": "medium",
+      "question": "¿Qué estructura corresponde al modelo SBI de retroalimentación?",
+      "options": [
+        "Solución, beneficio e inversión.",
+        "Estilo, base e interés.",
+        "Situación, comportamiento e impacto.",
+        "Síntoma, barrera e intención."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-medium-005",
+      "difficulty": "medium",
+      "question": "Dos áreas deben colaborar en un proyecto con recursos limitados; ambas tienen información relevante y hay tiempo para explorar alternativas. ¿Qué modo de manejo del conflicto es más adecuado?",
+      "options": [
+        "Competir para que una sola área imponga su posición.",
+        "Colaborar para integrar los intereses de ambas partes.",
+        "Ceder de inmediato para no discutir.",
+        "Evitar el tema hasta que con el tiempo se resuelva."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-medium-006",
+      "difficulty": "medium",
+      "question": "Un equipo no reporta errores por miedo a ser castigado. ¿Cuál es la primera acción del líder para fomentar la seguridad psicológica?",
+      "options": [
+        "Reducir la complejidad del trabajo evitando conversaciones sobre fallas.",
+        "Anunciar que quien cometa un error será sancionado.",
+        "Pedir que los errores se reporten de forma anónima y no hacer nada más.",
+        "Separar el error honesto del incumplimiento deliberado y responder con aprendizaje y apoyo."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-medium-007",
+      "difficulty": "medium",
+      "question": "Según un enfoque clásico de gestión del cambio, ¿cuál es un paso temprano para reducir resistencias?",
+      "options": [
+        "Informar solo al final lo que se decidió.",
+        "Crear urgencia y comunicar por qué el cambio es necesario.",
+        "Comenzar la implementación sin explicar el motivo.",
+        "Evitar involucrar a quienes se verán afectados."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-medium-008",
+      "difficulty": "medium",
+      "question": "Un equipo propone la meta 'mejorar la atención al cliente en 2027'. ¿Cuál es el ajuste más importante para que sea una meta SMART?",
+      "options": [
+        "Agregar más responsabilidades al equipo y comunicarlas por escrito.",
+        "Incluir una meta aún más general que abarque otras áreas.",
+        "Eliminar por completo el plazo para reducir la presión del equipo.",
+        "Definir qué se medirá, cómo y cuánto se espera avanzar."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-medium-009",
+      "difficulty": "medium",
+      "question": "Según la teoría de la autodeterminación, ¿cuáles tres necesidades psicológicas básicas impulsan la motivación?",
+      "options": [
+        "Salario, control y supervisión.",
+        "Seguridad, estatus y poder.",
+        "Logro, castigo y jerarquía.",
+        "Autonomía, competencia y vínculo."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-medium-010",
+      "difficulty": "medium",
+      "question": "Un líder aumenta el salario y mejora las condiciones físicas del lugar de trabajo. Según la teoría de Herzberg, ¿qué está atendiendo?",
+      "options": [
+        "Factores motivadores, que garantizan el compromiso.",
+        "Necesidades de autorrealización.",
+        "Factores higiénicos, que reducen la insatisfacción.",
+        "Factores de crecimiento, que dependen solo del reconocimiento."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-medium-011",
+      "difficulty": "medium",
+      "question": "Según la teoría de expectativas, un colaborador se esforzará más si:",
+      "options": [
+        "Cree que su esfuerzo llevará al desempeño, que este será recompensado y que la recompensa le importa.",
+        "Recibe instrucciones más detalladas y supervisión constante, sin relación con la recompensa.",
+        "Tiene un salario fijo y prestaciones, independientes de su desempeño individual.",
+        "La tarea es fácil, no se mide y no existe oportunidad de crecimiento."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-medium-012",
+      "difficulty": "medium",
+      "question": "Un equipo recién formado discute normas y roles, y hay desacuerdos sobre cómo organizarse. ¿En qué etapa del modelo de Tuckman se encuentra?",
+      "options": [
+        "Formación (forming).",
+        "Normalización (norming).",
+        "Tormenta (storming).",
+        "Desempeño (performing)."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-medium-013",
+      "difficulty": "medium",
+      "question": "Dos miembros del equipo evitan hablar del desacuerdo y lo comentan con terceros. ¿Qué indica esto?",
+      "options": [
+        "El conflicto ya se resolvió y no requiere más conversación.",
+        "La mejor opción es esperar a que estalle para no intervenir.",
+        "Es una forma de cooperación constructiva que fortalece los vínculos.",
+        "El conflicto está escalando y conviene intervenir temprano."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-medium-014",
+      "difficulty": "medium",
+      "question": "Un colaborador se pone a la defensiva al recibir una crítica. ¿Cuál es una respuesta más útil del líder?",
+      "options": [
+        "Cerrar la conversación y dejarla para la próxima evaluación.",
+        "Preguntar cómo lo percibe y centrarse en hechos y acuerdos.",
+        "Registrar la reacción como falta de actitud.",
+        "Alzar la voz para que acepte la crítica."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-medium-015",
+      "difficulty": "medium",
+      "question": "¿Cuál de estas preguntas es más útil para impulsar la responsabilidad de un colaborador?",
+      "options": [
+        "¿Qué harías distinto y qué necesitas para lograrlo?",
+        "¿Por qué no me escuchaste cuando te expliqué el problema?",
+        "¿No crees que yo tengo razón en este enfoque?",
+        "¿Quién tuvo la culpa de lo que pasó?"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-medium-016",
+      "difficulty": "medium",
+      "question": "¿Qué práctica reduce mejor el riesgo de desconexión en un equipo remoto?",
+      "options": [
+        "Confiar solo en mensajes escritos urgentes y reuniones de crisis.",
+        "Establecer rutinas de comunicación y contacto informal.",
+        "Aumentar el número de reuniones sin agenda ni acuerdos claros.",
+        "Evitar acuerdos sobre disponibilidad y horarios de respuesta."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-medium-017",
+      "difficulty": "medium",
+      "question": "Un líder busca aprovechar la diversidad de su equipo. ¿Qué acción es más coherente?",
+      "options": [
+        "Contratar perfiles parecidos para reducir discusiones.",
+        "Pedir a las personas de grupos minoritarios que hablen solo en su nombre.",
+        "Evitar temas delicados en las reuniones.",
+        "Crear condiciones para que distintas perspectivas se expresen y se consideren en las decisiones."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-medium-018",
+      "difficulty": "medium",
+      "question": "Un jefe nota que un proveedor ofrece un beneficio personal a cambio de favorecerlo en una licitación. ¿Qué debe hacer?",
+      "options": [
+        "Declararlo por los canales correspondientes y apartarse de la decisión.",
+        "Guardarlo en reserva hasta después de la adjudicación.",
+        "Aceptarlo si el precio ofrecido es competitivo.",
+        "Pedir a un subordinado que lo reciba."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-medium-019",
+      "difficulty": "medium",
+      "question": "Un colaborador propone una idea que no se implementa. ¿Cómo puede el líder mantener su disposición a aportar?",
+      "options": [
+        "Ignorar la propuesta sin responder ni dar explicaciones.",
+        "Criticarlo por distraer en una reunión de trabajo.",
+        "Decirle que no es su rol dentro del equipo.",
+        "Explicar por qué no se avanza y valorar el aporte."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-medium-020",
+      "difficulty": "medium",
+      "question": "Un proyecto se retrasa y el líder descubre que un integrante ocultó un problema. ¿Cuál es el mejor primer paso?",
+      "options": [
+        "Exponerlo en la reunión general como ejemplo.",
+        "Conversar en privado para entender qué ocurrió.",
+        "Reasignar su trabajo sin escucharlo.",
+        "Ignorar el asunto si el proyecto se recupera."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-medium-021",
+      "difficulty": "medium",
+      "question": "¿Cuál es la diferencia entre delegar y abdicar?",
+      "options": [
+        "Delegar es no intervenir nunca; abdicar es controlar cada paso.",
+        "Delegar solo ocurre con jefes; abdicar, con líderes.",
+        "Delegar es transferir la culpa; abdicar es asumir el mérito.",
+        "Delegar es acordar resultados y seguimiento; abdicar es dejar la tarea sin apoyo."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-medium-022",
+      "difficulty": "medium",
+      "question": "Un colaborador obtiene un resultado sobresaliente gracias a una idea propia. ¿Qué reconocimiento fortalece más la motivación?",
+      "options": [
+        "Felicitar al equipo en general sin individualizar.",
+        "Reconocer de forma específica y oportuna su aporte.",
+        "Entregar un bono sin explicar el motivo.",
+        "Atribuir el logro a la dirección del área."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-medium-023",
+      "difficulty": "medium",
+      "question": "Un líder solo busca información que confirme la opción que ya prefiere. ¿Qué sesgo está mostrando?",
+      "options": [
+        "Anclaje.",
+        "Efecto halo.",
+        "Sesgo de confirmación.",
+        "Aversión a la pérdida."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-medium-024",
+      "difficulty": "medium",
+      "question": "Un equipo continúa un proyecto que ya no es viable porque se invirtió mucho dinero. ¿Qué sesgo explica esa decisión?",
+      "options": [
+        "Sesgo de disponibilidad.",
+        "Efecto de primacía.",
+        "Sesgo de novedad.",
+        "Costo hundido."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-medium-025",
+      "difficulty": "medium",
+      "question": "Ante una crisis, ¿qué práctica de comunicación es más eficaz en los primeros momentos?",
+      "options": [
+        "Reconocer lo conocido, lo que se investiga y cuándo habrá una actualización.",
+        "Evitar hablar con los afectados hasta tener todas las respuestas.",
+        "Prometer que todo está resuelto antes de verificarlo.",
+        "Culpar a un área antes de conocer los hechos."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-medium-026",
+      "difficulty": "medium",
+      "question": "Un líder recibe una queja anónima sobre favoritismo. ¿Qué acción inicial es más adecuada?",
+      "options": [
+        "Revisar los criterios de asignación con confidencialidad.",
+        "Ignorar la queja por ser anónima y no poder verificar los hechos.",
+        "Exponer a quien la envió para desalentar otras quejas.",
+        "Reasignar tareas al azar sin revisar historial ni criterios."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-medium-027",
+      "difficulty": "medium",
+      "question": "Un equipo experimenta altibajos de motivación. ¿Cuál práctica es más sostenible?",
+      "options": [
+        "Conectar el trabajo con un propósito, reconocer y ofrecer desarrollo.",
+        "Aumentar el control y las sanciones.",
+        "Organizar actividades recreativas sin relación con el trabajo.",
+        "Prometer ascensos a todos."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-medium-028",
+      "difficulty": "medium",
+      "question": "Una decisión beneficia a la empresa pero afecta de forma desproporcionada a un grupo vulnerable. ¿Qué criterio debe considerar el líder?",
+      "options": [
+        "Delegar la decisión a alguien sin responsabilidad.",
+        "Evaluar el impacto y buscar alternativas que reduzcan el daño.",
+        "Decidir solo según el beneficio económico inmediato.",
+        "Ocultar el impacto hasta que sea inevitable."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-medium-029",
+      "difficulty": "medium",
+      "question": "Un líder necesita influir en una persona con más autoridad formal. ¿Qué enfoque tiene más probabilidad de funcionar?",
+      "options": [
+        "Usar la jerarquía para imponer la idea aun sin apoyo.",
+        "Evitar mencionar los objetivos de la otra área para no ceder terreno.",
+        "Presentar evidencia y vincular la propuesta con sus objetivos.",
+        "Apelar solo a la amistad personal y no a los argumentos."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-medium-030",
+      "difficulty": "medium",
+      "question": "Un equipo presenta alta rotación y el líder cree que 'todos deben aguantar'. ¿Qué lectura es más válida?",
+      "options": [
+        "Es solo un problema de actitud individual que no compete al líder.",
+        "Se resuelve aumentando la cantidad de tareas y el control.",
+        "La rotación invita a revisar cargas, trato y condiciones de trabajo.",
+        "No tiene relación con el liderazgo ni con el clima del equipo."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-001",
+      "difficulty": "hard",
+      "question": "Según el modelo de contingencia de Fiedler, ¿de qué depende principalmente la eficacia de un líder?",
+      "options": [
+        "De su capacidad para adaptar el estilo a cada seguidor.",
+        "De la cantidad de personas que supervisa directamente.",
+        "Del carisma del líder según lo perciba el equipo.",
+        "De la interacción entre su estilo y el control situacional."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-hard-002",
+      "difficulty": "hard",
+      "question": "¿Qué propone la teoría del camino-meta de House sobre el liderazgo?",
+      "options": [
+        "La motivación se explica únicamente por recompensas materiales.",
+        "El líder debe reducir barreras y ofrecer la guía o el apoyo necesario.",
+        "La eficacia depende solo de la jerarquía formal.",
+        "El líder debe usar un único estilo definido por su personalidad."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-hard-003",
+      "difficulty": "hard",
+      "question": "Según el modelo de Vroom y Yetton sobre participación en decisiones, ¿qué factor ayuda a elegir cuánto involucrar al equipo?",
+      "options": [
+        "La calidad requerida, la aceptación necesaria y el tiempo disponible.",
+        "La edad del líder, su antigüedad en la empresa y su cargo.",
+        "El canal de comunicación que se use para anunciar la decisión final.",
+        "La cantidad de correos que reciba el área cada semana."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-004",
+      "difficulty": "hard",
+      "question": "Un líder transformacional desafía suposiciones y promueve nuevas formas de resolver problemas. ¿Qué dimensión ilustra?",
+      "options": [
+        "Influencia idealizada.",
+        "Consideración individualizada.",
+        "Recompensa contingente.",
+        "Estimulación intelectual."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-hard-005",
+      "difficulty": "hard",
+      "question": "El modelo ADKAR describe la adopción individual de un cambio. ¿Cuál es la secuencia correcta de sus elementos?",
+      "options": [
+        "Conciencia, conocimiento, deseo, refuerzo y habilidad.",
+        "Conciencia, deseo, conocimiento, habilidad y refuerzo.",
+        "Conocimiento, deseo, conciencia, refuerzo y habilidad.",
+        "Deseo, conocimiento, conciencia, habilidad y refuerzo."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-hard-006",
+      "difficulty": "hard",
+      "question": "¿Qué principio distingue al liderazgo servicial?",
+      "options": [
+        "Priorizar el control, la obediencia y el cumplimiento de órdenes.",
+        "Evitar cualquier tipo de rendición de cuentas ante el equipo.",
+        "Priorizar el crecimiento de las personas y el propósito de la comunidad.",
+        "Concentrar la autoridad y las decisiones en el líder."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-007",
+      "difficulty": "hard",
+      "question": "Un líder reconoce sus límites, expresa sus valores y actúa de forma coherente con ellos, incluso cuando eso tiene un costo. ¿Qué enfoque de liderazgo se destaca?",
+      "options": [
+        "Liderazgo laissez-faire.",
+        "Liderazgo transaccional.",
+        "Liderazgo auténtico.",
+        "Liderazgo autocrático."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-008",
+      "difficulty": "hard",
+      "question": "Ante un desafío adaptativo que exige cambiar creencias y hábitos, ¿qué acción es más propia del liderazgo adaptativo?",
+      "options": [
+        "Aplicar una solución técnica conocida sin cambiar hábitos.",
+        "Proteger al grupo de toda incertidumbre y de conversaciones difíciles.",
+        "Ayudar al grupo a cuestionar supuestos y experimentar ajustes.",
+        "Tomar la decisión y ocultar los costos y sacrificios del cambio."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-009",
+      "difficulty": "hard",
+      "question": "¿Qué combina el liderazgo de Nivel 5 descrito por Jim Collins?",
+      "options": [
+        "Humildad personal y ambición férrea por el proyecto.",
+        "Tolerancia cero a los errores.",
+        "Carisma extremo y búsqueda de protagonismo.",
+        "Control centralizado y lealtad personal."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-010",
+      "difficulty": "hard",
+      "question": "En una organización que aprende, ¿qué práctica refleja el pensamiento sistémico?",
+      "options": [
+        "Optimizar cada área sin considerar efectos globales.",
+        "Dividir la organización en silos para evitar conflictos.",
+        "Reaccionar solo a los incidentes visibles.",
+        "Analizar cómo las decisiones de un área afectan al conjunto."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-hard-011",
+      "difficulty": "hard",
+      "question": "Un equipo corrige un error siguiendo el procedimiento, pero no revisa si las reglas que lo produjeron son adecuadas. ¿Qué tipo de aprendizaje falta?",
+      "options": [
+        "Aprendizaje de un solo bucle, que solo ajusta la ejecución.",
+        "Memorización de la norma.",
+        "Aprendizaje de doble bucle, que cuestiona supuestos y políticas subyacentes.",
+        "Aprendizaje operativo sin retroalimentación."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-012",
+      "difficulty": "hard",
+      "question": "Un grupo evita cuestionar una decisión y presiona a quien expresa dudas. ¿Qué fenómeno describe esto?",
+      "options": [
+        "Pensamiento de grupo (groupthink).",
+        "Aversión a la pérdida de oportunidades.",
+        "Confianza epistémica en el grupo.",
+        "Vínculo afectivo entre los miembros."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-013",
+      "difficulty": "hard",
+      "question": "Un equipo acepta un plan que nadie apoya realmente porque cada persona cree que los demás lo desean. ¿Qué fenómeno ilustra?",
+      "options": [
+        "Error de atribución fundamental.",
+        "Sesgo del superviviente.",
+        "Paradoja de Abilene.",
+        "Escalada de compromiso."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-014",
+      "difficulty": "hard",
+      "question": "Un líder considera que un colaborador es meticuloso porque es muy buen comunicador, y extiende esa opinión a todas sus capacidades. ¿Qué sesgo muestra?",
+      "options": [
+        "Sesgo de disponibilidad.",
+        "Efecto halo.",
+        "Sesgo de confirmación.",
+        "Anclaje."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-hard-015",
+      "difficulty": "hard",
+      "question": "Un líder atribuye el retraso de un proyecto a la pereza del equipo y omite que hubo fallas de información y cambios de alcance. ¿Qué sesgo ilustra?",
+      "options": [
+        "Efecto halo, que generaliza un rasgo positivo.",
+        "Sesgo de disponibilidad, basado en lo más recordado.",
+        "Error de atribución fundamental.",
+        "Anclaje, que fija la decisión en un dato inicial."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-016",
+      "difficulty": "hard",
+      "question": "En la teoría del intercambio líder-miembro (LMX), ¿qué describe una relación de alta calidad?",
+      "options": [
+        "Un vínculo exclusivamente jerárquico.",
+        "Una relación de confianza, reciprocidad e intercambio de recursos y apoyo.",
+        "Una relación sin expectativas mutuas.",
+        "Una relación estrictamente contractual basada en sanciones."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-hard-017",
+      "difficulty": "hard",
+      "question": "Un gerente tiene la capacidad de aprobar bonos, pero el equipo principalmente sigue sus indicaciones porque reconoce que su cargo le confiere autoridad formal. ¿Qué base de poder predomina en esa situación?",
+      "options": [
+        "Poder de referencia.",
+        "Poder experto.",
+        "Poder legítimo.",
+        "Poder de recompensa."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-018",
+      "difficulty": "hard",
+      "question": "Un líder presenta datos y razonamientos para convencer a un comité. ¿Qué táctica de influencia utiliza?",
+      "options": [
+        "Apelación inspiradora.",
+        "Persuasión racional.",
+        "Presión.",
+        "Coalición."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-hard-019",
+      "difficulty": "hard",
+      "question": "¿Qué significa separar las personas del problema en una negociación?",
+      "options": [
+        "Evitar tratar el problema.",
+        "Ceder en todos los puntos para mantener la relación.",
+        "Ocultar toda la información disponible.",
+        "Atender el problema sin atacar a las personas."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-hard-020",
+      "difficulty": "hard",
+      "question": "Antes de negociar, un líder evalúa qué haría si no se llega a un acuerdo. ¿Qué está determinando?",
+      "options": [
+        "Su margen de concesión antes de firmar.",
+        "Su ancla inicial en la primera oferta.",
+        "Su mejor alternativa si no hay acuerdo (BATNA).",
+        "Su coalición de aliados en la mesa."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-021",
+      "difficulty": "hard",
+      "question": "Un líder quiere un equipo que aprenda de los errores y, al mismo tiempo, mantenga altos estándares de desempeño. ¿Qué combinación es más adecuada?",
+      "options": [
+        "Alta seguridad psicológica y bajos estándares de desempeño.",
+        "Baja seguridad psicológica y bajos estándares de desempeño.",
+        "Alta seguridad psicológica y altos estándares de desempeño.",
+        "Baja seguridad psicológica y altos estándares de desempeño."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-022",
+      "difficulty": "hard",
+      "question": "En una cultura justa, ¿cómo se responde ante un error humano y ante una conducta imprudente?",
+      "options": [
+        "Con la misma sanción para cualquier error, sea leve o grave.",
+        "Aprender del error honesto y sancionar la negligencia consciente.",
+        "Ignorando todas las conductas para no afectar la confianza.",
+        "Ocultando los incidentes para proteger la reputación del área."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-hard-023",
+      "difficulty": "hard",
+      "question": "¿Qué práctica es característica de las organizaciones de alta fiabilidad?",
+      "options": [
+        "Sensibilidad a las operaciones y respuesta ante fallas inesperadas.",
+        "Centralizar toda la información en pocas personas.",
+        "Confiar en que los procedimientos nunca fallan.",
+        "Eliminar las voces discrepantes para ganar velocidad y consenso."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-024",
+      "difficulty": "hard",
+      "question": "Un equipo de respuesta repite un ciclo de observar, orientar, decidir y actuar. ¿Cómo se conoce ese ciclo?",
+      "options": [
+        "Matriz RACI.",
+        "Ciclo PDCA.",
+        "Ciclo de Kolb.",
+        "Ciclo OODA."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-hard-025",
+      "difficulty": "hard",
+      "question": "Un equipo enfrenta un problema cuyas causas cambian según las acciones que prueba, pero cuenta con margen para experimentar de forma segura. ¿Qué dominio de Cynefin describe mejor la situación?",
+      "options": [
+        "Complejo.",
+        "Simple.",
+        "Complicado.",
+        "Caótico."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-026",
+      "difficulty": "hard",
+      "question": "Una empresa necesita mantener la eficiencia de sus operaciones y, a la vez, experimentar con nuevos productos. ¿Qué enfoque de liderazgo responde mejor a esa doble demanda?",
+      "options": [
+        "Liderazgo laissez-faire, que deja todo a la iniciativa individual.",
+        "Liderazgo ambidiestro, que equilibra eficiencia y exploración.",
+        "Liderazgo autocrático, que concentra las decisiones.",
+        "Liderazgo transaccional, que se limita a recompensar el cumplimiento."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-hard-027",
+      "difficulty": "hard",
+      "question": "El líder de un área clave se jubila en seis meses. ¿Cuál es la acción más responsable de la dirección?",
+      "options": [
+        "Planificar la sucesión, evaluar candidatos y transferir conocimiento.",
+        "Esperar hasta el último día para buscar un reemplazo externo.",
+        "Eliminar el puesto durante la transición.",
+        "Nombrar a un familiar sin evaluar competencias."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-028",
+      "difficulty": "hard",
+      "question": "Un directorio detecta que el gerente general concentra decisiones y evita a los auditores internos. ¿Cuál es su deber principal?",
+      "options": [
+        "Culpar a los auditores de la falta de información.",
+        "Supervisar de forma independiente y exigir rendición de cuentas.",
+        "Aprobar sus decisiones sin preguntas.",
+        "Asumir la gestión operativa diaria."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-hard-029",
+      "difficulty": "hard",
+      "question": "Un líder justifica una práctica cuestionable con frases como 'todos lo hacen' y 'es solo parte del negocio'. ¿Qué proceso muestra?",
+      "options": [
+        "Rendición de cuentas ante el equipo.",
+        "Aprendizaje de doble bucle en la organización.",
+        "Transparencia en la comunicación.",
+        "Desconexión moral."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-hard-030",
+      "difficulty": "hard",
+      "question": "Un líder humilla en público y luego ofrece recompensas a quien lo apoya. ¿Qué patrón describe mejor esa conducta?",
+      "options": [
+        "Liderazgo servicial orientado al equipo.",
+        "Coaching constructivo y retroalimentación.",
+        "Liderazgo participativo y democrático.",
+        "Liderazgo tóxico con abuso de poder."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-hard-031",
+      "difficulty": "hard",
+      "question": "¿Qué conjunto de rasgos se asocia con la tríada oscura de la personalidad?",
+      "options": [
+        "Autoeficacia, resiliencia y optimismo.",
+        "Narcisismo, maquiavelismo y psicopatía.",
+        "Extraversión, apertura y amabilidad.",
+        "Empatía, humildad y paciencia."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-hard-032",
+      "difficulty": "hard",
+      "question": "¿Cuál es una señal temprana de riesgo de descarrilamiento de un líder?",
+      "options": [
+        "Pedir ayuda a tiempo y reconocer los propios límites.",
+        "Delegar con seguimiento y confianza.",
+        "Dificultad para recibir retroalimentación.",
+        "Reconocer errores y corregirlos."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-033",
+      "difficulty": "hard",
+      "question": "Un líder competente antepone constantemente su interés personal al del equipo. ¿Qué efecto probable tiene eso en la confianza?",
+      "options": [
+        "El equipo lo percibe como más auténtico.",
+        "La confianza se deteriora por su baja orientación al interés común.",
+        "La confianza aumenta porque la competencia compensa todo.",
+        "La confianza no depende del carácter."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-hard-034",
+      "difficulty": "hard",
+      "question": "Un equipo cuestiona un recorte de presupuesto aunque afecta a todos por igual. ¿Qué principio de justicia organizacional conviene cuidar?",
+      "options": [
+        "La justicia procedimental: explicar criterios y aplicar reglas consistentes.",
+        "La justicia distributiva exclusivamente, igualando resultados.",
+        "La jerarquía como único criterio.",
+        "La confidencialidad total de los criterios."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-035",
+      "difficulty": "hard",
+      "question": "Dos personas tienen el mismo puesto, pero una necesita una adaptación horaria por una condición de salud. ¿Qué acción refleja equidad?",
+      "options": [
+        "Aplicar la misma regla sin excepción.",
+        "Asignarle menos responsabilidad permanente sin consultarle.",
+        "Reducir el sueldo a quien necesita el ajuste.",
+        "Ajustar condiciones y apoyos para que ambas puedan cumplir su rol."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-hard-036",
+      "difficulty": "hard",
+      "question": "En una reunión, los mismos perfiles dominan la conversación. ¿Qué práctica amplía la voz del equipo?",
+      "options": [
+        "Estructurar turnos y crear canales alternativos para aportar ideas.",
+        "Descartar las ideas que no se dijeron en la reunión.",
+        "Evaluar solo a quienes intervienen más.",
+        "Hablar más para llenar los silencios."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-037",
+      "difficulty": "hard",
+      "question": "Un proyecto agrega diez personas para acelerar la entrega. ¿Qué riesgo debe anticipar el líder?",
+      "options": [
+        "No hay impacto en la claridad de roles.",
+        "Desaparece la necesidad de seguimiento.",
+        "Aumentan las necesidades de coordinación y los malentendidos.",
+        "La comunicación se vuelve automáticamente más simple."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-038",
+      "difficulty": "hard",
+      "question": "Un líder delega una decisión y luego quiere cambiar el resultado sin consultar al responsable. ¿Qué problema genera?",
+      "options": [
+        "Confusión sobre la autoridad y pérdida de confianza.",
+        "Mayor claridad de roles y responsabilidades.",
+        "Mejor aprendizaje para el equipo y su autonomía.",
+        "Consistencia en la rendición de cuentas del área."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-039",
+      "difficulty": "hard",
+      "question": "Un equipo discute durante semanas una decisión reversible mientras se pierde una oportunidad. ¿Qué distinción conviene aplicar?",
+      "options": [
+        "Asignar el nivel de análisis según la reversibilidad de la decisión y el costo de equivocarse.",
+        "Delegar las decisiones irreversibles sin responsable.",
+        "Evitar decidir hasta tener certeza total.",
+        "Analizar todas las decisiones con la misma profundidad, sin importar el costo."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-040",
+      "difficulty": "hard",
+      "question": "¿Qué práctica reduce el pensamiento de grupo en una decisión importante?",
+      "options": [
+        "Pedir que todos voten al mismo tiempo sin discusión.",
+        "Presionar para alcanzar un consenso rápido.",
+        "Excluir a los escépticos.",
+        "Asignar a alguien el rol de cuestionar la propuesta."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-hard-041",
+      "difficulty": "hard",
+      "question": "¿Cuál es un error frecuente al liderar un cambio organizacional?",
+      "options": [
+        "Generar victorias tempranas.",
+        "Comunicar una visión clara del cambio.",
+        "Declarar el cambio exitoso antes de consolidar nuevos hábitos.",
+        "Construir una coalición con personas influyentes."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-042",
+      "difficulty": "hard",
+      "question": "Un líder detecta señales de agotamiento en el equipo. ¿Qué acción es más adecuada?",
+      "options": [
+        "Revisar cargas y ritmos, fomentar pausas y ofrecer apoyo sin estigmatizar.",
+        "Decirle a cada persona que trabaje más horas si quiere ascender.",
+        "Aumentar las tareas para mantener el ritmo.",
+        "Ignorarlo porque es un problema personal."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-043",
+      "difficulty": "hard",
+      "question": "Un líder pide opiniones, pero luego solo valora las que coinciden con su posición y descarta las demás con críticas. ¿Qué efecto probable tiene esa conducta?",
+      "options": [
+        "Desincentiva la franqueza y reduce la información disponible para decidir.",
+        "Mejora la calidad de las decisiones al eliminar el ruido.",
+        "Fortalece la confianza en el liderazgo.",
+        "Aumenta la seguridad psicológica del equipo."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-044",
+      "difficulty": "hard",
+      "question": "Un incidente grave exige contener el daño de inmediato y, más tarde, entender qué ocurrió. ¿Qué secuencia de acciones es más adecuada?",
+      "options": [
+        "Buscar culpables antes de contener el daño.",
+        "Realizar un análisis exhaustivo antes de contener el daño.",
+        "Contener el daño y cerrar el incidente sin revisar causas.",
+        "Contener el daño y después analizar lo ocurrido para aprender."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-hard-045",
+      "difficulty": "hard",
+      "question": "Un proyecto afecta a vecinos, reguladores y clientes. ¿Qué acción mejora la legitimidad de la decisión?",
+      "options": [
+        "Ignorar a los afectados porque no financian el proyecto.",
+        "Escuchar a los afectados y explicar cómo se incorporaron sus aportes.",
+        "Negociar en secreto con un solo grupo de interés.",
+        "Comunicar la decisión solo cuando ya se ejecutó."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-hard-046",
+      "difficulty": "hard",
+      "question": "Un líder declara que la seguridad es prioridad, pero premia a los equipos que ocultan incidentes para no afectar el indicador. ¿Qué explica esta brecha?",
+      "options": [
+        "Ocultar incidentes mejora el aprendizaje.",
+        "Los indicadores operativos nunca influyen en la cultura ni en las conductas.",
+        "La cultura real se forma con incentivos y conductas, no solo con discursos.",
+        "El discurso es suficiente si se repite con frecuencia."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "lid-hard-047",
+      "difficulty": "hard",
+      "question": "Un equipo multicultural evita contradecir al jefe para no faltarle el respeto. ¿Qué dimensión cultural ayuda a interpretar esa conducta?",
+      "options": [
+        "Distancia al poder.",
+        "Orientación al largo plazo.",
+        "Aversión a la incertidumbre.",
+        "Individualismo."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "lid-hard-048",
+      "difficulty": "hard",
+      "question": "Un líder promete verbalmente oportunidades de desarrollo y luego asigna siempre tareas repetitivas sin explicación. ¿Qué se deteriora?",
+      "options": [
+        "El contrato comercial.",
+        "El contrato psicológico.",
+        "La estructura de poder legítima.",
+        "El presupuesto del área."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "lid-hard-049",
+      "difficulty": "hard",
+      "question": "Un colaborador ayuda a otros y propone mejoras sin que se lo pidan. ¿Qué describe su conducta?",
+      "options": [
+        "Cumplimiento estricto de las tareas asignadas.",
+        "Conducta de supervisión abusiva.",
+        "Comportamiento contraproducente que daña a la organización.",
+        "Ciudadanía organizacional: conductas voluntarias que benefician al equipo."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "lid-hard-050",
+      "difficulty": "hard",
+      "question": "Un líder debe elegir con información incompleta y tiempo limitado. Según la idea de racionalidad limitada, ¿qué es más realista esperar?",
+      "options": [
+        "Exigir certeza absoluta antes de decidir.",
+        "Calcular todas las alternativas posibles sin costo.",
+        "Ignorar los sesgos porque no afectan la decisión.",
+        "Buscar una opción suficientemente satisfactoria en lugar de la óptima."
+      ],
+      "correctIndex": 3
+    }
+  ]
+}

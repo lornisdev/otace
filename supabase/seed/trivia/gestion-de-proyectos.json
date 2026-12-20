@@ -1,0 +1,1206 @@
+{
+  "topic": "Gestión de proyectos",
+  "slug": "gestion-de-proyectos",
+  "questions": [
+    {
+      "id": "gdp-easy-001",
+      "difficulty": "easy",
+      "question": "¿Qué característica distingue principalmente a un proyecto de las operaciones continuas?",
+      "options": [
+        "Se repite de forma permanente con los mismos procesos y entregables.",
+        "No requiere un presupuesto ni un responsable asignado.",
+        "Tiene un inicio y un fin definidos y está orientado a un resultado único.",
+        "Finaliza cuando se agotan todos los recursos de la organización."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-easy-002",
+      "difficulty": "easy",
+      "question": "¿Cuáles son los tres factores que forman la llamada restricción triple de un proyecto?",
+      "options": [
+        "Alcance, tiempo y costo.",
+        "Calidad, riesgo y comunicaciones.",
+        "Personas, proveedores y herramientas.",
+        "Calendario, presupuesto y auditoría."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-easy-003",
+      "difficulty": "easy",
+      "question": "¿Qué documento autoriza formalmente la existencia de un proyecto y le da autoridad al gerente del proyecto para aplicar recursos?",
+      "options": [
+        "El plan de gestión de riesgos.",
+        "La matriz de interesados.",
+        "El informe final del proyecto.",
+        "El acta de constitución del proyecto."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-easy-004",
+      "difficulty": "easy",
+      "question": "¿Qué es la estructura de desglose del trabajo (EDT o WBS)?",
+      "options": [
+        "Una lista cronológica de hitos con sus responsables.",
+        "Una descomposición jerárquica del alcance en entregables y paquetes de trabajo.",
+        "Un diagrama de red que muestra las dependencias entre actividades.",
+        "Un registro de riesgos con sus respuestas planificadas."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-easy-005",
+      "difficulty": "easy",
+      "question": "¿Qué es un hito en un cronograma?",
+      "options": [
+        "Una actividad con el mayor presupuesto del proyecto.",
+        "Un evento puntual de duración cero que marca un logro importante.",
+        "Un periodo de espera obligatorio entre dos actividades.",
+        "Una tarea que se ejecuta en paralelo con otras actividades."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-easy-006",
+      "difficulty": "easy",
+      "question": "¿Qué es un entregable?",
+      "options": [
+        "Una actividad interna que no produce ningún resultado.",
+        "Una actividad necesaria para estimar los costos.",
+        "Un riesgo aceptado por el patrocinador.",
+        "Un producto, servicio o resultado que se entrega como conclusión de un proceso o proyecto."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-easy-007",
+      "difficulty": "easy",
+      "question": "¿Qué característica define a un interesado del proyecto?",
+      "options": [
+        "Puede afectar el proyecto o verse afectado por él.",
+        "Debe trabajar a tiempo completo en el proyecto.",
+        "Debe pertenecer a la organización patrocinadora.",
+        "Debe tener un contrato firmado con el proyecto."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-easy-008",
+      "difficulty": "easy",
+      "question": "¿Cuál es la función principal del patrocinador del proyecto?",
+      "options": [
+        "Ejecutar el trabajo técnico junto con el equipo.",
+        "Realizar el control diario de calidad y corregir los defectos.",
+        "Proporcionar recursos, autoridad y respaldo directivo al proyecto.",
+        "Administrar el presupuesto operativo de toda la organización."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-easy-009",
+      "difficulty": "easy",
+      "question": "¿Cuál es una responsabilidad central del gerente del proyecto?",
+      "options": [
+        "Definir la estrategia corporativa completa de la organización.",
+        "Aprobar los estados financieros anuales de la empresa.",
+        "Realizar personalmente todas las actividades técnicas del proyecto.",
+        "Planificar, coordinar y controlar el trabajo para alcanzar los objetivos del proyecto."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-easy-010",
+      "difficulty": "easy",
+      "question": "¿Qué abarca el alcance del proyecto?",
+      "options": [
+        "Las funciones y características del producto terminado.",
+        "El trabajo autorizado necesario para entregar el producto, servicio o resultado acordado.",
+        "Las actividades que se realizarán después del cierre del proyecto.",
+        "Los costos y plazos aprobados para el proyecto."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-easy-011",
+      "difficulty": "easy",
+      "question": "¿Qué representa el cronograma del proyecto?",
+      "options": [
+        "El total de los costos estimados por entregable.",
+        "La lista de interesados y su nivel de influencia.",
+        "Las fechas planificadas, las duraciones y la secuencia del trabajo.",
+        "Las características técnicas del producto por construir."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-easy-012",
+      "difficulty": "easy",
+      "question": "¿Qué es el presupuesto del proyecto?",
+      "options": [
+        "La estimación aprobada de los costos necesarios para ejecutar el trabajo del proyecto.",
+        "El dinero que ya se ha gastado en el proyecto.",
+        "El margen de ganancia esperado por el cliente.",
+        "El fondo exclusivo para riesgos que no se conocen."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-easy-013",
+      "difficulty": "easy",
+      "question": "¿Qué es un riesgo en un proyecto?",
+      "options": [
+        "Un evento o condición incierta que, si se presenta, puede afectar los objetivos del proyecto.",
+        "Un problema que ya ocurrió y debe corregirse de inmediato.",
+        "Una actividad de duración cero que marca un logro importante.",
+        "Un entregable que el cliente rechazó durante la validación."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-easy-014",
+      "difficulty": "easy",
+      "question": "¿Qué busca la gestión de la calidad en un proyecto?",
+      "options": [
+        "Aumentar la cantidad de entregables aunque cambie el alcance.",
+        "Reducir los costos eliminando las pruebas y las inspecciones.",
+        "Asegurar que el proyecto satisfaga los requisitos acordados.",
+        "Acelerar el cronograma reduciendo los controles de calidad."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-easy-015",
+      "difficulty": "easy",
+      "question": "¿Qué define principalmente un plan de comunicaciones del proyecto?",
+      "options": [
+        "El código fuente y las licencias del producto.",
+        "Qué información se comunicará, a quién, cuándo, cómo y con qué responsable.",
+        "La política salarial y de contratación de la organización.",
+        "El detalle técnico de cada componente de la EDT."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-easy-016",
+      "difficulty": "easy",
+      "question": "¿Para qué sirven las lecciones aprendidas al final de un proyecto?",
+      "options": [
+        "Para justificar ante el cliente los retrasos del proyecto.",
+        "Para sustituir el acta de constitución al iniciar un proyecto.",
+        "Para cerrar el proyecto sin entregar el producto acordado.",
+        "Para registrar conocimientos y recomendaciones que mejoren los proyectos futuros."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-easy-017",
+      "difficulty": "easy",
+      "question": "¿Qué muestra un diagrama de Gantt?",
+      "options": [
+        "La probabilidad y el impacto de cada riesgo.",
+        "Las actividades con sus duraciones y su posición en el tiempo.",
+        "La estructura jerárquica del presupuesto.",
+        "Las relaciones de poder entre los interesados."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-easy-018",
+      "difficulty": "easy",
+      "question": "¿Qué es una iteración o sprint en un enfoque ágil?",
+      "options": [
+        "Un periodo de tiempo fijo en el que el equipo produce un incremento de producto.",
+        "Una reunión diaria de quince minutos.",
+        "Una lista ordenada de requisitos pendientes.",
+        "Una prueba única que se realiza al final del proyecto."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-easy-019",
+      "difficulty": "easy",
+      "question": "¿Cuál es el propósito de una retrospectiva?",
+      "options": [
+        "Presentar el incremento al cliente y obtener su aprobación.",
+        "Priorizar los elementos del backlog con el cliente.",
+        "Definir el presupuesto anual de la organización.",
+        "Revisar cómo trabajó el equipo y acordar mejoras para el siguiente ciclo."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-easy-020",
+      "difficulty": "easy",
+      "question": "¿Qué es una solicitud de cambio en un proyecto?",
+      "options": [
+        "Una queja informal que no requiere seguimiento.",
+        "Una actividad que se ejecuta sin evaluación ni aprobación.",
+        "Una petición formal para modificar un entregable, el alcance, el cronograma, el costo o el plan.",
+        "Un documento que reemplaza de inmediato la línea base del proyecto."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-medium-001",
+      "difficulty": "medium",
+      "question": "¿Cómo se denomina la expansión no controlada del alcance que ocurre sin aprobación formal de cambios?",
+      "options": [
+        "Nivelación de recursos.",
+        "Creep del alcance.",
+        "Análisis de valor ganado.",
+        "Gestión de la configuración."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-medium-002",
+      "difficulty": "medium",
+      "question": "¿Qué proceso formaliza la aceptación de los entregables completados del proyecto?",
+      "options": [
+        "Controlar la calidad.",
+        "Gestionar el cronograma.",
+        "Cerrar las adquisiciones.",
+        "Validar el alcance."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-medium-003",
+      "difficulty": "medium",
+      "question": "¿Qué establece la regla del 100 % en la estructura de desglose del trabajo?",
+      "options": [
+        "El trabajo de los elementos hijos debe cubrir exactamente el trabajo del elemento padre y nada más.",
+        "Cada actividad debe durar exactamente cien horas.",
+        "El presupuesto debe dividirse en partes iguales entre los paquetes.",
+        "Ningún paquete de trabajo puede contener más de cien tareas."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-medium-004",
+      "difficulty": "medium",
+      "question": "¿Cuál es la labor del comité de control de cambios?",
+      "options": [
+        "Ejecutar las tareas técnicas del proyecto.",
+        "Sustituir al patrocinador en la definición del presupuesto.",
+        "Evaluar, aprobar o rechazar solicitudes de cambio y registrar sus decisiones.",
+        "Elaborar el acta de constitución del proyecto."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-medium-005",
+      "difficulty": "medium",
+      "question": "¿Qué caracteriza a la ruta crítica de un proyecto?",
+      "options": [
+        "Es el conjunto de tareas con el mayor costo acumulado.",
+        "Es la ruta con más actividades, sin importar sus duraciones.",
+        "Es la secuencia de actividades más larga y define la duración mínima esperada del proyecto.",
+        "Es la ruta que tiene la mayor holgura total."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-medium-006",
+      "difficulty": "medium",
+      "question": "¿Qué técnica de compresión del cronograma superpone actividades que normalmente serían secuenciales?",
+      "options": [
+        "Ejecución acelerada (fast tracking).",
+        "Compresión por recursos (crashing).",
+        "Nivelación de recursos.",
+        "Estimación análoga."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-medium-007",
+      "difficulty": "medium",
+      "question": "En una dependencia fin a inicio, ¿cuándo puede comenzar la actividad sucesora?",
+      "options": [
+        "Cuando la actividad predecesora comienza.",
+        "Cuando la actividad predecesora ha terminado.",
+        "Cuando ambas actividades se ejecutan en paralelo.",
+        "Cuando se aprueba el presupuesto del proyecto."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-medium-008",
+      "difficulty": "medium",
+      "question": "¿Qué representa la holgura total de una actividad?",
+      "options": [
+        "El tiempo máximo que puede adelantarse sin cambiar el alcance.",
+        "La duración mínima posible de la actividad.",
+        "La diferencia entre el costo presupuestado y el costo real.",
+        "El tiempo que puede retrasarse sin demorar la fecha de finalización del proyecto."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-medium-009",
+      "difficulty": "medium",
+      "question": "¿Para qué sirve la reserva de contingencia?",
+      "options": [
+        "Para cubrir riesgos conocidos cuantificados que podrían afectar el costo o el cronograma.",
+        "Para financiar gastos desconocidos que están fuera del alcance.",
+        "Para aprobar cambios que no han pasado por control de cambios.",
+        "Para calcular el margen de ganancia del proveedor."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-medium-010",
+      "difficulty": "medium",
+      "question": "¿Qué incluye la línea base de costos?",
+      "options": [
+        "El total de los costos reales pagados hasta la fecha.",
+        "El presupuesto total que incluye la reserva de gestión.",
+        "El presupuesto aprobado y distribuido en el tiempo, incluidas las reservas de contingencia, pero sin la reserva de gestión.",
+        "El conjunto de estimaciones de los proveedores, sin aprobación."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-medium-011",
+      "difficulty": "medium",
+      "question": "¿Qué es el BAC en la gestión del valor ganado?",
+      "options": [
+        "El costo real acumulado del trabajo ejecutado.",
+        "El presupuesto que queda por gastar en el proyecto.",
+        "El valor del trabajo terminado según el cronograma.",
+        "El presupuesto total aprobado para el trabajo que se debe realizar."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-medium-012",
+      "difficulty": "medium",
+      "question": "¿Cuál es una característica de la estimación análoga?",
+      "options": [
+        "Requiere detallar cada paquete de trabajo y suele ser la más precisa.",
+        "Se basa en datos históricos de proyectos similares y suele ser rápida, aunque menos exacta.",
+        "Se obtiene de una relación matemática entre variables históricas.",
+        "Se aplica cuando existe un único proveedor disponible."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-medium-013",
+      "difficulty": "medium",
+      "question": "¿Cuál es la diferencia central entre el aseguramiento de la calidad y el control de la calidad?",
+      "options": [
+        "El aseguramiento inspecciona los entregables; el control define los procesos.",
+        "No existe diferencia: ambos procesos realizan inspecciones finales.",
+        "El control se aplica al cronograma y el aseguramiento al costo.",
+        "El aseguramiento se enfoca en los procesos para prevenir defectos; el control, en verificar los resultados y corregir defectos."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-medium-014",
+      "difficulty": "medium",
+      "question": "¿Qué incluye el costo de la calidad?",
+      "options": [
+        "Los costos de publicidad y promoción del producto.",
+        "Costos de prevención, evaluación y fallas internas o externas.",
+        "Los costos de ventas y distribución del proyecto.",
+        "Los costos de financiamiento y endeudamiento."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-medium-015",
+      "difficulty": "medium",
+      "question": "¿Qué documento reúne los riesgos identificados, su análisis, las respuestas y los responsables?",
+      "options": [
+        "El registro de interesados.",
+        "El acta de constitución del proyecto.",
+        "El registro de riesgos.",
+        "La matriz de trazabilidad de requisitos."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-medium-016",
+      "difficulty": "medium",
+      "question": "¿Quién es el propietario de un riesgo?",
+      "options": [
+        "La persona responsable de monitorear el riesgo y coordinar la respuesta planificada.",
+        "El cliente que sufre el impacto si el riesgo se materializa.",
+        "El proveedor que ejecuta la actividad afectada.",
+        "El gerente del proyecto, por asumir la gestión cotidiana."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-medium-017",
+      "difficulty": "medium",
+      "question": "Si un equipo decide asociarse con otra organización para aprovechar una oportunidad que no podría capturar por sí solo, ¿qué estrategia de respuesta aplica?",
+      "options": [
+        "Transferir.",
+        "Compartir (share).",
+        "Mitigar.",
+        "Evitar."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-medium-018",
+      "difficulty": "medium",
+      "question": "¿Cuál es el propósito del análisis cualitativo de riesgos?",
+      "options": [
+        "Priorizar los riesgos según su probabilidad de ocurrencia y su impacto.",
+        "Calcular el valor monetario esperado exacto de cada riesgo.",
+        "Simular miles de combinaciones de riesgos para obtener una distribución.",
+        "Definir el presupuesto total del proyecto."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-medium-019",
+      "difficulty": "medium",
+      "question": "Según la matriz poder-interés, ¿cómo deben gestionarse los interesados con alta influencia y alto interés?",
+      "options": [
+        "Mantenerlos satisfechos.",
+        "Mantenerlos informados.",
+        "Monitorearlos.",
+        "Gestionarlos de cerca."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-medium-020",
+      "difficulty": "medium",
+      "question": "¿Qué información contiene principalmente el registro de interesados?",
+      "options": [
+        "Cronograma detallado, ruta crítica y holguras.",
+        "Presupuesto por paquete de trabajo y reservas.",
+        "Datos de identificación, intereses, influencia, expectativas y nivel de participación.",
+        "Contratos de adquisición y cláusulas de pago."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-medium-021",
+      "difficulty": "medium",
+      "question": "Un proyecto tiene 6 interesados. ¿Cuántos canales de comunicación directos existen potencialmente entre ellos?",
+      "options": [
+        "30.",
+        "36.",
+        "15.",
+        "12."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-medium-022",
+      "difficulty": "medium",
+      "question": "En el modelo de comunicación, ¿qué elemento permite confirmar que el mensaje fue recibido y comprendido?",
+      "options": [
+        "El ruido.",
+        "El canal.",
+        "La codificación.",
+        "La retroalimentación."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-medium-023",
+      "difficulty": "medium",
+      "question": "En un contrato a precio fijo, ¿quién asume principalmente el riesgo de que los costos reales superen lo pactado?",
+      "options": [
+        "El vendedor o proveedor.",
+        "El comprador o cliente.",
+        "Ambas partes en partes iguales.",
+        "El patrocinador del proyecto, sin importar el contrato."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-medium-024",
+      "difficulty": "medium",
+      "question": "¿Qué análisis determina si un producto o servicio se realiza internamente o se adquiere de un proveedor?",
+      "options": [
+        "El análisis de valor ganado.",
+        "El análisis de hacer o comprar.",
+        "El análisis de sensibilidad.",
+        "El análisis de ruta crítica."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-medium-025",
+      "difficulty": "medium",
+      "question": "¿Qué es el plan de gestión del proyecto?",
+      "options": [
+        "El documento integrado que define cómo se ejecutará, monitoreará y controlará el proyecto, con sus componentes y líneas base.",
+        "El acta que autoriza formalmente el inicio del proyecto.",
+        "El informe que resume los resultados al cerrar el proyecto.",
+        "El registro de lecciones aprendidas de proyectos anteriores."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-medium-026",
+      "difficulty": "medium",
+      "question": "¿Qué busca el control integrado de cambios?",
+      "options": [
+        "Aprobar los cambios sin evaluar su impacto para no retrasar el cronograma.",
+        "Revisar las solicitudes de cambio, aprobarlas o rechazarlas y actualizar de forma coordinada los planes y líneas base.",
+        "Mantener el alcance original sin evaluar ningún cambio.",
+        "Documentar los cambios que afectan el costo."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-medium-027",
+      "difficulty": "medium",
+      "question": "¿Qué es el backlog del producto en un enfoque ágil?",
+      "options": [
+        "El cronograma detallado de un sprint.",
+        "El registro de riesgos del proyecto.",
+        "Una lista ordenada de características, requisitos y mejoras que representan el trabajo pendiente del producto.",
+        "La lista de defectos que ya fueron corregidos."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-medium-028",
+      "difficulty": "medium",
+      "question": "¿Cuál es el propósito principal de la reunión diaria de un equipo Scrum?",
+      "options": [
+        "Aprobar el presupuesto del siguiente sprint.",
+        "Presentar el incremento terminado a los interesados.",
+        "Revisar y reordenar el backlog del producto.",
+        "Coordinar el trabajo, revisar el avance hacia el objetivo del sprint y detectar impedimentos."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-medium-029",
+      "difficulty": "medium",
+      "question": "¿Qué es la definición de terminado (Definition of Done)?",
+      "options": [
+        "Un conjunto de criterios compartidos que debe cumplir un incremento para considerarse completo.",
+        "La fecha en que finaliza el proyecto.",
+        "Una lista de tareas que el equipo todavía no puede comenzar.",
+        "El presupuesto asignado a las pruebas de calidad."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-medium-030",
+      "difficulty": "medium",
+      "question": "¿Qué mide la velocidad de un equipo ágil?",
+      "options": [
+        "El tiempo que tarda una tarea individual desde que se crea hasta que se aprueba.",
+        "El número de reuniones de planificación realizadas en el proyecto.",
+        "La cantidad promedio de trabajo, medida por ejemplo en puntos de historia, que el equipo completa por iteración.",
+        "El costo real acumulado dividido entre el número de integrantes."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-001",
+      "difficulty": "hard",
+      "question": "¿Para qué sirve principalmente la matriz de trazabilidad de requisitos?",
+      "options": [
+        "Registrar los cambios aprobados al presupuesto.",
+        "Calcular la ruta crítica y las holguras del cronograma.",
+        "Relacionar los requisitos con sus fuentes, entregables, componentes de la EDT y pruebas para verificar su cobertura.",
+        "Asignar a los interesados sus niveles de participación deseados."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-002",
+      "difficulty": "hard",
+      "question": "¿Qué información aporta principalmente el diccionario de la EDT?",
+      "options": [
+        "Detalla cada componente de la EDT con su descripción, criterios de aceptación, supuestos, restricciones y responsable, entre otros datos.",
+        "Define los contratos con proveedores y las cláusulas de pago.",
+        "Establece el orden cronológico de las actividades y sus fechas de inicio y fin.",
+        "Registra los riesgos que ya se materializaron y sus planes de acción."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-hard-003",
+      "difficulty": "hard",
+      "question": "Un proyecto tiene las actividades A (3 días), B (4), C (2) y D (5). B y C dependen de A, y D depende de B y C. ¿Cuál es la duración mínima esperada y cuál es la ruta crítica?",
+      "options": [
+        "10 días; A-C-D.",
+        "14 días; A-B-C-D.",
+        "7 días; A-B.",
+        "12 días; A-B-D."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-hard-004",
+      "difficulty": "hard",
+      "question": "A tiene 4 días y precede a B (6 días) y C (3 días); ambas convergen en D (2 días). ¿Cuál es la holgura total de C?",
+      "options": [
+        "0 días.",
+        "3 días.",
+        "2 días.",
+        "6 días."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-005",
+      "difficulty": "hard",
+      "question": "¿Qué diferencia a la holgura libre de la holgura total?",
+      "options": [
+        "La holgura libre corresponde a la reserva de gestión; la total, a la reserva de contingencia.",
+        "La holgura libre es el tiempo que puede retrasarse una actividad sin demorar el inicio más temprano de sus sucesoras; la total, sin demorar la finalización del proyecto.",
+        "La holgura libre mide el retraso tolerable en el costo; la total, en el cronograma.",
+        "La holgura libre puede reducir la fecha de fin; la total no la afecta."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-006",
+      "difficulty": "hard",
+      "question": "¿Cuál es la diferencia entre la nivelación y el suavizado de recursos?",
+      "options": [
+        "La nivelación ajusta costos; el suavizado ajusta el alcance.",
+        "La nivelación mantiene la fecha de fin; el suavizado puede retrasarla.",
+        "Ambas técnicas son equivalentes y producen el mismo cronograma.",
+        "La nivelación puede cambiar la ruta crítica y retrasar la finalización; el suavizado usa holguras sin retrasar la finalización."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-hard-007",
+      "difficulty": "hard",
+      "question": "¿Qué característica distingue al método de cadena crítica?",
+      "options": [
+        "Supone recursos ilimitados y no incluye amortiguadores.",
+        "Calcula el recorrido más largo ignorando las dependencias entre actividades.",
+        "Considera la disponibilidad de recursos y coloca amortiguadores para proteger la fecha de entrega.",
+        "Se enfoca en el costo y no utiliza el cronograma."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-008",
+      "difficulty": "hard",
+      "question": "Una actividad tiene una duración optimista de 4 días, más probable de 7 y pesimista de 16. Con la fórmula beta de tres puntos, ¿cuál es su duración esperada?",
+      "options": [
+        "8 días.",
+        "7 días.",
+        "9 días.",
+        "12 días."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-hard-009",
+      "difficulty": "hard",
+      "question": "Un proyecto tiene un valor planificado (PV) de $100 000, un valor ganado (EV) de $80 000 y un costo real (AC) de $90 000. ¿Cuáles son el índice de desempeño del costo (CPI) y el índice de desempeño del cronograma (SPI)?",
+      "options": [
+        "CPI = 0,89; SPI = 0,80.",
+        "CPI = 0,80; SPI = 0,89.",
+        "CPI = 1,13; SPI = 1,25.",
+        "CPI = 0,89; SPI = 1,25."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-hard-010",
+      "difficulty": "hard",
+      "question": "Un proyecto tiene un presupuesto total aprobado (BAC) de $500 000 y un CPI de 0,8. Si el desempeño de costos se mantiene, ¿cuál es la estimación a la conclusión (EAC)?",
+      "options": [
+        "$400 000.",
+        "$500 000.",
+        "$625 000.",
+        "$580 000."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-011",
+      "difficulty": "hard",
+      "question": "Un proyecto tiene un presupuesto total aprobado (BAC) de $240 000, un costo real (AC) de $100 000 y un CPI de 0,8. Si el desempeño se mantiene, ¿cuál es la estimación hasta la conclusión (ETC)?",
+      "options": [
+        "$140 000.",
+        "$200 000.",
+        "$300 000.",
+        "$240 000."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-012",
+      "difficulty": "hard",
+      "question": "Un proyecto tiene un presupuesto total aprobado (BAC) de $400 000 y una estimación a la conclusión (EAC) de $460 000. ¿Cuál es la variación a la conclusión (VAC)?",
+      "options": [
+        "$60 000.",
+        "$0.",
+        "$360 000.",
+        "-$60 000."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-hard-013",
+      "difficulty": "hard",
+      "question": "Un proyecto tiene un presupuesto total aprobado (BAC) de $100 000, un valor ganado (EV) de $60 000 y un costo real (AC) de $80 000. ¿Cuál es el índice de desempeño requerido para completar (TCPI) si se debe terminar con el presupuesto original?",
+      "options": [
+        "0,5.",
+        "1,2.",
+        "0,75.",
+        "2,0."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-hard-014",
+      "difficulty": "hard",
+      "question": "Un proyecto tiene una variación del cronograma (SV) de -$20 000 y una variación del costo (CV) de +$5 000. ¿Qué indican estos valores?",
+      "options": [
+        "Está adelantado respecto del cronograma y ha gastado más de lo presupuestado.",
+        "Está retrasado respecto del cronograma y ha gastado menos de lo presupuestado para el trabajo realizado.",
+        "Está retrasado respecto del cronograma y ha gastado más de lo presupuestado.",
+        "Está adelantado respecto del cronograma y ha gastado menos de lo presupuestado."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-015",
+      "difficulty": "hard",
+      "question": "¿Qué herramienta ayuda a priorizar causas o defectos concentrándose en los pocos que producen el mayor efecto?",
+      "options": [
+        "El diagrama de Pareto.",
+        "El diagrama de Ishikawa.",
+        "El diagrama de dispersión.",
+        "El histograma."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-hard-016",
+      "difficulty": "hard",
+      "question": "¿Cuál es una señal de que un proceso está fuera de control en un gráfico de control?",
+      "options": [
+        "La mayoría de los puntos se encuentran dentro de los límites de control.",
+        "La variación se mantiene dentro de los límites establecidos.",
+        "Un punto fuera de los límites de control.",
+        "El promedio de los puntos coincide con la línea central."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-017",
+      "difficulty": "hard",
+      "question": "Una empresa capacita al equipo para prevenir errores, inspecciona muestras antes de entregar y paga por retrabajos detectados internamente. ¿Cómo se clasifican esos costos, respectivamente?",
+      "options": [
+        "Evaluación, prevención y falla externa.",
+        "Prevención, evaluación y falla interna.",
+        "Falla interna, evaluación y prevención.",
+        "Prevención, falla interna y evaluación."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-018",
+      "difficulty": "hard",
+      "question": "Un proyecto tiene dos riesgos independientes. El primero tiene 20 % de probabilidad de causar una pérdida de $50 000; el segundo tiene 10 % de probabilidad de generar un beneficio de $30 000. ¿Cuál es el valor monetario esperado total?",
+      "options": [
+        "-$7 000.",
+        "-$10 000.",
+        "$7 000.",
+        "-$3 000."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-hard-019",
+      "difficulty": "hard",
+      "question": "¿Qué muestra un diagrama de tornado en el análisis de riesgos?",
+      "options": [
+        "La probabilidad acumulada de todos los riesgos del proyecto.",
+        "Las causas raíz de los efectos negativos identificados.",
+        "Las variables cuyo cambio tiene mayor efecto sobre el resultado, ordenadas por magnitud.",
+        "La secuencia de actividades que determina la ruta crítica."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-020",
+      "difficulty": "hard",
+      "question": "¿Qué permite principalmente la simulación de Monte Carlo en la gestión de proyectos?",
+      "options": [
+        "Determinar una única fecha de entrega sin considerar la incertidumbre.",
+        "Reemplazar el registro de riesgos por una lista de tareas.",
+        "Calcular la ruta crítica suponiendo que no existen recursos limitados.",
+        "Analizar el efecto combinado de múltiples incertidumbres sobre resultados como el costo o el plazo."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-hard-021",
+      "difficulty": "hard",
+      "question": "Para reducir la exposición a un riesgo negativo, el equipo contrata un seguro. ¿Qué estrategia aplicó?",
+      "options": [
+        "Evitar.",
+        "Mitigar.",
+        "Transferir.",
+        "Aceptar."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-022",
+      "difficulty": "hard",
+      "question": "Un equipo identifica una oportunidad con alta probabilidad e impacto y decide asignar sus mejores recursos y ejecutar acciones para que se materialice. ¿Qué estrategia de respuesta positiva está aplicando?",
+      "options": [
+        "Mejorar.",
+        "Compartir.",
+        "Aceptar.",
+        "Explotar."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-hard-023",
+      "difficulty": "hard",
+      "question": "Después de implementar una respuesta a un riesgo queda una exposición remanente y, además, la respuesta genera un riesgo nuevo. ¿Cómo se denominan, respectivamente?",
+      "options": [
+        "Riesgo secundario y riesgo residual.",
+        "Riesgo residual y riesgo secundario.",
+        "Riesgo aceptado y riesgo transferido.",
+        "Riesgo primario y riesgo contingente."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-024",
+      "difficulty": "hard",
+      "question": "¿Qué es un plan de reserva o alternativo (fallback plan)?",
+      "options": [
+        "Un plan que se activa si la respuesta principal al riesgo no funciona o no está disponible.",
+        "La reserva de gestión destinada a gastos imprevistos.",
+        "El plan de contingencia que se activa cuando el riesgo ocurre.",
+        "Una autorización para modificar el alcance sin evaluación."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-hard-025",
+      "difficulty": "hard",
+      "question": "¿Cuál es la diferencia entre el registro de supuestos y el registro de problemas?",
+      "options": [
+        "El registro de supuestos contiene riesgos ya materializados; el de problemas, requisitos pendientes.",
+        "El registro de supuestos incluye condiciones que se dan por ciertas sin verificar; el de problemas, asuntos que ya ocurrieron y afectan el proyecto.",
+        "El registro de supuestos contiene las lecciones aprendidas; el de problemas, las solicitudes de cambio.",
+        "El registro de supuestos contiene contratos; el de problemas, lecciones aprendidas."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-026",
+      "difficulty": "hard",
+      "question": "¿Qué tres dimensiones utiliza el modelo de saliencia para clasificar a los interesados?",
+      "options": [
+        "Poder, legitimidad y urgencia.",
+        "Poder, interés y compromiso.",
+        "Influencia, presupuesto y urgencia.",
+        "Legitimidad, comunicación y autoridad."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-hard-027",
+      "difficulty": "hard",
+      "question": "¿Para qué se utiliza la matriz de evaluación del compromiso de los interesados?",
+      "options": [
+        "Para calcular el valor monetario esperado de los riesgos.",
+        "Para ordenar las actividades del sprint según su prioridad.",
+        "Para determinar la ruta crítica del cronograma.",
+        "Para comparar el nivel actual y el nivel deseado de compromiso y planificar acciones que cierren la brecha."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-hard-028",
+      "difficulty": "hard",
+      "question": "Un interesado tiene alta influencia sobre el proyecto, pero poco interés en su evolución. Según la matriz poder-interés, ¿qué enfoque resulta adecuado?",
+      "options": [
+        "Gestionarlo de cerca.",
+        "Mantenerlo informado.",
+        "Mantenerlo satisfecho.",
+        "Monitorearlo."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-029",
+      "difficulty": "hard",
+      "question": "Un equipo de proyecto tiene 6 personas e incorpora 4 interesados adicionales. ¿Cuántos canales de comunicación adicionales se crean, suponiendo que todos pueden comunicarse directamente entre sí?",
+      "options": [
+        "15.",
+        "30.",
+        "24.",
+        "45."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-030",
+      "difficulty": "hard",
+      "question": "Para resolver un desacuerdo complejo sobre requisitos, ¿qué método de comunicación es más adecuado?",
+      "options": [
+        "El de inserción (push), como un informe enviado por correo.",
+        "El de extracción (pull), como un portal de documentos.",
+        "El masivo unidireccional, como una publicación en la intranet.",
+        "El interactivo, mediante una reunión con diálogo bidireccional."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-hard-031",
+      "difficulty": "hard",
+      "question": "Un contrato de costo más incentivo fijo tiene un costo objetivo de $100 000, un honorario objetivo de $10 000 y una participación del vendedor del 20 % del ahorro. Si el costo real es $90 000, ¿cuánto recibe el vendedor en total?",
+      "options": [
+        "$102 000.",
+        "$90 000.",
+        "$110 000.",
+        "$108 000."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-hard-032",
+      "difficulty": "hard",
+      "question": "¿Qué tipo de contrato traslada al comprador gran parte de la incertidumbre sobre el costo final?",
+      "options": [
+        "El contrato a precio fijo firme.",
+        "El contrato de costo reembolsable.",
+        "El contrato a precio fijo con ajuste por inflación.",
+        "El contrato de suma global."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-033",
+      "difficulty": "hard",
+      "question": "Una organización necesita un proveedor para desarrollar una solución compleja y no tiene una especificación cerrada. ¿Qué documento debe solicitar propuestas detalladas?",
+      "options": [
+        "Una solicitud de cotización (RFQ).",
+        "Una solicitud de información (RFI).",
+        "Una solicitud de propuestas (RFP).",
+        "Una orden de compra."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-034",
+      "difficulty": "hard",
+      "question": "¿Cuál es el propósito de una conferencia de licitadores?",
+      "options": [
+        "Seleccionar al proveedor con la oferta más baja.",
+        "Asegurar que todos los proveedores interesados reciban la misma información y puedan hacer preguntas.",
+        "Negociar el precio final de forma individual con cada proveedor.",
+        "Aprobar el presupuesto del proyecto."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-035",
+      "difficulty": "hard",
+      "question": "¿Qué representan los puntos de historia en un equipo ágil?",
+      "options": [
+        "El número de horas que trabajará cada persona.",
+        "El valor monetario de la funcionalidad para el cliente.",
+        "Una medida relativa del esfuerzo, la complejidad y la incertidumbre para completar un elemento del backlog.",
+        "La fecha comprometida de entrega de la funcionalidad."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-036",
+      "difficulty": "hard",
+      "question": "¿Cuál es la función del objetivo del sprint (sprint goal)?",
+      "options": [
+        "Dar al equipo un objetivo único que oriente la selección de elementos del backlog y el trabajo del sprint.",
+        "Fijar las tareas diarias del equipo de forma inmutable.",
+        "Sustituir al backlog del producto durante el sprint.",
+        "Definir el presupuesto del proyecto para el sprint."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-hard-037",
+      "difficulty": "hard",
+      "question": "¿Cuál es la responsabilidad del propietario del producto (Product Owner) en Scrum?",
+      "options": [
+        "Facilitar las reuniones y eliminar los impedimentos del equipo.",
+        "Asignar tareas individuales y evaluar el desempeño.",
+        "Definir el presupuesto y los plazos del proyecto.",
+        "Maximizar el valor del producto y gestionar y ordenar el backlog del producto."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-hard-038",
+      "difficulty": "hard",
+      "question": "¿Cuál es el papel del Scrum Master en Scrum?",
+      "options": [
+        "Actuar como jefe funcional con autoridad sobre el equipo.",
+        "Priorizar el backlog y decidir qué funcionalidades se construyen.",
+        "Ayudar al equipo y a la organización a comprender y aplicar Scrum, y eliminar impedimentos.",
+        "Firmar los contratos con los proveedores del proyecto."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-039",
+      "difficulty": "hard",
+      "question": "¿Qué es un spike en un contexto ágil?",
+      "options": [
+        "Una entrega completa que reemplaza al sprint.",
+        "Un experimento o investigación breve y acotada en el tiempo para reducir una incertidumbre técnica.",
+        "Una tarea de corrección de errores de alta prioridad.",
+        "Una reunión para aprobar el presupuesto."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-040",
+      "difficulty": "hard",
+      "question": "¿Qué muestra un gráfico de quemado (burndown) en un sprint?",
+      "options": [
+        "El valor acumulado del producto entregado a lo largo del tiempo.",
+        "El costo real frente al costo presupuestado.",
+        "El número de interesados comprometidos con el proyecto.",
+        "El trabajo pendiente restante a lo largo del tiempo."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-hard-041",
+      "difficulty": "hard",
+      "question": "¿Cuál es el efecto esperado de limitar el trabajo en curso (WIP) en un tablero Kanban?",
+      "options": [
+        "Reduce el cambio de contexto y mejora el flujo, con el fin de acortar los tiempos de entrega.",
+        "Aumentar el número de tareas simultáneas para elevar la utilización.",
+        "Eliminar la necesidad de medir el flujo de trabajo.",
+        "Obligar a que todas las tareas tengan la misma duración."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-hard-042",
+      "difficulty": "hard",
+      "question": "¿Qué indica una banda que se ensancha de forma sostenida en un diagrama de flujo acumulado (CFD)?",
+      "options": [
+        "La acumulación de trabajo en esa etapa, lo que sugiere un cuello de botella.",
+        "Una reducción constante del inventario de trabajo en esa etapa.",
+        "Que la etapa trabaja por debajo de su capacidad.",
+        "Que la ruta crítica del proyecto se ha acortado."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-hard-043",
+      "difficulty": "hard",
+      "question": "¿Qué es la definición de preparado (Definition of Ready)?",
+      "options": [
+        "Criterios que indican que una entrega ya terminó.",
+        "Criterios acordados que indican que un elemento del backlog está suficientemente claro y listo para ser trabajado.",
+        "Una lista de tareas del cronograma del proyecto.",
+        "La aprobación del cliente para cerrar el proyecto."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-044",
+      "difficulty": "hard",
+      "question": "¿Cuál es la diferencia entre la revisión del sprint y la retrospectiva?",
+      "options": [
+        "La revisión analiza los procesos internos; la retrospectiva presenta el producto al cliente.",
+        "Ambas son reuniones de seguimiento financiero del proyecto.",
+        "La revisión define el backlog del producto y la retrospectiva el presupuesto.",
+        "La revisión inspecciona el incremento con los interesados; la retrospectiva examina el proceso y la forma de trabajar del equipo."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-hard-045",
+      "difficulty": "hard",
+      "question": "¿Cuándo puede ser adecuado un enfoque híbrido de gestión de proyectos?",
+      "options": [
+        "Cuando se busca planificar cada fase con detalle y sin cambios.",
+        "Cuando el alcance es totalmente estable y no hay incertidumbre.",
+        "Cuando partes del proyecto requieren planificación predictiva y otras requieren adaptación frecuente frente a la incertidumbre.",
+        "Cuando el proyecto es pequeño y no tiene interesados externos."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-046",
+      "difficulty": "hard",
+      "question": "¿Cuál es la relación correcta entre datos, información e informes de desempeño del trabajo?",
+      "options": [
+        "Los informes son las observaciones brutas; los datos, el análisis; la información, el resumen final.",
+        "Los datos y la información son sinónimos; los informes presentan resúmenes gráficos.",
+        "La información es el registro inicial; los datos se obtienen después de los informes.",
+        "Los datos son observaciones brutas; la información surge de analizarlos e integrarlos; los informes los presentan organizados para la toma de decisiones."
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "gdp-hard-047",
+      "difficulty": "hard",
+      "question": "¿Qué característica tiene una organización matricial fuerte respecto de la autoridad del gerente del proyecto?",
+      "options": [
+        "El gerente funcional tiene toda la autoridad y el gerente del proyecto coordina.",
+        "El gerente del proyecto concentra toda la autoridad y los recursos.",
+        "El gerente del proyecto tiene autoridad considerable y comparte poder con los gerentes funcionales.",
+        "Los proyectos se ejecutan sin una estructura de autoridad definida."
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "gdp-hard-048",
+      "difficulty": "hard",
+      "question": "¿Qué describe el plan de gestión de beneficios?",
+      "options": [
+        "Cómo y cuándo el proyecto generará beneficios para la organización y cómo se medirán y sostendrán.",
+        "Cómo se organizan las tareas de la EDT.",
+        "Las cláusulas contractuales de los proveedores.",
+        "Los riesgos residuales aceptados por el proyecto."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "gdp-hard-049",
+      "difficulty": "hard",
+      "question": "¿Qué función cumple una revisión de fin de fase (phase gate)?",
+      "options": [
+        "Aprobar las solicitudes de cambio sin revisar su impacto.",
+        "Evaluar el avance y decidir si se autoriza continuar a la siguiente fase.",
+        "Cerrar el proyecto sin entregar resultados.",
+        "Definir los roles y salarios del equipo."
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "gdp-hard-050",
+      "difficulty": "hard",
+      "question": "¿Qué busca la gestión de la configuración en un proyecto?",
+      "options": [
+        "Acelerar el cronograma mediante la superposición de actividades.",
+        "Reducir el presupuesto eliminando las pruebas de calidad.",
+        "Asignar a cada interesado su nivel de participación.",
+        "Identificar y controlar los cambios en los productos, documentos y líneas base, y mantener su versión e integridad."
+      ],
+      "correctIndex": 3
+    }
+  ]
+}

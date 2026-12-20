@@ -1,7 +1,16 @@
+import { inject } from '@vercel/analytics';
 import { initContactForm } from './contact-form.js';
 import { initCompass } from './compass.js';
 import { initChameleon } from './chameleon.js';
+import { initAuthUI } from './auth.js';
+import { initTrivia } from './trivia.js';
+import { initAdmin } from './admin.js';
 
+if (import.meta.env.PROD) inject();
+
+initAuthUI();
+initTrivia();
+initAdmin();
 initContactForm();
 initCompass();
 initChameleon();
