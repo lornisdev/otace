@@ -27,7 +27,7 @@ Sitio web de **OTACE CA**, empresa venezolana de formación y desarrollo de capa
 - Vercel Web Analytics y API de insights para el panel administrativo
 - Trivia con banco de 300 preguntas, ranking y editor administrativo
 - Fuentes **Manrope** e **Inter** autoalojadas con Fontsource
-- Formulario con triple canal: Supabase, notificación a Telegram y email; los canales directos siguen siendo enlaces sin intermediarios
+- Formulario con triple canal: Supabase, notificación a Telegram y email
 
 ## Desarrollo
 
@@ -90,7 +90,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Quiénes somos:** presentación de OTACE CA y perfiles de Ing. Lornis Hervilla e Ing. Enrique Rivero.
 - **Filosofía de trabajo:** banda oscura con el Modelo Excelencia 360, brújula HUD en SVG inline y seis acordeones.
 - **Catálogo:** 10 charlas y 18 formaciones, agrupadas en tres categorías, con un camaleón que se enciende al bajar el scroll y refuerza la idea de adaptación.
-- **Contáctanos:** WhatsApp, Telegram, correo, llamadas directas y formulario de contacto persistido en Supabase con notificación a Telegram.
+- **Contáctanos:** formulario de contacto persistido en Supabase con notificación a Telegram y teléfonos directos para llamar.
 - **Trivia:** área de miembros con tres temas, modalidades de 6/12/20 preguntas, temporizador configurable y ranking.
 - **Administración:** usuarios, leads, accesos y editor del banco de preguntas.
 
@@ -203,21 +203,6 @@ Falta configurar el proveedor Google en Supabase y, si se quiere un remitente pr
 ### Estadísticas de Vercel
 
 Falta activar Web Analytics en el proyecto, crear el token de lectura y cargar `VERCEL_ANALYTICS_TOKEN` y `VERCEL_PROJECT_ID` en Vercel.
-
-### Enlace público de Telegram
-
-El correo institucional y el destino del formulario ya están configurados en `otace.ca@gmail.com`. Sigue pendiente el usuario público de Telegram para la tarjeta de contacto:
-
-- `[USUARIO_DE_TELEGRAM]` → reemplazar por el usuario real y actualizar el enlace `https://t.me/…`.
-- También actualizar el enlace de la tarjeta de **Telegram**.
-- El `TODO` está junto a esa tarjeta.
-
-WhatsApp y llamadas ya están operativos:
-
-- WhatsApp: +58 416 611 6629
-- Llamadas: +58 416 611 6629 y +58 424 854 8527
-
-Los enlaces usan el formato internacional sin espacios: `tel:+584166116629`, `tel:+584248548527` y `wa.me/584166116629`.
 
 ### Biblioteca de contenidos, eventos y encuestas
 
