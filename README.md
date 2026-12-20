@@ -184,6 +184,8 @@ VITE_SUPABASE_ANON_KEY=<publishable key del proyecto>
 
 Nunca uses la `service_role` / secret key en variables `VITE_*` ni en el navegador.
 
+El cliente incluye la URL y la publishable key del proyecto como fallback público para que el sitio no quede sin autenticación si falta la variable en Vercel. Las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` las sobrescriben cuando están presentes. La publishable key no es un secreto; la seguridad depende de RLS.
+
 ### Vercel Web Analytics
 
 1. Activa **Web Analytics** en el proyecto de Vercel.
@@ -198,7 +200,7 @@ Falta cargar `RESEND_API_KEY` en Vercel. Sin esa clave el formulario sigue notif
 
 ### Google y correos de Auth
 
-Falta configurar el proveedor Google en Supabase y, si se quiere un remitente propio para las verificaciones, un SMTP en Supabase Auth. La configuración de URLs está descrita arriba.
+Falta configurar el proveedor Google en Supabase y, si se quiere un remitente propio para las verificaciones, un SMTP en Supabase Auth. La configuración de URLs está descrita arriba. El botón "Continuar con Google" muestra un aviso si el proveedor está deshabilitado.
 
 ### Estadísticas de Vercel
 

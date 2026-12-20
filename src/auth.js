@@ -1,4 +1,4 @@
-import { supabase } from './supabase.js';
+import { supabase, supabaseKey, supabaseUrl } from './supabase.js';
 
 const authListeners = new Set();
 let authState = {
@@ -10,6 +10,7 @@ let authState = {
 let authInitialized = false;
 let recoveryMode = false;
 let authUI;
+let googleEnabled = null;
 
 const ROLE_LABELS = {
   user: 'Usuario',
@@ -132,6 +133,7 @@ function setupAuthDialog() {
   const displayName = document.getElementById('profile-display-name');
   const rankingVisible = document.getElementById('profile-ranking-visible');
   const adminLink = document.getElementById('auth-admin-link');
+  const googleNote = document.getElementById('auth-google-note');
 
   authUI = {
     dialog,
@@ -147,6 +149,7 @@ function setupAuthDialog() {
     resetForm,
     profileForm,
     adminLink,
+    googleNote,
     loginTab,
     registerTab,
     loginPanel,
@@ -295,7 +298,15 @@ function setupAuthDialog() {
   });
 
   googleButton?.addEventListener('click', async () => {
-    if (!supabase) return;
+    if (!supabase) {
+      setStatus(status, 'El inicio de sesión no está configurado. Falta conectar Supabase.', 'error');
+      return;
+    }
+
+    if (googleEnabled === false) {
+      setStatus(status, 'Google aún no está configurado. Falta habilitar el proveedor en Supabase.', 'error');
+      return;
+    }
 
     setStatus(status, 'Abriendo Google…');
     const { error } = await supabase.auth.signInWithOAuth({
@@ -405,11 +416,38 @@ function setupAuthDialog() {
   if (recoveryMode) openAuthDialog();
 }
 
+async function loadGoogleAvailability() {
+  if (!supabase || !supabaseUrl || !supabaseKey) {
+    googleEnabled = false;
+    if (authUI?.googleNote) {
+      authUI.googleNote.textContent = 'El inicio de sesión no está configurado. Falta conectar Supabase.';
+    }
+    return;
+  }
+
+  try {
+    const response = await fetch(`${supabaseUrl}/auth/v1/settings`, {
+      headers: { apikey: supabaseKey },
+    });
+    const data = await response.json();
+    googleEnabled = Boolean(data?.external?.google);
+    if (authUI?.googleNote) {
+      authUI.googleNote.textContent = googleEnabled
+        ? ''
+        : 'Google aún no está configurado. Falta habilitar el proveedor en Supabase.';
+    }
+  } catch (error) {
+    console.error('No se pudo consultar la configuración de Auth:', error);
+    googleEnabled = null;
+  }
+}
+
 export async function initAuthUI() {
   if (authInitialized) return;
   authInitialized = true;
 
   setupAuthDialog();
+  loadGoogleAvailability();
 
   if (supabase) {
     supabase.auth.onAuthStateChange((event) => {
