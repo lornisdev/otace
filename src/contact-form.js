@@ -4,6 +4,10 @@ export function initContactForm() {
   const form = document.getElementById('lead-form');
   const status = document.getElementById('lead-status');
   const submitButton = document.getElementById('lead-submit');
+  const toast = document.getElementById('lead-toast');
+  const toastTitle = document.getElementById('lead-toast-title');
+  const toastMessage = document.getElementById('lead-toast-message');
+  const toastClose = document.getElementById('lead-toast-close');
 
   if (!form) return;
 
@@ -53,6 +57,46 @@ export function initContactForm() {
     status.dataset.state = state;
   };
 
+  let toastTimer;
+
+  const hideToast = ({ restoreFocus = false } = {}) => {
+    if (!toast) return;
+
+    window.clearTimeout(toastTimer);
+    const focusWasInside = toast.contains(document.activeElement);
+    toast.dataset.state = 'hidden';
+    toast.setAttribute('aria-hidden', 'true');
+
+    if (restoreFocus && focusWasInside) submitButton?.focus();
+  };
+
+  const scheduleToastHide = () => {
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => hideToast(), 6500);
+  };
+
+  const showToast = (message) => {
+    if (!toast) {
+      setStatus('Gracias. Recibimos tu consulta; te escribiremos pronto.', 'success');
+      return;
+    }
+
+    window.clearTimeout(toastTimer);
+    if (toastTitle) toastTitle.textContent = 'Datos enviados';
+    if (toastMessage) toastMessage.textContent = message;
+    toast.setAttribute('aria-hidden', 'false');
+    toast.dataset.state = 'visible';
+    scheduleToastHide();
+  };
+
+  toast?.addEventListener('mouseenter', () => window.clearTimeout(toastTimer));
+  toast?.addEventListener('mouseleave', scheduleToastHide);
+  toast?.addEventListener('focusin', () => window.clearTimeout(toastTimer));
+  toast?.addEventListener('focusout', (event) => {
+    if (!toast.contains(event.relatedTarget)) scheduleToastHide();
+  });
+  toastClose?.addEventListener('click', () => hideToast({ restoreFocus: true }));
+
   Object.values(fields).forEach((field) => {
     field?.addEventListener('input', () => {
       if (field.setCustomValidity) field.setCustomValidity('');
@@ -78,7 +122,8 @@ export function initContactForm() {
     // Bots tend to complete every field, including the hidden one.
     if (fields.website.value.trim()) {
       form.reset();
-      setStatus('Gracias. Recibimos tu consulta; te escribiremos pronto.', 'success');
+      setStatus('');
+      showToast('Tu consulta fue enviada correctamente. Te escribiremos pronto.');
       return;
     }
 
@@ -99,6 +144,7 @@ export function initContactForm() {
     submitButton.textContent = 'Enviando…';
     form.setAttribute('aria-busy', 'true');
     setStatus('Enviando tu consulta…');
+    hideToast();
 
     try {
       const databaseRequest = supabase
@@ -131,7 +177,8 @@ export function initContactForm() {
       }
 
       form.reset();
-      setStatus('Gracias. Recibimos tu consulta; te escribiremos pronto.', 'success');
+      setStatus('');
+      showToast('Tu consulta fue enviada correctamente. Te escribiremos pronto.');
     } catch (error) {
       console.error('No se pudo enviar la consulta:', error);
       setStatus(

@@ -95,7 +95,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Navegación:** enlace activo según la sección visible, menú móvil accesible y enlace para saltar al contenido.
 - **Responsive:** una columna en móvil, dos columnas en perfiles desde `md`, y layout completo desde `lg`.
 - **Accesibilidad:** foco visible, contraste alto, textos alternativos, ARIA en el radar, la brújula, el camaleón y el menú, y respeto a `prefers-reduced-motion`.
-- **Formulario:** valida en cliente, envía la consulta al endpoint de Telegram y la guarda en `contact_leads`; no permite lecturas públicas. Si falla un canal, el otro puede completar la recepción.
+- **Formulario:** valida en cliente, envía la consulta al endpoint de Telegram y la guarda en `contact_leads`; no permite lecturas públicas. Si falla un canal, el otro puede completar la recepción. Al confirmarse el envío muestra un toast accesible, descartable y con cierre automático.
 - **Rendimiento:** Tailwind compilado, fuentes locales y sin dependencias de CDN.
 
 ## Notificaciones de Telegram

@@ -776,4 +776,22 @@
 </div>
 </footer>
 </div>
+<!-- Toast de confirmación del formulario -->
+<div aria-hidden="true" class="otace-toast bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-lg shadow-xl p-gutter-md" data-state="hidden" id="lead-toast">
+<div aria-atomic="true" aria-live="polite" class="flex flex-1 items-start gap-gutter-sm" role="status">
+<svg aria-hidden="true" class="w-6 h-6 shrink-0 text-light-primary dark:text-dark-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<path d="m8.5 12.5 2.4 2.4 4.7-5"></path>
+</svg>
+<div class="flex flex-col gap-0.5">
+<p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" id="lead-toast-title"></p>
+<p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="lead-toast-message"></p>
+</div>
+</div>
+<button aria-label="Cerrar notificación" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" id="lead-toast-close" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="m6 6 12 12M18 6 6 18"></path>
+</svg>
+</button>
+</div>
 <script src="/src/main.js" type="module"></script></body></html>
