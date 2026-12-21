@@ -947,3 +947,93 @@ textarea.form-control {
 .nav-link {
   white-space: nowrap;
 }
+
+/* ---------- Catálogo: selección de cursos ---------- */
+.program-interest {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-family: "Inter Variable", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  color: #42455d;
+  cursor: pointer;
+}
+
+.dark .program-interest {
+  color: #b8c0cc;
+}
+
+.program-checkbox {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: #b22234;
+  cursor: pointer;
+}
+
+.program-duration {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 22rem;
+  margin-top: 10px;
+}
+
+.program-duration .form-label {
+  margin: 0;
+}
+
+.program-item:has(.program-checkbox:checked) .program-title {
+  color: #b22234;
+}
+
+.dark .program-item:has(.program-checkbox:checked) .program-title {
+  color: #ff6b78;
+}
+
+.catalog-selection-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e4e7f2;
+  font-family: "Inter Variable", sans-serif;
+  font-size: 13px;
+  line-height: 19px;
+  color: #161a30;
+}
+
+.dark .catalog-selection-item {
+  border-color: #2d354c;
+  color: #f3f4f6;
+}
+
+.catalog-selection-item:last-child {
+  border-bottom: 0;
+}
+
+.catalog-selection-remove {
+  flex-shrink: 0;
+  color: #b22234;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .catalog-selection-remove {
+  color: #ff6b78;
+}
+
+@media (max-width: 640px) {
+  .program-interest {
+    font-size: 12px;
+  }
+
+  .program-duration {
+    max-width: 100%;
+  }
+}
