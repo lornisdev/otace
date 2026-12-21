@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html class="scroll-smooth" lang="es-VE"><head>
+<html class="dark scroll-smooth" lang="es-VE"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>OTACE CA — Formación, Facilitación y Desarrollo de Capacidades</title>
@@ -8,8 +8,7 @@
     (function () {
       try {
         var saved = localStorage.getItem('otace-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var isDark = saved ? saved === 'dark' : prefersDark;
+        var isDark = saved ? saved === 'dark' : true;
         document.documentElement.classList.toggle('dark', isDark);
       } catch (e) {}
     })();
