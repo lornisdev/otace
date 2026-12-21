@@ -23,7 +23,6 @@ const root = document.documentElement;
 /* -------------------------------------------------------------------------- */
 
 const themeToggle = document.getElementById('theme-toggle');
-const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
 function getPreferredTheme() {
   try {
@@ -32,7 +31,7 @@ function getPreferredTheme() {
   } catch {
     // Storage can be unavailable in private or embedded contexts.
   }
-  return systemDark.matches ? 'dark' : 'light';
+  return 'dark';
 }
 
 function applyTheme(theme) {
@@ -64,16 +63,6 @@ if (themeToggle) {
     setTheme(root.classList.contains('dark') ? 'light' : 'dark');
   });
 }
-
-systemDark.addEventListener?.('change', (event) => {
-  let hasStoredPreference = false;
-  try {
-    hasStoredPreference = localStorage.getItem(THEME_KEY) !== null;
-  } catch {
-    // Keep the current theme.
-  }
-  if (!hasStoredPreference) applyTheme(event.matches ? 'dark' : 'light');
-});
 
 /* -------------------------------------------------------------------------- */
 /* Mobile navigation                                                           */
