@@ -5,6 +5,7 @@ import { initChameleon } from './chameleon.js';
 import { initAuthUI } from './auth.js';
 import { initTrivia } from './trivia.js';
 import { initAdmin } from './admin.js';
+import './catalog.js';
 
 if (import.meta.env.PROD) inject();
 
