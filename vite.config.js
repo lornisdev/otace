@@ -17,6 +17,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         catalogo: resolve(__dirname, 'catalogo.html'),
+        trivia: resolve(__dirname, 'trivia.html'),
       },
     },
   },

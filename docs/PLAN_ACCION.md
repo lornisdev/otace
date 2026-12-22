@@ -22,6 +22,7 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [x] Botón «Entrar» restaurado tras configurar Auth. Acceso por email operativo; Google opcional.
 - [x] Migraciones de trivia aplicadas; 300 preguntas y ranking backend verificados con un usuario temporal.
 - [x] Site URL y redirect URLs configurados; botón Entrar restaurado; UI de login y enlace Trivia probados.
+- [x] Trivia movida a una página independiente `/trivia.html`, con aviso de inicio de sesión, enlace desde el menú y protección `noindex`.
 
 ## 2. Trivia: qué falta
 

@@ -57,6 +57,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 .
 ├── index.html                 # Página principal
 ├── catalogo.html              # Catálogo completo en HTML
+├── trivia.html                # Trivia independiente con control de acceso
 ├── api/
 │   ├── notify.js              # Vercel Function: consulta → Telegram/email
 │   └── admin/analytics.js     # Vercel Function: Web Analytics para admin
@@ -97,7 +98,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Filosofía de trabajo:** banda oscura con el Modelo Excelencia 360, brújula HUD en SVG inline y seis acordeones.
 - **Catálogo:** 10 charlas, 19 formaciones y 5 itinerarios de IA (4, 8, 16, 16 dividido y 24 h), agrupados por temas. El catálogo completo está en la página HTML `/catalogo.html`, con fichas desplegables, checkboxes de interés, formulario con listado precargado y descarga del PDF 2026–2027.
 - **Contáctanos:** formulario de contacto persistido en Supabase con notificación a Telegram y teléfonos directos para llamar.
-- **Trivia:** área de miembros con tres temas, modalidades de 6/12/20 preguntas, temporizador configurable y ranking.
+- **Trivia:** página independiente `/trivia.html` para miembros, con control de acceso, tres temas, modalidades de 6/12/20 preguntas, temporizador configurable y ranking. La página no se indexa y conserva la sesión del usuario.
 - **Administración:** usuarios, leads, accesos y editor del banco de preguntas.
 
 ## Área de miembros

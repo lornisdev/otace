@@ -479,6 +479,10 @@ function applyAuthUI() {
     element.hidden = !loggedIn;
   });
 
+  document.querySelectorAll('[data-guest-only]').forEach((element) => {
+    element.hidden = loggedIn;
+  });
+
   document.querySelectorAll('[data-admin-only]').forEach((element) => {
     element.hidden = !isAdmin;
   });
