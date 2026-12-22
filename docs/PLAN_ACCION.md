@@ -23,6 +23,7 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [x] Migraciones de trivia aplicadas; 300 preguntas y ranking backend verificados con un usuario temporal.
 - [x] Site URL y redirect URLs configurados; botón Entrar restaurado; UI de login y enlace Trivia probados.
 - [x] Trivia movida a una página independiente `/trivia.html`, con aviso de inicio de sesión, enlace desde el menú y protección `noindex`.
+- [x] Cabeceras de seguridad y CSP publicadas y verificadas en producción.
 
 ## 2. Trivia: qué falta
 
@@ -40,8 +41,9 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
   - [x] UI verificada con usuario temporal: login, enlace Trivia y comienzo de ronda.
   - [x] Cuenta real de superadmin `lornisdev@gmail.com` creada; rol `super_admin` verificado. Usuario temporal de prueba eliminado.
   - [ ] Crear la cuenta real de superadmin y probar Trivia/Admin.
-  - [ ] Jugar rondas de 12 y 20 preguntas.
-  - [ ] Verificar roles `user`, `admin`, `super_admin`.
+  - [x] Ronda de 12 en la interfaz y ronda de 20 en backend desde producción.
+  - [ ] Ronda de 20 en la interfaz y prueba del enlace Admin con tu cuenta.
+  - [ ] Verificar rol `admin` con una cuenta de ese rol.
 - [ ] **T-04 Revisar el banco de preguntas con un especialista.**
   - Las 300 preguntas ya están en `supabase/seed/trivia/`; falta revisión de contenido.
 
@@ -63,7 +65,9 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 - [ ] **P-01** Crear la Política de Privacidad y enlazarla desde el footer y el formulario.
   - Necesito datos legales reales: razón social, correo, tratamiento, conservación y derechos.
-- [ ] **S-01** Añadir cabeceras de seguridad en `vercel.json` y probar que no rompan Auth, Analytics ni Supabase.
+- [x] **S-01** Añadir cabeceras de seguridad en `vercel.json` y probar que no rompan Auth, Analytics ni Supabase.
+  - Hecho: CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy y X-Permitted-Cross-Domain-Policies.
+  - Verificado en producción: login, cambio de tema, catálogo, trivia, PDF y Analytics (script 200) sin violaciones CSP.
 - [ ] **S-02** Cargar `RESEND_API_KEY` para notificaciones por correo.
 - [ ] **S-03** Verificar el plan de Vercel y el uso comercial.
 - [ ] **S-04** Evaluar el dominio propio y su configuración SEO.
@@ -98,8 +102,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## Recomendación de orden
 
-1. T-03: crear tu cuenta superadmin y probar Trivia/Admin; luego rondas de 12 y 20.
-2. S-01: cabeceras de seguridad; no requiere datos externos.
-3. P-01: Política de Privacidad; requiere datos legales reales.
-4. C-01B/C solo si quieres enlaces por curso o páginas independientes.
-5. Resto por prioridad.
+1. T-03: probar la ronda de 20 en la interfaz y el enlace Admin con tu cuenta.
+2. P-01: Política de Privacidad; requiere datos legales reales.
+3. C-01B/C solo si quieres enlaces por curso o páginas independientes.
+4. Resto por prioridad.
