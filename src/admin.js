@@ -438,10 +438,12 @@ async function handleCreateUser(event) {
         reserved_email: 'Ese correo está reservado para cuentas de administración.',
         email_exists: 'Ya existe un usuario con ese correo.',
         invalid_name: 'El nombre no es válido.',
-        invalid_email: 'El correo no es válido.',
+        invalid_email: 'El correo no es válido o el dominio no es aceptado por Supabase.',
         invalid_password: 'La contraseña debe tener entre 8 y 72 caracteres.',
         invalid_role: 'El rol no es válido.',
         invalid_user_data: 'Supabase rechazó los datos del usuario.',
+        email_rate_limited: 'Supabase limitó temporalmente el envío de correos. Intenta más tarde o configura SUPABASE_SERVICE_ROLE_KEY.',
+        signups_disabled: 'El registro público está deshabilitado. Configura SUPABASE_SERVICE_ROLE_KEY para altas directas.',
         service_role_not_configured: 'Falta configurar SUPABASE_SERVICE_ROLE_KEY en Vercel.',
         auth_create_failed: 'No se pudo crear el usuario en Supabase.',
       };

@@ -204,7 +204,21 @@ export default async function handler(req, res) {
     });
     const signup = await signupResponse.json().catch(() => null);
     if (!signupResponse.ok || !signup?.user?.id) {
-      console.error('No se pudo invitar al usuario:', signupResponse.status, signup?.msg || signup?.message || '');
+      const signupCode = String(signup?.error_code || '');
+      const signupMessage = String(signup?.msg || signup?.message || '');
+      if (signupResponse.status === 429 || signupCode === 'over_email_send_rate_limit') {
+        res.status(429).json({ error: 'email_rate_limited' });
+        return;
+      }
+      if (signupResponse.status === 400 || signupCode === 'email_address_invalid') {
+        res.status(400).json({ error: 'invalid_email' });
+        return;
+      }
+      if (signupResponse.status === 422 || /signups? not allowed/i.test(signupMessage)) {
+        res.status(403).json({ error: 'signups_disabled' });
+        return;
+      }
+      console.error('No se pudo invitar al usuario:', signupResponse.status, signupMessage);
       res.status(502).json({ error: 'auth_create_failed' });
       return;
     }
