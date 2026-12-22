@@ -45,14 +45,15 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 
 Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y las fichas de curso son acordeones, no páginas independientes. Hay que decidir el alcance.
 
-- [ ] **C-01A** Que «Ver catálogo» abra en una pestaña nueva solo en escritorio.
-  - Cambio pequeño, sin tocar las fichas.
+- [x] **C-01A** Que «Ver catálogo» abra en una pestaña nueva solo en escritorio.
+  - Hecho: «Ver catálogo» y el enlace «Catálogo» del footer abren nueva pestaña en escritorio y mantienen la misma pestaña en móvil.
 - [ ] **C-01B** Que cada curso tenga un enlace al catálogo con su ancla (`#formacion-01`, `#charla-01`, `#formacion-ia`) y se abra en pestaña nueva en escritorio.
   - Implica enlazar los cursos del inicio y abrir la ficha destino al cargar.
 - [ ] **C-01C** Crear una página independiente por curso.
   - Cambio mayor; útil si se busca más SEO y compartir fichas por URL propia.
 - [ ] **C-02** Decidir si las fichas HTML deben incluir también los subpuntos de cada tema que hoy están en el PDF.
-- [ ] **C-03** Revisar en escritorio y móvil el comportamiento de la nueva pestaña.
+- [x] **C-03** Revisar en escritorio y móvil el comportamiento de la nueva pestaña.
+  - Verificado: escritorio abre pestaña nueva y conserva la original; móvil navega en la misma pestaña.
 
 ## 4. Privacidad, seguridad y confianza
 
@@ -84,7 +85,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 - [ ] Trivia: ¿ejecutas tú las dos migraciones o me das un token con escritura?
 - [ ] Trivia: ¿Google OAuth o registro con email como método principal?
-- [ ] Cursos: ¿C-01A, C-01B o C-01C?
+- [x] Cursos: C-01A hecho. ¿Quieres también C-01B o C-01C?
 - [ ] ¿Incluimos los subpuntos completos de cada ficha en HTML?
 - [ ] ¿Aprobamos la Política de Privacidad y los datos legales?
 - [ ] ¿Vercel Hobby o Vercel Pro/otro hosting?

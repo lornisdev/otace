@@ -20,6 +20,28 @@ const THEME_KEY = 'otace-theme';
 const root = document.documentElement;
 
 /* -------------------------------------------------------------------------- */
+/* Catálogo: nueva pestaña en escritorio                                      */
+/* -------------------------------------------------------------------------- */
+
+const catalogLinks = document.querySelectorAll('a[data-catalog-new-tab]');
+const desktopQuery = window.matchMedia('(min-width: 1024px)');
+
+function syncCatalogLinkTargets() {
+  catalogLinks.forEach((link) => {
+    if (desktopQuery.matches) {
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener');
+    } else {
+      link.removeAttribute('target');
+      link.removeAttribute('rel');
+    }
+  });
+}
+
+syncCatalogLinkTargets();
+desktopQuery.addEventListener?.('change', syncCatalogLinkTargets);
+
+/* -------------------------------------------------------------------------- */
 /* Theme                                                                      */
 /* -------------------------------------------------------------------------- */
 
