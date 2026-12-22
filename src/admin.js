@@ -889,7 +889,10 @@ async function loadAnalytics() {
   if (!response.ok || !data?.ok) {
     container.innerHTML = '';
     if (data?.error === 'analytics_not_configured') {
-      setStatus(status, 'Faltan VERCEL_ANALYTICS_TOKEN o VERCEL_PROJECT_ID en Vercel.', 'error');
+      const missing = Array.isArray(data.missing) && data.missing.length
+        ? data.missing.join(', ')
+        : 'VERCEL_ANALYTICS_TOKEN o VERCEL_PROJECT_ID';
+      setStatus(status, `Faltan ${missing} en Vercel.` + (data.team_missing ? ' También falta VERCEL_TEAM_ID.' : ''), 'error');
     } else {
       setStatus(status, 'No se pudieron consultar las estadísticas de Vercel.', 'error');
     }

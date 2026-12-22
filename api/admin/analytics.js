@@ -107,8 +107,15 @@ export default async function handler(req, res) {
   const projectId = process.env.VERCEL_PROJECT_ID?.trim();
   const teamId = process.env.VERCEL_TEAM_ID?.trim();
 
-  if (!token || !projectId) {
-    res.status(503).json({ error: 'analytics_not_configured' });
+  const missing = [];
+  if (!token) missing.push('VERCEL_ANALYTICS_TOKEN');
+  if (!projectId) missing.push('VERCEL_PROJECT_ID');
+  if (missing.length) {
+    res.status(503).json({
+      error: 'analytics_not_configured',
+      missing,
+      team_missing: !teamId,
+    });
     return;
   }
 
