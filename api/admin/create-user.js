@@ -2,7 +2,8 @@
  * Crea una cuenta desde el panel de administración.
  *
  * La identidad y el rol se verifican con el token del usuario que llama.
- * La creación en Auth usa la service_role, que nunca se envía al navegador.
+ * Con service_role crea una cuenta confirmada; sin ella envía una invitación.
+ * La service_role nunca se envía al navegador.
  *
  * Variables de entorno:
  *   SUPABASE_SERVICE_ROLE_KEY (o SUPABASE_SECRET_KEY)
@@ -133,43 +134,84 @@ export default async function handler(req, res) {
     return;
   }
 
-  if (!env.serviceKey) {
-    res.status(503).json({ error: 'service_role_not_configured' });
-    return;
-  }
+  let created = null;
+  let invited = false;
 
-  const adminHeaders = {
-    apikey: env.serviceKey,
-    Authorization: `Bearer ${env.serviceKey}`,
-    'Content-Type': 'application/json',
-  };
+  if (env.serviceKey) {
+    const adminHeaders = {
+      apikey: env.serviceKey,
+      Authorization: `Bearer ${env.serviceKey}`,
+      'Content-Type': 'application/json',
+    };
 
-  const createResponse = await fetch(`${env.supabaseUrl}/auth/v1/admin/users`, {
-    method: 'POST',
-    headers: adminHeaders,
-    body: JSON.stringify({
-      email,
-      password,
-      email_confirm: true,
-      user_metadata: { full_name: name },
-    }),
-  });
+    const createResponse = await fetch(`${env.supabaseUrl}/auth/v1/admin/users`, {
+      method: 'POST',
+      headers: adminHeaders,
+      body: JSON.stringify({
+        email,
+        password,
+        email_confirm: true,
+        user_metadata: { full_name: name },
+      }),
+    });
 
-  const created = await createResponse.json().catch(() => null);
-  if (!createResponse.ok) {
-    const message = String(created?.msg || created?.message || '');
-    if (createResponse.status === 422 || /already|registered|exists/i.test(message)) {
-      res.status(409).json({ error: 'email_exists' });
+    created = await createResponse.json().catch(() => null);
+    if (!createResponse.ok) {
+      const message = String(created?.msg || created?.message || '');
+      if (createResponse.status === 422 || /already|registered|exists/i.test(message)) {
+        res.status(409).json({ error: 'email_exists' });
+        return;
+      }
+      if (createResponse.status === 400) {
+        res.status(400).json({ error: 'invalid_user_data' });
+        return;
+      }
+      console.error('No se pudo crear el usuario en Auth:', createResponse.status, message);
+      res.status(502).json({ error: 'auth_create_failed' });
       return;
     }
-    if (createResponse.status === 400) {
-      res.status(400).json({ error: 'invalid_user_data' });
+  } else {
+    // Sin service_role, se envía una invitación por el flujo normal de Auth.
+    const existingResponse = await fetch(`${env.supabaseUrl}/rest/v1/rpc/admin_list_users`, {
+      method: 'POST',
+      headers: {
+        apikey: env.supabaseKey,
+        Authorization: `Bearer ${caller.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: '{}',
+    });
+    if (existingResponse.ok) {
+      const existing = await existingResponse.json().catch(() => []);
+      if (Array.isArray(existing) && existing.some((user) => String(user.email || '').toLowerCase() === email)) {
+        res.status(409).json({ error: 'email_exists' });
+        return;
+      }
+    }
+
+    const signupResponse = await fetch(`${env.supabaseUrl}/auth/v1/signup`, {
+      method: 'POST',
+      headers: {
+        apikey: env.supabaseKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email,
+        password,
+        data: { full_name: name },
+        redirect_to: 'https://otace-ten.vercel.app/',
+      }),
+    });
+    const signup = await signupResponse.json().catch(() => null);
+    if (!signupResponse.ok || !signup?.user?.id) {
+      console.error('No se pudo invitar al usuario:', signupResponse.status, signup?.msg || signup?.message || '');
+      res.status(502).json({ error: 'auth_create_failed' });
       return;
     }
-    console.error('No se pudo crear el usuario en Auth:', createResponse.status, message);
-    res.status(502).json({ error: 'auth_create_failed' });
-    return;
+    created = signup.user;
+    invited = true;
   }
+
   if (!created?.id) {
     res.status(502).json({ error: 'auth_create_failed' });
     return;
@@ -201,6 +243,7 @@ export default async function handler(req, res) {
       display_name: name,
       role: roleAssigned ? requestedRole : 'user',
     },
+    invited,
     role_assigned: roleAssigned,
     warning,
   });

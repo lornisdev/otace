@@ -119,7 +119,7 @@ function renderShell() {
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
                 <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg disabled:opacity-60 disabled:cursor-not-allowed" id="admin-create-user-submit" type="submit">Crear usuario</button>
-                <p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">El usuario podrá iniciar sesión con esta contraseña y cambiarla con «¿Olvidaste tu contraseña?».</p>
+                <p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">El usuario podrá iniciar sesión con esta contraseña y cambiarla con «¿Olvidaste tu contraseña?». Si recibe una invitación, deberá confirmar el correo antes de entrar.</p>
               </div>
               <p class="form-status" data-state="info" id="admin-create-user-status" role="status"></p>
             </form>
@@ -453,6 +453,8 @@ async function handleCreateUser(event) {
     if (roleSelect) roleSelect.value = 'user';
     if (result.warning === 'role_assignment_failed') {
       setStatus(status, 'Usuario creado, pero no se pudo aplicar el rol. Ajusta el rol manualmente.', 'error');
+    } else if (result.invited) {
+      setStatus(status, `Invitación enviada a ${email}. Debe confirmar el correo antes de entrar. Comparte la contraseña temporal.`, 'success');
     } else {
       setStatus(status, `Usuario creado: ${email} (${getRoleLabel(result.user?.role || role)}). Comparte la contraseña temporal.`, 'success');
     }

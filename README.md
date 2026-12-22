@@ -196,7 +196,7 @@ SUPABASE_URL=https://pclntvdmqotqjhiwjpnm.supabase.co
 SUPABASE_ANON_KEY=<publishable key del proyecto>
 ```
 
-Nunca uses la `service_role` / secret key en variables `VITE_*` ni en el navegador. La `SUPABASE_SERVICE_ROLE_KEY` solo la lee `api/admin/create-user.js` en el servidor y es necesaria para crear usuarios confirmados desde el panel.
+Nunca uses la `service_role` / secret key en variables `VITE_*` ni en el navegador. La `SUPABASE_SERVICE_ROLE_KEY` solo la lee `api/admin/create-user.js` en el servidor. Es opcional: con ella el alta queda confirmada de inmediato; sin ella se envía una invitación por correo mediante el flujo normal de Auth.
 
 El cliente incluye la URL y la publishable key del proyecto como fallback público para que el sitio no quede sin autenticación si falta la variable en Vercel. Las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` las sobrescriben cuando están presentes. La publishable key no es un secreto; la seguridad depende de RLS.
 
