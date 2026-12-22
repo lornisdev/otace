@@ -60,6 +60,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 ├── trivia.html                # Trivia independiente con control de acceso
 ├── privacidad.html            # Política de Privacidad
 ├── admin.html                 # Panel de administración independiente
+├── preguntas-frecuentes.html  # Preguntas frecuentes
 ├── api/
 │   ├── notify.js              # Vercel Function: consulta → Telegram/email
 │   ├── admin/analytics.js     # Vercel Function: Web Analytics para admin

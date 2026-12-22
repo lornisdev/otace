@@ -1268,3 +1268,7 @@ textarea.form-control {
   .catalog-topic-grid { padding: 14px; }
   .catalog-team { grid-template-columns: 1fr; }
 }
+
+/* C-01B: títulos de cursos enlazados a su ficha del catálogo */
+a.program-title { text-decoration: none; }
+a.program-title:hover, a.program-title:focus-visible { text-decoration: underline; text-underline-offset: 3px; }

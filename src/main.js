@@ -3,15 +3,17 @@ import { initContactForm } from './contact-form.js';
 import { initCompass } from './compass.js';
 import { initChameleon } from './chameleon.js';
 import { initAuthUI } from './auth.js';
-import { initTrivia } from './trivia.js';
-import { initAdmin } from './admin.js';
 import './catalog.js';
 
 if (import.meta.env.PROD) inject();
 
 initAuthUI();
-initTrivia();
-initAdmin();
+if (document.getElementById('trivia')) {
+  import('./trivia.js').then(({ initTrivia }) => initTrivia());
+}
+if (document.getElementById('admin')) {
+  import('./admin.js').then(({ initAdmin }) => initAdmin());
+}
 initContactForm();
 initCompass();
 initChameleon();

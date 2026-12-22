@@ -69,11 +69,15 @@ function openHashTarget() {
   const details = target.closest('details.catalog-course-details');
   if (details) details.open = true;
 
+  // Al entrar por el ancla de una ficha (p. ej. #formacion-01), abre su detalle.
+  const nestedDetails = target.querySelector('details.catalog-course-details');
+  if (nestedDetails) nestedDetails.open = true;
+
   if (raw === 'inteligencia-artificial') {
     document.querySelector('#formacion-ia .catalog-course-details')?.setAttribute('open', '');
   }
 
-  if (details || raw === 'inteligencia-artificial') {
+  if (details || nestedDetails || raw === 'inteligencia-artificial') {
     window.requestAnimationFrame(() => {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });

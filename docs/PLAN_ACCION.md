@@ -56,8 +56,8 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 - [x] **C-01A** Que «Ver catálogo» abra en una pestaña nueva solo en escritorio.
   - Hecho: «Ver catálogo» y el enlace «Catálogo» del footer abren nueva pestaña en escritorio y mantienen la misma pestaña en móvil.
-- [ ] **C-01B** Que cada curso tenga un enlace al catálogo con su ancla (`#formacion-01`, `#charla-01`, `#formacion-ia`) y se abra en pestaña nueva en escritorio.
-  - Implica enlazar los cursos del inicio y abrir la ficha destino al cargar.
+- [x] **C-01B** Que cada curso tenga un enlace al catálogo con su ancla (`#formacion-01`, `#charla-01`, `#formacion-ia`) y se abra en pestaña nueva en escritorio.
+  - Hecho: 29 títulos del inicio enlazados a su ficha; el catálogo abre el detalle al llegar por ancla; nueva pestaña solo en escritorio.
 - [ ] **C-01C** Crear una página independiente por curso.
   - Cambio mayor; útil si se busca más SEO y compartir fichas por URL propia.
 - [ ] **C-02** Decidir si las fichas HTML deben incluir también los subpuntos de cada tema que hoy están en el PDF.
@@ -96,15 +96,18 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 - [ ] **O-01** Vercel Web Analytics visible en el panel admin; falta `VERCEL_ANALYTICS_TOKEN` y `VERCEL_PROJECT_ID`.
 - [ ] **O-02** Yahoo como proveedor de inicio de sesión.
-- [ ] **O-03** Revisar rendimiento y Core Web Vitals.
-- [ ] **O-04** Añadir preguntas frecuentes si se consolida el contenido.
+- [x] **O-03** Revisar rendimiento y Core Web Vitals.
+  - Hecho: imágenes de equipo con `loading="lazy"`; admin y trivia fuera del bundle principal (main 286 KB → 240 KB) y cargados solo en sus páginas.
+  - Lighthouse no pudo ejecutarse en este entorno por el caché de npm de solo lectura; revisar CWV en Vercel o con Lighthouse cuando se pueda.
+- [x] **O-04** Añadir preguntas frecuentes si se consolida el contenido.
+  - Hecho: página `/preguntas-frecuentes.html` con 11 preguntas, JSON-LD FAQPage, enlace en footers y sitemap.
 - [ ] **O-05** Cargar `SUPABASE_SERVICE_ROLE_KEY` en Vercel para que los administradores creen usuarios confirmados de inmediato.
 
 ## 7. Decisiones abiertas
 
 - [x] Trivia: migraciones ejecutadas por el propietario y backend verificado.
 - [x] Trivia: acceso con email como método principal; Google opcional posterior.
-- [x] Cursos: C-01A hecho. ¿Quieres también C-01B o C-01C?
+- [x] Cursos: C-01A y C-01B hechos. ¿Quieres C-01C?
 - [ ] ¿Incluimos los subpuntos completos de cada ficha en HTML?
 - [ ] ¿Aprobamos la Política de Privacidad y los datos legales?
 - [ ] ¿Vercel Hobby o Vercel Pro/otro hosting?
@@ -112,7 +115,8 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 ## Recomendación de orden
 
 1. O-01 y O-05: cargar variables pendientes en Vercel.
-2. T-03: verificar el rol admin con la cuenta de Enrique Rivero cuando exista.
-3. Revisión legal de la Política de Privacidad y confirmación de plazos.
-4. C-01B/C y C-02 solo si quieres enlaces por curso, páginas independientes o subpuntos completos.
-5. N-03, O-03 y O-04 por prioridad.
+2. T-03: crear y verificar la cuenta admin de Enrique Rivero.
+3. S-02: cargar Resend.
+4. Revisión legal de la Política de Privacidad y confirmación de plazos.
+5. C-01C y C-02 si quieres páginas independientes o subpuntos completos.
+6. N-03, N-07, S-03, S-04 y O-02.
