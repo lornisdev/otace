@@ -1444,11 +1444,11 @@ textarea.form-control {
   top: 0;
   height: 100vh;
   overflow: hidden;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 56px;
   align-items: center;
 }
@@ -1465,7 +1465,7 @@ textarea.form-control {
 .v2-copy h1 {
   margin: 10px 0 18px;
   font-family: "Manrope Variable", sans-serif;
-  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
   line-height: 1.02;
   color: #ffffff;
 }
@@ -1502,13 +1502,13 @@ textarea.form-control {
 .v2-visual {
   display: flex;
   justify-content: center;
-  transform: translate3d(0, calc((1 - var(--p, 0)) * 190px), 0) scale(calc(0.88 + 0.12 * var(--p, 0)));
+  transform: translate3d(0, calc((1 - var(--p, 0)) * 190px), 0) scale(calc(0.8 + 0.2 * var(--p, 0)));
   opacity: calc(0.3 + 0.7 * var(--p, 0));
   will-change: transform, opacity;
 }
 .v2-frame {
   position: relative;
-  width: min(100%, 540px);
+  width: min(100%, 648px);
   aspect-ratio: 4 / 5;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 26px;
