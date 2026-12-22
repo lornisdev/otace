@@ -19,26 +19,27 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [x] Enlace `Admin` oculto para no administradores.
 - [x] Pruebas de build, responsive 360/390/768/1366/1920, consola y axe.
 - [x] Fichas de la portada del catálogo enlazadas a sus secciones: 19 formaciones, 10 charlas, 5 itinerarios y 60–90 minutos.
-- [x] Botón «Entrar» retirado de la cabecera y del menú móvil. El diálogo de acceso y el código de Auth se conservan para cuando se configure Auth.
+- [x] Botón «Entrar» restaurado tras configurar Auth. Acceso por email operativo; Google opcional.
 - [x] Migraciones de trivia aplicadas; 300 preguntas y ranking backend verificados con un usuario temporal.
+- [x] Site URL y redirect URLs configurados; botón Entrar restaurado; UI de login y enlace Trivia probados.
 
 ## 2. Trivia: qué falta
 
 - [x] **T-01 Aplicar las migraciones de Supabase.**
   - Ejecutado por el propietario: 7 tablas, RLS activo en todas, 3 temas y 300 preguntas.
   - Backend probado con usuario temporal: login, perfil, ronda completa de 6, resultado y ranking. Usuario eliminado después.
-- [ ] **T-02 Configurar Auth.**
+- [x] **T-02 Configurar Auth.**
   - Site URL: `https://otace-ten.vercel.app`.
   - Redirect URLs: Vercel, GitHub Pages y localhost.
-  - Google: falta Client ID y Client Secret de Google Cloud.
-  - Alternativa: usar registro con email y confirmar la cuenta.
-  - Estado: el token actual no tiene `auth_config_write`; el `service_role` tampoco sirve para la configuración de Auth. El CLI de Vercel local tiene un token inválido.
+  - Hecho: Site URL y redirect URLs configurados por el propietario.
+  - Hecho: email habilitado; botón «Entrar» restaurado.
+  - Google: opcional posterior; faltan Client ID y Client Secret de Google Cloud.
 - [ ] **T-03 Probar el flujo completo.**
-  - Backend verificado con ronda de 6 y ranking.
-  - Falta la prueba desde la interfaz con una cuenta real.
-  - Ver la opción Trivia.
-  - Jugar rondas de 12 y 20 preguntas.
-  - Verificar roles `user`, `admin`, `super_admin`.
+  - [x] Backend verificado con ronda de 6 y ranking.
+  - [x] UI verificada con usuario temporal: login, enlace Trivia y comienzo de ronda.
+  - [ ] Crear la cuenta real de superadmin y probar Trivia/Admin.
+  - [ ] Jugar rondas de 12 y 20 preguntas.
+  - [ ] Verificar roles `user`, `admin`, `super_admin`.
 - [ ] **T-04 Revisar el banco de preguntas con un especialista.**
   - Las 300 preguntas ya están en `supabase/seed/trivia/`; falta revisión de contenido.
 
@@ -87,7 +88,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 ## 7. Decisiones abiertas
 
 - [x] Trivia: migraciones ejecutadas por el propietario y backend verificado.
-- [ ] Trivia: ¿Google OAuth o registro con email como método principal?
+- [x] Trivia: acceso con email como método principal; Google opcional posterior.
 - [x] Cursos: C-01A hecho. ¿Quieres también C-01B o C-01C?
 - [ ] ¿Incluimos los subpuntos completos de cada ficha en HTML?
 - [ ] ¿Aprobamos la Política de Privacidad y los datos legales?
@@ -95,7 +96,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## Recomendación de orden
 
-1. T-02: configurar Auth, reactivar el acceso y probar la trivia desde la interfaz.
+1. T-03: crear tu cuenta superadmin y probar Trivia/Admin; luego rondas de 12 y 20.
 2. S-01: cabeceras de seguridad; no requiere datos externos.
 3. P-01: Política de Privacidad; requiere datos legales reales.
 4. C-01B/C solo si quieres enlaces por curso o páginas independientes.
