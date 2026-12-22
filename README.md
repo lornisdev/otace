@@ -55,15 +55,18 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 
 ```text
 .
-├── index.html                 # Página única y contenido
+├── index.html                 # Página principal
+├── catalogo.html              # Catálogo completo en HTML
 ├── api/
 │   ├── notify.js              # Vercel Function: consulta → Telegram/email
 │   └── admin/analytics.js     # Vercel Function: Web Analytics para admin
 ├── public/
+│   ├── robots.txt
+│   ├── sitemap.xml
 │   ├── favicon.png
-│   ├── assets/catalogo/         # Catálogo PDF 2026–2027
 │   └── assets/
-│       ├── brand/             # Marca OTACE CA
+│       ├── brand/             # Marca OTACE CA y otace-og.png
+│       ├── catalogo/          # Catálogo PDF 2026–2027
 │       ├── formaciones/       # Imagen del camaleón
 │       └── team/              # Retratos del equipo
 ├── src/
@@ -74,6 +77,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 │   ├── supabase.js            # Cliente de Supabase
 │   ├── auth.js                # Sesión, registro, Google y perfil
 │   ├── catalog.js             # Selección de cursos y presupuesto
+│   ├── catalogo-page.js       # Tema, fichas y selección del catálogo HTML
 │   ├── trivia.js              # Juego, temporizador y ranking
 │   ├── admin.js               # Usuarios, leads, accesos y editor de trivia
 │   └── style.css              # Tailwind, fuentes y estilos propios
@@ -91,7 +95,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Enfoque:** tres pilares de trabajo: Diagnóstico, Formación modular y Acompañamiento.
 - **Quiénes somos:** presentación de OTACE CA y perfiles de Ing. Lornis Hervilla e Ing. Enrique Rivero.
 - **Filosofía de trabajo:** banda oscura con el Modelo Excelencia 360, brújula HUD en SVG inline y seis acordeones.
-- **Catálogo:** 10 charlas, 19 formaciones y 5 itinerarios de IA (4, 8, 16, 16 dividido y 24 h), con checkboxes de interés, camaleón reactivo y descarga del PDF 2026–2027.
+- **Catálogo:** 10 charlas, 19 formaciones y 5 itinerarios de IA (4, 8, 16, 16 dividido y 24 h), agrupados por temas. El catálogo completo está en la página HTML `/catalogo.html`, con fichas desplegables, checkboxes de interés, formulario con listado precargado y descarga del PDF 2026–2027.
 - **Contáctanos:** formulario de contacto persistido en Supabase con notificación a Telegram y teléfonos directos para llamar.
 - **Trivia:** área de miembros con tres temas, modalidades de 6/12/20 preguntas, temporizador configurable y ranking.
 - **Administración:** usuarios, leads, accesos y editor del banco de preguntas.
@@ -133,7 +137,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Navegación:** enlace activo según la sección visible, menú móvil accesible y enlace para saltar al contenido.
 - **Responsive:** una columna en móvil, dos columnas en perfiles desde `md`, y layout completo desde `lg`.
 - **Accesibilidad:** foco visible, contraste alto, textos alternativos, ARIA en el radar, la brújula, el camaleón y el menú, y respeto a `prefers-reduced-motion`.
-- **Formulario:** valida en cliente, envía la consulta al endpoint de Telegram y la guarda en `contact_leads`; no permite lecturas públicas. Si falla un canal, el otro puede completar la recepción. Al confirmarse el envío muestra un toast accesible, descartable y con cierre automático. El catálogo puede añadir al mensaje el listado de cursos seleccionados y preseleccionar «Presupuesto de formación».
+- **Formulario:** valida en cliente, envía la consulta al endpoint de Telegram y la guarda en `contact_leads`; no permite lecturas públicas. Si falla un canal, el otro puede completar la recepción. Al confirmarse el envío muestra un toast accesible, descartable y con cierre automático. El catálogo puede añadir al mensaje del formulario el listado de cursos seleccionados y preseleccionar «Presupuesto de formación», tanto desde la página del catálogo como desde los botones del inicio.
 - **Rendimiento:** Tailwind compilado, fuentes locales y sin dependencias de CDN.
 
 ## Notificaciones
@@ -219,7 +223,7 @@ La foto se tomó del equipo público de ELANTAR Tech y es de baja resolución. S
 ## Contenido y fuentes
 
 - **Modelo y filosofía:** `excelencia360.pdf` e informe ejecutivo consolidado del proyecto.
-- **Catálogo de charlas y formaciones:** `Catalogo_Formaciones_OTACE_CA_2026-2027.pdf` y versiones anteriores en `Downloads`.
+- **Catálogo de charlas y formaciones:** `Catalogo_Formaciones_OTACE_CA_2026-2027.pdf` y versiones anteriores en `Downloads`. La versión HTML completa está en `catalogo.html`.
 - **Perfil de Lornis:** documento curricular `Lornis Hervilla_IT_Manager_022025.docx` y catálogo.
 - **Perfil de Enrique:** perfil público de LinkedIn y equipo de ELANTAR Tech.
 - **Brújula:** versión digitalizada en SVG de `gemini-svg.svg`; se inserta inline para animar `#compass-needle` y `#azimuth-label`.
