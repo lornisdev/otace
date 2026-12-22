@@ -24,13 +24,14 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [ ] **T-01 Aplicar las migraciones de Supabase.**
   - Archivos: `supabase/migrations/20261220000000_member_platform.sql` y `supabase/migrations/20261220000100_trivia_seed.sql`.
   - Estado: **bloqueado**. El token de Supabase actual puede leer, pero la base rechazó una prueba de escritura con «cannot execute CREATE TABLE in a read-only transaction».
-  - Necesito: que las ejecutes en Supabase → SQL Editor, o un PAT/credencial con permiso de escritura en la base.
+  - El `service_role` del proyecto es accesible, pero es una clave de API de datos: la Management API rechazó su JWT (`JWT failed verification`) y no permite DDL. No hay contraseña de base disponible en local.
+  - Necesito: que las ejecutes en Supabase → SQL Editor, o un PAT/credencial con permiso de escritura en la base. También puedo usar un PAT temporal guardado fuera del chat si se autoriza.
 - [ ] **T-02 Configurar Auth.**
   - Site URL: `https://otace-ten.vercel.app`.
   - Redirect URLs: Vercel, GitHub Pages y localhost.
   - Google: falta Client ID y Client Secret de Google Cloud.
   - Alternativa: usar registro con email y confirmar la cuenta.
-  - Estado: el token actual no tiene `auth_config_write`.
+  - Estado: el token actual no tiene `auth_config_write`; el `service_role` tampoco sirve para la configuración de Auth. El CLI de Vercel local tiene un token inválido.
 - [ ] **T-03 Probar el flujo completo.**
   - Crear cuenta/iniciar sesión.
   - Ver la opción Trivia.
