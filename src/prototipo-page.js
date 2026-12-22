@@ -30,7 +30,6 @@ themeToggle?.addEventListener('click', () => {
 });
 
 const stage = document.getElementById('trayectoria');
-const summary = document.querySelector('.px-summary');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobile = window.matchMedia('(max-width: 767px)');
 
@@ -42,7 +41,6 @@ function applyProgress(progress) {
   const s = Math.max(0, Math.min(1, (p - 0.52) / 0.3));
   stage?.style.setProperty('--p', p.toFixed(3));
   stage?.style.setProperty('--s', s.toFixed(3));
-  if (summary) summary.style.pointerEvents = s > 0.45 ? 'auto' : 'none';
 }
 
 function update() {
