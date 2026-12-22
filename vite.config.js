@@ -20,7 +20,6 @@ export default defineConfig({
         trivia: resolve(__dirname, 'trivia.html'),
         privacidad: resolve(__dirname, 'privacidad.html'),
         admin: resolve(__dirname, 'admin.html'),
-        prototipo: resolve(__dirname, 'prototipo-parallax.html'),
       },
     },
   },
