@@ -1,6 +1,6 @@
 # Plan de acción — OTACE CA
 
-Actualizado: 2026-12-21
+Actualizado: 2026-12-22
 
 Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacemos. No implica aprobación automática de ningún punto.
 
@@ -71,8 +71,10 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 - [ ] **N-01** Quitar o traducir los textos decorativos en inglés de la brújula y marcarlos como aria-hidden.
 - [ ] **N-02** Añadir Trivia y Privacidad al footer.
 - [ ] **N-03** Revisar si la sección «Filosofía» debe llamarse «Modelo 360».
-- [ ] **N-04** Revisar los signos + / − en los demás acordeones para lectores de pantalla.
-- [ ] **N-05** Revisar el menú duplicado móvil/escritorio con aria-hidden.
+- [x] **N-04** Revisar los signos + / − en los demás acordeones para lectores de pantalla.
+  - Verificado: los iconos + / − están dentro de contenedores `aria-hidden`; los títulos y el estado del `details` siguen siendo anunciados.
+- [x] **N-05** Revisar el menú duplicado móvil/escritorio con aria-hidden.
+  - Verificado: el menú móvil inactivo usa `hidden` y la navegación de escritorio está oculta en móvil; no se duplican enlaces accesibles.
 - [ ] **N-06** Añadir la Política de Privacidad al registro de cuentas.
 - [ ] **N-07** Evaluar testimoniales y ampliar bios; falta contenido real.
 
