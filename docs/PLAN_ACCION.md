@@ -66,7 +66,9 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 ## 4. Privacidad, seguridad y confianza
 
 - [ ] **P-01** Crear la Política de Privacidad y enlazarla desde el footer y el formulario.
-  - Necesito datos legales reales: razón social, correo, tratamiento, conservación y derechos.
+  - Borrador listo en [docs/POLITICA_PRIVACIDAD_BORRADOR.md](POLITICA_PRIVACIDAD_BORRADOR.md).
+  - Faltan: razón social registrada, RIF, ciudad/estado del domicilio, plazos de conservación y fecha de vigencia.
+  - Correo de contacto definido: otace.ca@gmail.com.
 - [x] **S-01** Añadir cabeceras de seguridad en `vercel.json` y probar que no rompan Auth, Analytics ni Supabase.
   - Hecho: CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy y X-Permitted-Cross-Domain-Policies.
   - Verificado en producción: login, cambio de tema, catálogo, trivia, PDF y Analytics (script 200) sin violaciones CSP.
