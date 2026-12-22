@@ -6,10 +6,10 @@
 
 ## 1. Responsable
 
-- **Razón social:** [RAZÓN SOCIAL REGISTRADA]
+- **Razón social:** OTACE, C.A.
 - **Nombre comercial:** OTACE CA
 - **RIF:** [J-XXXXXXXX-X]
-- **Domicilio:** [CIUDAD], Estado [ESTADO], Venezuela
+- **Domicilio:** Av. Principal de Campomar con Calle 04, Quinta Los Yayos, Puerto Píritu, Estado Anzoátegui, Venezuela
 - **Correo de contacto:** otace.ca@gmail.com
 - **Sitio web:** https://otace-ten.vercel.app
 
