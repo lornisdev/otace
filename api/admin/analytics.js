@@ -149,7 +149,7 @@ export default async function handler(req, res) {
     if (!countResponse.ok) {
       const error = await countResponse.json().catch(() => null);
       console.error('Vercel Web Analytics count falló:', countResponse.status, error?.error?.message || error);
-      res.status(502).json({ error: 'vercel_analytics_failed' });
+      res.status(502).json({ error: 'vercel_analytics_failed', vercel_status: countResponse.status });
       return;
     }
 

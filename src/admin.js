@@ -893,6 +893,19 @@ async function loadAnalytics() {
         ? data.missing.join(', ')
         : 'VERCEL_ANALYTICS_TOKEN o VERCEL_PROJECT_ID';
       setStatus(status, `Faltan ${missing} en Vercel.` + (data.team_missing ? ' También falta VERCEL_TEAM_ID.' : ''), 'error');
+    } else if (data?.error === 'vercel_analytics_failed') {
+      const code = Number(data.vercel_status);
+      let message = 'Vercel rechazó la consulta. Revisa token, Project ID y Team ID.';
+      if (code === 401 || code === 403) {
+        message = 'Vercel rechazó el token. Revisa que el valor sea el token completo, que no esté vencido y que tenga acceso al equipo conergia.';
+      } else if (code === 404) {
+        message = 'Vercel no encontró el proyecto o el equipo. Revisa VERCEL_PROJECT_ID y VERCEL_TEAM_ID.';
+      } else if (code === 429) {
+        message = 'Vercel limitó temporalmente las consultas. Intenta más tarde.';
+      } else if (code) {
+        message = `Vercel respondió con ${code}. Revisa token, Project ID y Team ID.`;
+      }
+      setStatus(status, message, 'error');
     } else {
       setStatus(status, 'No se pudieron consultar las estadísticas de Vercel.', 'error');
     }
