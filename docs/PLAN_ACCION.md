@@ -24,6 +24,7 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [x] Site URL y redirect URLs configurados; botón Entrar restaurado; UI de login y enlace Trivia probados.
 - [x] Trivia movida a una página independiente `/trivia.html`, con aviso de inicio de sesión, enlace desde el menú y protección `noindex`.
 - [x] Cabeceras de seguridad y CSP publicadas y verificadas en producción.
+- [x] Panel Admin y ronda de 20 en la interfaz verificados en producción; usuarios temporales eliminados.
 
 ## 2. Trivia: qué falta
 
@@ -42,8 +43,9 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
   - [x] Cuenta real de superadmin `lornisdev@gmail.com` creada; rol `super_admin` verificado. Usuario temporal de prueba eliminado.
   - [ ] Crear la cuenta real de superadmin y probar Trivia/Admin.
   - [x] Ronda de 12 en la interfaz y ronda de 20 en backend desde producción.
-  - [ ] Ronda de 20 en la interfaz y prueba del enlace Admin con tu cuenta.
-  - [ ] Verificar rol `admin` con una cuenta de ese rol.
+  - [x] Ronda de 20 en la interfaz verificada.
+  - [x] Enlace Admin y panel verificados con la cuenta superadmin `lornisdev@gmail.com` mediante una sesión temporal de un solo uso; se cerró sesión.
+  - [ ] Verificar rol `admin` con una cuenta de ese rol (`enriquerivero1974@gmail.com`).
 - [ ] **T-04 Revisar el banco de preguntas con un especialista.**
   - Las 300 preguntas ya están en `supabase/seed/trivia/`; falta revisión de contenido.
 
@@ -102,7 +104,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## Recomendación de orden
 
-1. T-03: probar la ronda de 20 en la interfaz y el enlace Admin con tu cuenta.
+1. T-03: verificar el rol admin con la cuenta de Enrique Rivero cuando exista.
 2. P-01: Política de Privacidad; requiere datos legales reales.
 3. C-01B/C solo si quieres enlaces por curso o páginas independientes.
 4. Resto por prioridad.
