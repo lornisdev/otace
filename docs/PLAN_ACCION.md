@@ -27,6 +27,7 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [x] Panel Admin y ronda de 20 en la interfaz verificados en producción; usuarios temporales eliminados.
 - [x] Política de Privacidad publicada, con enlaces desde footer, formulario y registro.
 - [x] Acceso de miembros reubicado: «Mi cuenta» solo para miembros en cabecera; tarjeta de comunidad después del formulario; enlace «Acceso a miembros» en footer; la tarjeta abre la pestaña de registro.
+- [x] Catálogo: los CTA «Solicitar información» van directo a `index.html?presupuesto=1#formulario`; la selección de cursos se conserva y el TOC identifica la sección 07 como «Hablemos».
 
 ## 2. Trivia: qué falta
 
