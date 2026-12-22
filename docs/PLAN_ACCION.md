@@ -19,6 +19,7 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [x] Enlace `Admin` oculto para no administradores.
 - [x] Pruebas de build, responsive 360/390/768/1366/1920, consola y axe.
 - [x] Fichas de la portada del catálogo enlazadas a sus secciones: 19 formaciones, 10 charlas, 5 itinerarios y 60–90 minutos.
+- [x] Botón «Entrar» retirado de la cabecera y del menú móvil. El diálogo de acceso y el código de Auth se conservan ocultos para cuando se active la trivia.
 
 ## 2. Trivia: qué falta
 
@@ -93,7 +94,8 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## Recomendación de orden
 
-1. T-01 y T-02 para activar la trivia.
-2. C-01 (según alcance que elijas).
-3. P-01 y S-01.
-4. Resto por prioridad.
+1. T-01 y T-02 para activar la trivia (requiere acceso de escritura).
+2. S-01: cabeceras de seguridad; no requiere datos externos.
+3. P-01: Política de Privacidad; requiere datos legales reales.
+4. C-01B/C solo si quieres enlaces por curso o páginas independientes.
+5. Resto por prioridad.

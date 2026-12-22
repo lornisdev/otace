@@ -208,6 +208,8 @@ Falta cargar `RESEND_API_KEY` en Vercel. Sin esa clave el formulario sigue notif
 
 Falta configurar el proveedor Google en Supabase y, si se quiere un remitente propio para las verificaciones, un SMTP en Supabase Auth. La configuración de URLs está descrita arriba. El botón "Continuar con Google" muestra un aviso si el proveedor está deshabilitado.
 
+El botón «Entrar» y su lanzador se retiraron de la cabecera y del menú móvil mientras la trivia no esté activa. El código de Auth y el diálogo se conservan para reactivarlos cuando la base y el proveedor estén configurados.
+
 ### Estadísticas de Vercel
 
 Falta activar Web Analytics en el proyecto, crear el token de lectura y cargar `VERCEL_ANALYTICS_TOKEN` y `VERCEL_PROJECT_ID` en Vercel.
