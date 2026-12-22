@@ -83,7 +83,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 │   └── style.css              # Tailwind, fuentes y estilos propios
 ├── supabase/migrations/       # Perfiles, roles, trivia, ranking y contacto
 ├── supabase/seed/trivia/      # Bancos JSON de preguntas (300)
-├── docs/                      # Capturas de referencia
+├── docs/                      # Capturas, diagnóstico y plan de acción
 ├── DESIGN_SYSTEM.md           # Lenguaje visual del export de Stitch
 ├── tailwind.config.js
 └── vite.config.js
@@ -230,6 +230,10 @@ La foto se tomó del equipo público de ELANTAR Tech y es de baja resolución. S
 - **Camaleón:** efecto adaptado de `El camaleón que se enciende.html`; la foto se guarda optimizada en `public/assets/formaciones/chameleon.webp`.
 
 Las listas de ejemplo que trajo el export de Stitch fueron sustituidas por los títulos y descripciones reales. No se inventaron clientes, testimonios, precios, cifras ni certificaciones.
+
+## Plan de acción
+
+El seguimiento de pendientes y decisiones está en [docs/PLAN_ACCION.md](docs/PLAN_ACCION.md). Cada punto usa casillas para aprobar o marcar lo que se va haciendo.
 
 ## Paleta y tipografía
 
