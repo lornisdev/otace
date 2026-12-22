@@ -38,6 +38,7 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [ ] **T-03 Probar el flujo completo.**
   - [x] Backend verificado con ronda de 6 y ranking.
   - [x] UI verificada con usuario temporal: login, enlace Trivia y comienzo de ronda.
+  - [x] Cuenta real de superadmin `lornisdev@gmail.com` creada; rol `super_admin` verificado. Usuario temporal de prueba eliminado.
   - [ ] Crear la cuenta real de superadmin y probar Trivia/Admin.
   - [ ] Jugar rondas de 12 y 20 preguntas.
   - [ ] Verificar roles `user`, `admin`, `super_admin`.
