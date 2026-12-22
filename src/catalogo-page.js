@@ -53,5 +53,32 @@ document.addEventListener('focusout', (event) => {
   if (open) open.open = false;
 });
 
-// En pantallas pequeñas no hay menú hamburguesa: el tema y el CTA siguen visibles.
-// El sistema de selección y el formulario se gestionan en catalog.js.
+// Abre la ficha del itinerario cuando se entra por un ancla como #itinerarios.
+function openHashTarget() {
+  const raw = window.location.hash.replace(/^#/, '');
+  if (!raw) return;
+
+  let target;
+  try {
+    target = document.getElementById(decodeURIComponent(raw));
+  } catch {
+    return;
+  }
+  if (!target) return;
+
+  const details = target.closest('details.catalog-course-details');
+  if (details) details.open = true;
+
+  if (raw === 'inteligencia-artificial') {
+    document.querySelector('#formacion-ia .catalog-course-details')?.setAttribute('open', '');
+  }
+
+  if (details || raw === 'inteligencia-artificial') {
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+}
+
+window.addEventListener('hashchange', openHashTarget);
+openHashTarget();

@@ -18,6 +18,7 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [x] Canonical, meta, Open Graph, JSON-LD, `robots.txt`, `sitemap.xml` e imagen social.
 - [x] Enlace `Admin` oculto para no administradores.
 - [x] Pruebas de build, responsive 360/390/768/1366/1920, consola y axe.
+- [x] Fichas de la portada del catálogo enlazadas a sus secciones: 19 formaciones, 10 charlas, 5 itinerarios y 60–90 minutos.
 
 ## 2. Trivia: qué falta
 
