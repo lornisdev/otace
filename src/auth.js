@@ -209,7 +209,7 @@ function setupAuthDialog() {
       const mobileMenu = document.getElementById('mobile-menu');
       const mobileToggle = document.getElementById('mobile-menu-toggle');
       if (mobileMenu && !mobileMenu.hidden) mobileToggle?.click();
-      openAuthDialog();
+      openAuthDialog(button.dataset.authMode || 'login');
     });
   });
 

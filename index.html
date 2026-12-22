@@ -41,7 +41,7 @@
 <a class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change py-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary nav-link" href="#contactanos">Contáctanos</a>
 </nav>
 <div class="flex items-center gap-gutter-sm">
-<button class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-open="true" type="button">
+<button class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-open="true" data-auth-only hidden type="button">
 <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
 <span class="sr-only xl:not-sr-only" data-auth-label>Entrar</span>
 </button>
@@ -85,7 +85,7 @@
 <a class="mobile-nav-link min-h-[48px] flex items-center px-gutter-md rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-only hidden href="./trivia.html">Trivia</a>
 <a class="mobile-nav-link min-h-[48px] flex items-center px-gutter-md rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-admin-only hidden href="#admin">Admin</a>
 <a class="mobile-nav-link min-h-[48px] flex items-center px-gutter-md rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="#contactanos">Contáctanos</a>
-<button class="mobile-nav-link mt-gutter-sm inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-lg" data-auth-open="true" type="button"><span data-auth-label>Entrar</span></button>
+<button class="mobile-nav-link mt-gutter-sm inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-lg" data-auth-open="true" data-auth-only hidden type="button"><span data-auth-label>Entrar</span></button>
 <a class="mobile-nav-link mt-gutter-sm inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg" href="#formulario">Hablemos</a>
 </div>
 </nav>
@@ -738,6 +738,41 @@
 </div>
 </div>
 </section>
+<!-- Comunidad y acceso a miembros -->
+<section class="scroll-mt-24 py-section-sm lg:py-section-lg border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low" id="comunidad">
+<div class="max-w-[1200px] mx-auto px-gutter-lg">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start" data-guest-only>
+<div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+<p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent">Comunidad OTACE</p>
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary dark:text-dark-primary text-balance">¿Quieres aprovechar más de OTACE?</h2>
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">Crea tu cuenta gratuita para acceder a la trivia y participar en el ranking. Tu cuenta te permite volver cuando quieras.</p>
+</div>
+<div class="lg:col-span-5 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+<ul class="flex flex-col gap-gutter-sm list-none p-0 m-0">
+<li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface"><svg aria-hidden="true" class="w-5 h-5 shrink-0 text-light-secondary dark:text-dark-secondary-accent" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"></path></svg><span>Acceso a la trivia y a su ranking.</span></li>
+<li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface"><svg aria-hidden="true" class="w-5 h-5 shrink-0 text-light-secondary dark:text-dark-secondary-accent" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"></path></svg><span>Tu nombre visible en el ranking solo si lo decides.</span></li>
+<li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface"><svg aria-hidden="true" class="w-5 h-5 shrink-0 text-light-secondary dark:text-dark-secondary-accent" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"></path></svg><span>Tu cuenta para volver cuando quieras.</span></li>
+</ul>
+<div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
+<button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-mode="register" data-auth-open="true" type="button">Crear cuenta gratis</button>
+<button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-open="true" type="button">Ya tengo cuenta</button>
+</div>
+<p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Al crear tu cuenta aceptas la <a class="underline text-light-secondary dark:text-dark-secondary-accent" href="./privacidad.html" rel="noopener" target="_blank">Política de Privacidad</a>.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center" data-auth-only hidden>
+<div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+<p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent">Comunidad OTACE</p>
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary dark:text-dark-primary text-balance">Ya eres parte de la comunidad.</h2>
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">Tu cuenta y la trivia están disponibles. Puedes administrar tu perfil o entrar directamente a jugar.</p>
+</div>
+<div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-gutter-sm">
+<a class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./trivia.html">Ir a la trivia</a>
+<button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-open="true" type="button">Mi cuenta</button>
+</div>
+</div>
+</div>
+</section>
 </main>
 <!-- 7. Footer -->
 <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-lowest py-section-sm">
@@ -763,6 +798,7 @@
 <a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="#formaciones">Formaciones</a>
 <a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-catalog-new-tab href="./catalogo.html" rel="noopener" target="_blank">Catálogo</a>
 <a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="#contactanos">Contáctanos</a><a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./privacidad.html">Política de Privacidad</a>
+<button class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-open="true" type="button">Acceso a miembros</button>
 </nav>
 <div class="md:col-span-3 flex flex-col gap-gutter-xs">
 <span class="font-label text-label-md text-light-primary dark:text-dark-primary mb-gutter-xs" data-design-text-token="label-md">Teléfonos</span>

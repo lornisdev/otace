@@ -26,6 +26,7 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [x] Cabeceras de seguridad y CSP publicadas y verificadas en producción.
 - [x] Panel Admin y ronda de 20 en la interfaz verificados en producción; usuarios temporales eliminados.
 - [x] Política de Privacidad publicada, con enlaces desde footer, formulario y registro.
+- [x] Acceso de miembros reubicado: «Mi cuenta» solo para miembros en cabecera; tarjeta de comunidad después del formulario; enlace «Acceso a miembros» en footer; la tarjeta abre la pestaña de registro.
 
 ## 2. Trivia: qué falta
 
