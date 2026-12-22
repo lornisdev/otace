@@ -324,6 +324,9 @@ create table if not exists public.trivia_attempt_questions (
   unique (attempt_id, position)
 );
 
+-- Tabla interna: solo las funciones security definer deben gestionarla.
+alter table public.trivia_attempt_questions enable row level security;
+
 revoke all on table public.trivia_attempt_questions from anon, authenticated;
 
 create or replace function public.start_trivia(p_topic text, p_question_count integer)
