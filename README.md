@@ -58,6 +58,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 ├── index.html                 # Página principal
 ├── catalogo.html              # Catálogo completo en HTML
 ├── trivia.html                # Trivia independiente con control de acceso
+├── privacidad.html            # Política de Privacidad
 ├── api/
 │   ├── notify.js              # Vercel Function: consulta → Telegram/email
 │   └── admin/analytics.js     # Vercel Function: Web Analytics para admin
@@ -80,6 +81,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 │   ├── catalog.js             # Selección de cursos y presupuesto
 │   ├── catalogo-page.js       # Tema, fichas y selección del catálogo HTML
 │   ├── trivia.js              # Juego, temporizador y ranking
+│   ├── privacidad-page.js     # Tema, analítica y soporte de la política
 │   ├── admin.js               # Usuarios, leads, accesos y editor de trivia
 │   └── style.css              # Tailwind, fuentes y estilos propios
 ├── supabase/migrations/       # Perfiles, roles, trivia, ranking y contacto

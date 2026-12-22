@@ -1,21 +1,20 @@
 # Política de Privacidad — OTACE CA
 
-**Borrador para revisión. No publicar hasta completar los datos legales y validarlo con un abogado venezolano.**
-
-Última actualización: [FECHA]
+**Versión 1.0.** Última actualización y entrada en vigencia: 22 de diciembre de 2026.
 
 ## 1. Responsable
 
 - **Razón social:** OTACE, C.A.
 - **Nombre comercial:** OTACE CA
 - **RIF:** J-31719336-9
-- **Domicilio:** Av. Principal de Campomar con Calle 04, Quinta Los Yayos, Puerto Píritu, Estado Anzoátegui, Venezuela
+- **Domicilio:** Av. Principal de Campomar con Calle 04, Quinta Los Yayos, Nro. S/N, Barcelona, Estado Anzoátegui, Venezuela
 - **Correo de contacto:** otace.ca@gmail.com
 - **Sitio web:** https://otace-ten.vercel.app
+- **Teléfonos:** +58 416 611 6629 / +58 424 854 8527
 
 ## 2. Alcance
 
-Esta política explica cómo OTACE CA recopila, usa, conserva y protege los datos personales de quienes visitan el sitio, envían una consulta, crean una cuenta o participan en la trivia.
+Esta política explica cómo OTACE, C.A. recopila, usa, conserva y protege los datos personales de quienes visitan el sitio, envían una consulta, crean una cuenta o participan en la trivia.
 
 ## 3. Datos que podemos tratar
 
@@ -37,32 +36,32 @@ No solicitamos datos sensibles. Si alguien los incluye voluntariamente en un men
 - Cumplir obligaciones legales, prevenir fraude y resolver incidentes.
 - Elaborar estadísticas agregadas para mejorar el sitio.
 
+No vendemos datos personales ni enviamos comunicaciones comerciales sin consentimiento.
+
 ## 5. Base legal
 
 Tratamos los datos con consentimiento del usuario, para ejecutar la relación solicitada, para cumplir obligaciones legales y, cuando corresponda, por interés legítimo en la seguridad y mejora del servicio. El usuario puede retirar su consentimiento cuando la ley lo permita.
 
 ## 6. Proveedores y terceros
 
-Podemos utilizar proveedores que tratan datos por cuenta de OTACE CA:
+Podemos utilizar proveedores que tratan datos por cuenta de OTACE, C.A.:
 
 - **Supabase:** base de datos, autenticación y perfiles.
 - **Vercel:** alojamiento, funciones y analítica agregada.
 - **Telegram:** recepción de notificaciones del formulario.
-- **Resend:** envío de correos del formulario.
+- **Resend:** envío de correos del formulario, cuando se active.
 - **Google:** inicio de sesión con Google, cuando se habilite.
-- **Gmail/Google Workspace:** gestión del correo `otace.ca@gmail.com`.
+- **Gmail/Google:** gestión del correo otace.ca@gmail.com.
 
 Estos proveedores pueden estar fuera de Venezuela. Al usar el sitio, el usuario reconoce que sus datos pueden ser transferidos y tratados en esas jurisdicciones, con medidas contractuales y técnicas razonables. No vendemos datos personales.
 
 ## 7. Conservación
 
-- **Consultas del formulario:** [SUGERIDO: 2 años desde la última interacción] o el tiempo necesario para atenderlas.
-- **Cuenta:** mientras esté activa; después, [SUGERIDO: 30 días] para respaldo y luego eliminación o anonimización.
+- **Consultas del formulario:** 2 años desde la última interacción o el tiempo necesario para atenderlas.
+- **Cuenta:** mientras esté activa; después, 30 días para respaldo y luego eliminación o anonimización.
 - **Trivia y ranking:** mientras la cuenta esté activa o hasta que el usuario solicite su eliminación.
-- **Registros técnicos y seguridad:** [SUGERIDO: 12 meses].
+- **Registros técnicos y seguridad:** 12 meses.
 - **Obligaciones legales:** el tiempo que exija la ley.
-
-Los plazos anteriores son sugerencias y deben ser aprobados por OTACE CA.
 
 ## 8. Derechos del usuario
 
@@ -91,15 +90,4 @@ Podemos actualizar esta política por cambios legales, técnicos o del servicio.
 
 ## 14. Marco legal
 
-En Venezuela, la norma principal es la Ley Orgánica de Protección de Datos Personales (LOPDP), publicada en la Gaceta Oficial Extraordinaria N.º 6.628 del 28 de mayo de 2021, junto con la normativa aplicable de protección al consumidor, mensajes de datos y delitos informáticos. Verificar con un abogado venezolano la reglamentación, los plazos y los registros que correspondan.
-
----
-
-**Datos pendientes para aprobar:**
-
-1. Razón social exacta del RIF/Registro Mercantil.
-2. RIF.
-3. Ciudad y estado del domicilio.
-4. Confirmar o cambiar los plazos de conservación sugeridos.
-5. Confirmar si Telegram y Vercel Analytics se mencionan como proveedores activos.
-6. Fecha de entrada en vigencia.
+En Venezuela, la norma principal es la Ley Orgánica de Protección de Datos Personales (LOPDP), publicada en la Gaceta Oficial Extraordinaria N.º 6.628 del 28 de mayo de 2021, junto con la normativa aplicable de protección al consumidor, mensajes de datos y delitos informáticos. Este texto debe ser revisado por un abogado venezolano para confirmar reglamentación, plazos y registros aplicables.

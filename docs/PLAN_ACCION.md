@@ -25,6 +25,7 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [x] Trivia movida a una página independiente `/trivia.html`, con aviso de inicio de sesión, enlace desde el menú y protección `noindex`.
 - [x] Cabeceras de seguridad y CSP publicadas y verificadas en producción.
 - [x] Panel Admin y ronda de 20 en la interfaz verificados en producción; usuarios temporales eliminados.
+- [x] Política de Privacidad publicada, con enlaces desde footer, formulario y registro.
 
 ## 2. Trivia: qué falta
 
@@ -65,13 +66,11 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## 4. Privacidad, seguridad y confianza
 
-- [ ] **P-01** Crear la Política de Privacidad y enlazarla desde el footer y el formulario.
-  - Borrador listo en [docs/POLITICA_PRIVACIDAD_BORRADOR.md](POLITICA_PRIVACIDAD_BORRADOR.md).
-  - Confirmado por Acta Constitutiva: razón social OTACE, C.A. y domicilio en Puerto Píritu, Estado Anzoátegui.
-  - Confirmado por factura: RIF J-31719336-9.
-  - Duda a resolver: el Acta dice Puerto Píritu y la factura dice Barcelona; confirmar domicilio legal/fiscal.
-  - Faltan: confirmar plazos de conservación y fecha de vigencia.
-  - Correo de contacto definido: otace.ca@gmail.com.
+- [x] **P-01** Crear la Política de Privacidad y enlazarla desde el footer y el formulario.
+  - Publicada en `/privacidad.html` y enlazada desde footer, formulario, registro y la propia página.
+  - Datos: OTACE, C.A.; RIF J-31719336-9; domicilio fiscal de la factura (Barcelona, Estado Anzoátegui); fecha 22/12/2026.
+  - Plazos: consultas 2 años; cuenta activa y 30 días de respaldo; trivia mientras la cuenta esté activa; registros 12 meses.
+  - Pendiente externo: revisión por un abogado venezolano y confirmar los plazos definitivos.
 - [x] **S-01** Añadir cabeceras de seguridad en `vercel.json` y probar que no rompan Auth, Analytics ni Supabase.
   - Hecho: CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy y X-Permitted-Cross-Domain-Policies.
   - Verificado en producción: login, cambio de tema, catálogo, trivia, PDF y Analytics (script 200) sin violaciones CSP.
@@ -109,7 +108,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## Recomendación de orden
 
-1. T-03: verificar el rol admin con la cuenta de Enrique Rivero cuando exista.
-2. P-01: Política de Privacidad; requiere datos legales reales.
+1. Revisión legal de la Política de Privacidad y confirmación de plazos.
+2. T-03: verificar el rol admin con la cuenta de Enrique Rivero cuando exista.
 3. C-01B/C solo si quieres enlaces por curso o páginas independientes.
 4. Resto por prioridad.

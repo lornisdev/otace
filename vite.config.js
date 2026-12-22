@@ -18,6 +18,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         catalogo: resolve(__dirname, 'catalogo.html'),
         trivia: resolve(__dirname, 'trivia.html'),
+        privacidad: resolve(__dirname, 'privacidad.html'),
       },
     },
   },
