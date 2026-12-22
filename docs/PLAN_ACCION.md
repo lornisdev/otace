@@ -68,7 +68,9 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 - [ ] **P-01** Crear la Política de Privacidad y enlazarla desde el footer y el formulario.
   - Borrador listo en [docs/POLITICA_PRIVACIDAD_BORRADOR.md](POLITICA_PRIVACIDAD_BORRADOR.md).
   - Confirmado por Acta Constitutiva: razón social OTACE, C.A. y domicilio en Puerto Píritu, Estado Anzoátegui.
-  - Faltan: RIF, plazos de conservación y fecha de vigencia.
+  - Confirmado por factura: RIF J-31719336-9.
+  - Duda a resolver: el Acta dice Puerto Píritu y la factura dice Barcelona; confirmar domicilio legal/fiscal.
+  - Faltan: confirmar plazos de conservación y fecha de vigencia.
   - Correo de contacto definido: otace.ca@gmail.com.
 - [x] **S-01** Añadir cabeceras de seguridad en `vercel.json` y probar que no rompan Auth, Analytics ni Supabase.
   - Hecho: CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy y X-Permitted-Cross-Domain-Policies.
