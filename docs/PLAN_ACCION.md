@@ -29,6 +29,7 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [x] Acceso de miembros reubicado: «Mi cuenta» solo para miembros en cabecera; tarjeta de comunidad después del formulario; enlace «Acceso a miembros» en footer; la tarjeta abre la pestaña de registro.
 - [x] Catálogo: los CTA «Solicitar información» van directo a `index.html?presupuesto=1#formulario`; la selección de cursos se conserva y el TOC identifica la sección 07 como «Hablemos».
 - [x] Administradores y superadministradores pueden crear usuarios desde el panel; alta vía `api/admin/create-user.js`, validación de rol y correo reservado, y contraseña temporal; con service_role queda confirmada y sin ella se envía invitación por correo.
+- [x] Panel de administración movido a `/admin.html`, con aviso de acceso restringido, enlace desde cabecera/auth y `noindex`.
 
 ## 2. Trivia: qué falta
 

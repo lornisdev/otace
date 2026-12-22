@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="es-VE"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Administración | OTACE CA</title>
+<meta content="Panel de administración de OTACE CA: usuarios, leads, trivia, accesos y configuración." name="description"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="OTACE CA" name="author"/>
+<meta content="#FFFFFF" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="#0B1021" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<link href="./favicon.png" rel="icon" type="image/png"/>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('otace-theme');
+      var isDark = saved ? saved === 'dark' : true;
+      document.documentElement.classList.toggle('dark', isDark);
+    } catch (e) {}
+  })();
+</script>
+<link href="/src/style.css" rel="stylesheet"/>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container dark:selection:bg-dark-primary-container dark:selection:text-dark-on-primary-container">
+<div class="min-h-screen flex flex-col overflow-x-clip">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="sticky top-0 z-40 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+<div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+<a aria-label="OTACE CA — Inicio" class="inline-flex items-center gap-gutter-sm min-h-[48px] rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./index.html#inicio">
+<img alt="Logo OTACE CA" class="w-8 h-8 object-contain shrink-0 bg-transparent dark:hidden" decoding="async" height="32" loading="eager" src="./assets/brand/otace-mark-light.png" width="32"/><img alt="" aria-hidden="true" class="w-8 h-8 object-contain shrink-0 bg-transparent hidden dark:block" decoding="async" height="32" loading="eager" src="./assets/brand/otace-mark-dark.png" width="32"/>
+<span class="inline-flex items-baseline gap-gutter-xs">
+<span class="font-headline text-headline-md tracking-tight text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">OTACE</span>
+<span class="font-label text-label-md font-bold text-light-secondary dark:text-dark-secondary-accent" data-design-text-token="label-md">CA</span>
+</span>
+</a>
+<nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-md xl:gap-gutter-lg">
+<a class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change py-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary nav-link" href="./index.html#inicio">Inicio</a>
+<a class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change py-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary nav-link" href="./index.html#quienes-somos">Quiénes somos</a>
+<a class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change py-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary nav-link" href="./index.html#filosofia">Filosofía</a>
+<a class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change py-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary nav-link" href="./index.html#formaciones">Formaciones</a>
+<a class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change py-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary nav-link" data-auth-only hidden href="./trivia.html">Trivia</a>
+<a class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change py-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary nav-link hidden xl:inline-flex" data-admin-only hidden aria-current="page" href="./admin.html">Admin</a>
+<a class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change py-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary nav-link" href="./index.html#contactanos">Contáctanos</a>
+</nav>
+<div class="flex items-center gap-gutter-sm">
+<button class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-open="true" data-auth-only hidden type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+<span class="sr-only xl:not-sr-only" data-auth-label>Entrar</span>
+</button>
+<!-- COMPONENT: button-icon (Theme Toggle) -->
+<button aria-label="Cambiar entre modo claro y oscuro" class="inline-flex items-center justify-center min-h-[48px] min-w-[48px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" id="theme-toggle" type="button">
+<!-- Sun icon (shown in dark mode) -->
+<svg aria-hidden="true" class="w-5 h-5 hidden dark:block" fill="none" id="icon-sun" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="4"></circle>
+<path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+</svg>
+<!-- Moon icon (shown in light mode) -->
+<svg aria-hidden="true" class="w-5 h-5 block dark:hidden" fill="none" id="icon-moon" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+</svg>
+</button>
+<!-- COMPONENT: button-primary (CTA Header) -->
+<a class="hidden sm:inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="./index.html#formulario">
+<span data-design-text-token="label-lg">Hablemos</span>
+</a>
+<!-- Mobile menu button -->
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú de navegación" class="lg:hidden inline-flex items-center justify-center min-h-[48px] min-w-[48px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" id="mobile-menu-toggle" type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" id="icon-menu-open" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+<line x1="4" x2="20" y1="7" y2="7"></line>
+<line x1="4" x2="20" y1="12" y2="12"></line>
+<line x1="4" x2="20" y1="17" y2="17"></line>
+</svg>
+<svg aria-hidden="true" class="w-5 h-5 hidden" fill="none" id="icon-menu-close" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+<line x1="18" x2="6" y1="6" y2="18"></line>
+<line x1="6" x2="18" y1="6" y2="18"></line>
+</svg>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Panel -->
+<nav aria-label="Menú móvil" class="lg:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface" hidden="" id="mobile-menu">
+<div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+<a class="mobile-nav-link min-h-[48px] flex items-center px-gutter-md rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./index.html#inicio">Inicio</a>
+<a class="mobile-nav-link min-h-[48px] flex items-center px-gutter-md rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./index.html#quienes-somos">Quiénes somos</a>
+<a class="mobile-nav-link min-h-[48px] flex items-center px-gutter-md rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./index.html#filosofia">Filosofía</a>
+<a class="mobile-nav-link min-h-[48px] flex items-center px-gutter-md rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./index.html#formaciones">Formaciones</a>
+<a class="mobile-nav-link min-h-[48px] flex items-center px-gutter-md rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-only hidden href="./trivia.html">Trivia</a>
+<a class="mobile-nav-link min-h-[48px] flex items-center px-gutter-md rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-admin-only hidden aria-current="page" href="./admin.html">Admin</a>
+<a class="mobile-nav-link min-h-[48px] flex items-center px-gutter-md rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./index.html#contactanos">Contáctanos</a>
+<button class="mobile-nav-link mt-gutter-sm inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-lg" data-auth-open="true" data-auth-only hidden type="button"><span data-auth-label>Entrar</span></button>
+<a class="mobile-nav-link mt-gutter-sm inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg" href="./index.html#formulario">Hablemos</a>
+</div>
+</nav>
+</header>
+<main class="flex-1" id="contenido">
+<section class="py-section-sm lg:py-section-lg bg-light-surface-container-low dark:bg-dark-surface" data-admin-gate>
+<div class="max-w-[720px] mx-auto px-gutter-lg flex flex-col gap-gutter-md">
+<p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent">Área restringida</p>
+<h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary dark:text-dark-primary text-balance">Administración</h1>
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Esta área es solo para administradores. Inicia sesión con una cuenta que tenga permisos de administración. Si ya iniciaste sesión, tu cuenta no tiene acceso a este panel.</p>
+<div><button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-open="true" type="button"><span data-auth-label>Entrar</span></button></div>
+<p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">La administración incluye usuarios, leads, banco de trivia, accesos y configuración.</p>
+</div>
+</section>
+<section class="py-section-sm lg:py-section-lg bg-light-surface-container-low dark:bg-dark-surface" id="admin" hidden>
+<div class="max-w-[1200px] mx-auto px-gutter-lg" id="admin-app"></div>
+</section>
+</main>
+<footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-lowest py-section-sm">
+<div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+<div class="md:col-span-5 flex flex-col gap-gutter-sm">
+<a class="inline-flex items-center gap-gutter-sm w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./index.html#inicio">
+<img alt="Logo OTACE CA" class="w-8 h-8 object-contain shrink-0 bg-transparent dark:hidden" decoding="async" height="32" loading="eager" src="./assets/brand/otace-mark-light.png" width="32"/><img alt="" aria-hidden="true" class="w-8 h-8 object-contain shrink-0 bg-transparent hidden dark:block" decoding="async" height="32" loading="eager" src="./assets/brand/otace-mark-dark.png" width="32"/>
+<span class="inline-flex items-baseline gap-gutter-xs">
+<span class="font-headline text-headline-md tracking-tight text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">OTACE</span>
+<span class="font-label text-label-md font-bold text-light-secondary dark:text-dark-secondary-accent" data-design-text-token="label-md">CA</span>
+</span>
+</a>
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Formación · Facilitación · Desarrollo de capacidades
+            </p>
+</div>
+<nav aria-label="Navegación de pie de página" class="md:col-span-4 flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-light-primary dark:text-dark-primary mb-gutter-xs" data-design-text-token="label-md">Navegación</span>
+<a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./index.html#inicio">Inicio</a>
+<a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./index.html#quienes-somos">Quiénes somos</a>
+<a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./index.html#filosofia">Filosofía</a>
+<a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./index.html#formaciones">Formaciones</a>
+<a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-catalog-new-tab href="./catalogo.html" rel="noopener" target="_blank">Catálogo</a>
+<a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./index.html#contactanos">Contáctanos</a><a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./privacidad.html">Política de Privacidad</a>
+<button class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-open="true" type="button">Acceso a miembros</button>
+</nav>
+<div class="md:col-span-3 flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-light-primary dark:text-dark-primary mb-gutter-xs" data-design-text-token="label-md">Teléfonos</span>
+<a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary tabular-nums w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="tel:+584166116629">+58 416 611 6629</a>
+<a class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary tabular-nums w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="tel:+584248548527">+58 424 854 8527</a>
+</div>
+</div>
+<div class="pt-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant">
+<p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+            © 2026 OTACE CA. Todos los derechos reservados.
+          </p>
+</div>
+</div>
+</footer>
+</div>
+<dialog aria-labelledby="auth-dialog-title" class="auth-dialog" id="auth-dialog">
+<div class="auth-dialog-panel rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+<header class="flex items-start justify-between gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<p class="font-label text-label-md uppercase tracking-wide text-light-secondary dark:text-dark-secondary-accent">OTACE CA</p>
+<h2 class="font-headline text-headline-md" id="auth-dialog-title">Accede a tu cuenta</h2>
+</div>
+<button aria-label="Cerrar acceso" class="auth-dialog-close" id="auth-close" type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+</button>
+</header>
+
+<div id="auth-guest">
+<div aria-label="Opciones de acceso" role="tablist" class="auth-tabs">
+<button aria-selected="true" class="auth-tab" data-auth-tab="login" role="tab" type="button">Iniciar sesión</button>
+<button aria-selected="false" class="auth-tab" data-auth-tab="register" role="tab" type="button">Crear cuenta</button>
+</div>
+<button class="auth-google" id="google-auth" type="button">
+<svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.4-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.9-1.75 2.98-4.33 2.98-7.36z"></path><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.62-2.42l-3.24-2.51c-.9.6-2.05.96-3.38.96-2.6 0-4.8-1.76-5.59-4.12H3.07v2.59A10 10 0 0 0 12 22z"></path><path fill="#FBBC05" d="M6.41 13.91A6.02 6.02 0 0 1 6.1 12c0-.66.11-1.3.31-1.91V7.5H3.07A10 10 0 0 0 2 12c0 1.61.39 3.14 1.07 4.5l3.34-2.59z"></path><path fill="#EA4335" d="M12 5.97c1.47 0 2.79.51 3.83 1.5l2.87-2.87A9.62 9.62 0 0 0 12 2 10 10 0 0 0 3.07 7.5l3.34 2.59C7.2 7.73 9.4 5.97 12 5.97z"></path></svg>
+Continuar con Google
+</button>
+<p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="auth-google-note" role="status"></p>
+<div class="auth-separator"><span>o</span></div>
+
+<form class="auth-form" id="login-form">
+<label class="form-label" for="login-email">Correo electrónico</label>
+<input autocomplete="email" class="form-control" id="login-email" name="email" required type="email"/>
+<label class="form-label" for="login-password">Contraseña</label>
+<input autocomplete="current-password" class="form-control" id="login-password" name="password" required type="password"/>
+<button class="auth-submit" type="submit">Entrar</button>
+<button class="auth-link" id="forgot-password" type="button">¿Olvidaste tu contraseña?</button>
+</form>
+
+<form class="auth-form" hidden id="register-form">
+<label class="form-label" for="register-name">Nombre y apellido</label>
+<input autocomplete="name" class="form-control" id="register-name" name="name" required type="text"/>
+<label class="form-label" for="register-email">Correo electrónico</label>
+<input autocomplete="email" class="form-control" id="register-email" name="email" required type="email"/>
+<label class="form-label" for="register-password">Contraseña</label>
+<input autocomplete="new-password" class="form-control" id="register-password" minlength="8" name="password" required type="password"/>
+<label class="form-label" for="register-password-confirm">Repite la contraseña</label>
+<input autocomplete="new-password" class="form-control" id="register-password-confirm" minlength="8" name="password-confirm" required type="password"/>
+<label class="auth-check"><input id="register-consent" type="checkbox"/> Acepto que OTACE CA use estos datos para gestionar mi cuenta y las actividades en las que participe.</label>
+<p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Al crear tu cuenta aceptas la <a class="underline text-light-secondary dark:text-dark-secondary-accent" href="./privacidad.html" rel="noopener" target="_blank">Política de Privacidad</a>.</p>
+<button class="auth-submit" type="submit">Crear cuenta</button>
+</form>
+
+<p class="form-status" data-state="info" id="auth-status" role="status"></p>
+</div>
+
+<form class="auth-form" hidden id="reset-password-form">
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Escribe tu nueva contraseña dos veces.</p>
+<label class="form-label" for="reset-password">Nueva contraseña</label>
+<input autocomplete="new-password" class="form-control" id="reset-password" minlength="8" required type="password"/>
+<label class="form-label" for="reset-password-confirm">Repite la contraseña</label>
+<input autocomplete="new-password" class="form-control" id="reset-password-confirm" minlength="8" required type="password"/>
+<button class="auth-submit" type="submit">Guardar contraseña</button>
+<p class="form-status" data-state="info" id="reset-status" role="status"></p>
+</form>
+
+<div id="auth-user" hidden>
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="auth-user-email"></p>
+<p class="font-label text-label-md text-light-primary dark:text-dark-primary">Rol: <span id="auth-user-role"></span></p>
+<a class="auth-link" hidden href="./admin.html" id="auth-admin-link">Ir al panel de administración</a>
+<form class="auth-form" id="profile-form">
+<label class="form-label" for="profile-display-name">Nombre para mostrar</label>
+<input class="form-control" id="profile-display-name" maxlength="120" required type="text"/>
+<label class="auth-check"><input id="profile-ranking-visible" type="checkbox"/> Mostrar mi nombre en el ranking de trivia.</label>
+<p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Por defecto está desactivado. Solo se muestra tu nombre, nunca tu correo.</p>
+<button class="auth-submit" type="submit">Guardar perfil</button>
+</form>
+<p class="form-status" data-state="info" id="profile-status" role="status"></p>
+<button class="auth-logout" id="logout-button" type="button">Cerrar sesión</button>
+</div>
+</div>
+</dialog>
+<script src="/src/main.js" type="module"></script>
+</body></html>

@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './catalogo.html', './trivia.html', './privacidad.html', './src/**/*.{js,ts}'],
+  content: ['./index.html', './catalogo.html', './trivia.html', './privacidad.html', './admin.html', './src/**/*.{js,ts}'],
   darkMode: 'class',
   theme: {
     extend: {

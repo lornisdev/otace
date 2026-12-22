@@ -59,6 +59,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 ├── catalogo.html              # Catálogo completo en HTML
 ├── trivia.html                # Trivia independiente con control de acceso
 ├── privacidad.html            # Política de Privacidad
+├── admin.html                 # Panel de administración independiente
 ├── api/
 │   ├── notify.js              # Vercel Function: consulta → Telegram/email
 │   ├── admin/analytics.js     # Vercel Function: Web Analytics para admin
@@ -102,6 +103,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - **Catálogo:** 10 charlas, 19 formaciones y 5 itinerarios de IA (4, 8, 16, 16 dividido y 24 h), agrupados por temas. El catálogo completo está en la página HTML `/catalogo.html`, con fichas desplegables, checkboxes de interés, formulario con listado precargado y descarga del PDF 2026–2027.
 - **Contáctanos:** formulario de contacto persistido en Supabase con notificación a Telegram y teléfonos directos para llamar.
 - **Trivia:** página independiente `/trivia.html` para miembros, con control de acceso, tres temas, modalidades de 6/12/20 preguntas, temporizador configurable y ranking. La página no se indexa y conserva la sesión del usuario.
+- **Administración:** página independiente `/admin.html` con aviso de acceso restringido; solo se muestra el panel a cuentas con rol `admin` o `super_admin`.
 - **Administración:** usuarios, leads, accesos y editor del banco de preguntas.
 
 ## Área de miembros

@@ -487,6 +487,10 @@ function applyAuthUI() {
     element.hidden = !isAdmin;
   });
 
+  document.querySelectorAll('[data-admin-gate]').forEach((element) => {
+    element.hidden = isAdmin;
+  });
+
   document.querySelectorAll('[data-auth-label]').forEach((element) => {
     element.textContent = loggedIn ? 'Mi cuenta' : 'Entrar';
   });
