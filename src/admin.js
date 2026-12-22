@@ -88,13 +88,50 @@ function renderShell() {
       </div>
 
       <div data-admin-panel="users">
-        <div class="platform-card flex flex-col gap-gutter-md">
-          <div class="flex flex-col gap-gutter-xs">
-            <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Usuarios</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cuentas registradas. Solo el superadministrador puede cambiar roles.</p>
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="platform-card flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Añadir usuario</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Crea una cuenta con correo y contraseña temporal. Los administradores crean usuarios; solo el superadministrador puede asignar roles distintos de «Usuario».</p>
+            </div>
+            <form class="flex flex-col gap-gutter-md" id="admin-create-user-form">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label class="form-label" for="admin-new-name">Nombre y apellido</label>
+                  <input autocomplete="name" class="form-control" id="admin-new-name" maxlength="120" minlength="2" required type="text"/>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label class="form-label" for="admin-new-email">Correo electrónico</label>
+                  <input autocomplete="email" class="form-control" id="admin-new-email" maxlength="254" required type="email"/>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label class="form-label" for="admin-new-password">Contraseña temporal (mínimo 8 caracteres)</label>
+                  <input autocomplete="new-password" class="form-control" id="admin-new-password" minlength="8" required type="password"/>
+                </div>
+                <div class="flex flex-col gap-gutter-xs" hidden id="admin-new-role-field">
+                  <label class="form-label" for="admin-new-role">Rol</label>
+                  <select class="form-control" id="admin-new-role">
+                    <option value="user">Usuario</option>
+                    <option value="admin">Administrador</option>
+                    <option value="super_admin">Superadministrador</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+                <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg disabled:opacity-60 disabled:cursor-not-allowed" id="admin-create-user-submit" type="submit">Crear usuario</button>
+                <p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">El usuario podrá iniciar sesión con esta contraseña y cambiarla con «¿Olvidaste tu contraseña?».</p>
+              </div>
+              <p class="form-status" data-state="info" id="admin-create-user-status" role="status"></p>
+            </form>
           </div>
-          <div class="overflow-x-auto" id="admin-users-table"></div>
-          <p class="form-status" data-state="info" id="admin-users-status" role="status"></p>
+          <div class="platform-card flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Usuarios</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cuentas registradas. Los administradores pueden añadir usuarios; solo el superadministrador puede cambiar roles.</p>
+            </div>
+            <div class="overflow-x-auto" id="admin-users-table"></div>
+            <p class="form-status" data-state="info" id="admin-users-status" role="status"></p>
+          </div>
         </div>
       </div>
 
@@ -231,6 +268,8 @@ function bindAdminEvents() {
     document.getElementById(id)?.addEventListener('change', renderTriviaTable);
   });
 
+  document.getElementById('admin-create-user-form')?.addEventListener('submit', handleCreateUser);
+
   createQuestionDialog();
 }
 
@@ -280,6 +319,8 @@ async function loadUsers() {
   container.appendChild(table);
 
   const isSuper = currentRole === 'super_admin';
+  const roleField = document.getElementById('admin-new-role-field');
+  if (roleField) roleField.hidden = !isSuper;
 
   (data || []).forEach((user) => {
     const tr = document.createElement('tr');
@@ -341,6 +382,87 @@ async function loadUsers() {
   });
 
   setStatus(status, '');
+}
+
+
+async function handleCreateUser(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const status = document.getElementById('admin-create-user-status');
+  const submit = document.getElementById('admin-create-user-submit');
+  const name = document.getElementById('admin-new-name')?.value.trim() || '';
+  const email = document.getElementById('admin-new-email')?.value.trim() || '';
+  const password = document.getElementById('admin-new-password')?.value || '';
+  const roleSelect = document.getElementById('admin-new-role');
+  const isSuper = currentRole === 'super_admin';
+  const role = isSuper ? roleSelect?.value || 'user' : 'user';
+
+  if (name.length < 2) {
+    setStatus(status, 'Escribe el nombre completo.', 'error');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setStatus(status, 'Escribe un correo válido.', 'error');
+    return;
+  }
+  if (password.length < 8) {
+    setStatus(status, 'La contraseña temporal debe tener al menos 8 caracteres.', 'error');
+    return;
+  }
+
+  if (submit) submit.disabled = true;
+  setStatus(status, 'Creando usuario…');
+
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) {
+      setStatus(status, 'Tu sesión venció. Vuelve a iniciar sesión.', 'error');
+      return;
+    }
+
+    const response = await fetch('/api/admin/create-user', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.access_token}`,
+      },
+      body: JSON.stringify({ name, email, password, role }),
+    });
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      const errors = {
+        unauthorized: 'Tu sesión venció. Vuelve a iniciar sesión.',
+        forbidden: 'No tienes permiso para añadir usuarios.',
+        forbidden_role: 'Solo el superadministrador puede asignar ese rol.',
+        reserved_email: 'Ese correo está reservado para cuentas de administración.',
+        email_exists: 'Ya existe un usuario con ese correo.',
+        invalid_name: 'El nombre no es válido.',
+        invalid_email: 'El correo no es válido.',
+        invalid_password: 'La contraseña debe tener entre 8 y 72 caracteres.',
+        invalid_role: 'El rol no es válido.',
+        invalid_user_data: 'Supabase rechazó los datos del usuario.',
+        service_role_not_configured: 'Falta configurar SUPABASE_SERVICE_ROLE_KEY en Vercel.',
+        auth_create_failed: 'No se pudo crear el usuario en Supabase.',
+      };
+      setStatus(status, errors[result.error] || 'No se pudo crear el usuario.', 'error');
+      return;
+    }
+
+    form.reset();
+    if (roleSelect) roleSelect.value = 'user';
+    if (result.warning === 'role_assignment_failed') {
+      setStatus(status, 'Usuario creado, pero no se pudo aplicar el rol. Ajusta el rol manualmente.', 'error');
+    } else {
+      setStatus(status, `Usuario creado: ${email} (${getRoleLabel(result.user?.role || role)}). Comparte la contraseña temporal.`, 'success');
+    }
+    await loadUsers();
+  } catch (error) {
+    console.error('No se pudo crear el usuario:', error);
+    setStatus(status, 'No se pudo crear el usuario. Revisa la conexión.', 'error');
+  } finally {
+    if (submit) submit.disabled = false;
+  }
 }
 
 async function loadLeads() {

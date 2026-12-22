@@ -61,7 +61,8 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 ├── privacidad.html            # Política de Privacidad
 ├── api/
 │   ├── notify.js              # Vercel Function: consulta → Telegram/email
-│   └── admin/analytics.js     # Vercel Function: Web Analytics para admin
+│   ├── admin/analytics.js     # Vercel Function: Web Analytics para admin
+│   └── admin/create-user.js   # Vercel Function: alta de usuarios desde el panel
 ├── public/
 │   ├── robots.txt
 │   ├── sitemap.xml
@@ -124,6 +125,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 ### Panel de administración
 
 - Administradores: usuarios, leads, trivia y accesos.
+- Administradores y superadministradores pueden añadir usuarios desde el panel; los administradores crean usuarios y el superadministrador puede asignar cualquier rol.
 - Superadministradores: además pueden cambiar roles.
 - Accesos: últimos 30 días desde Vercel Web Analytics.
 - Edición de trivia: filtros, edición individual, alta, exportación e importación JSON.
@@ -189,9 +191,12 @@ El formulario de contacto inserta consultas en `public.contact_leads`. La tabla 
 ```text
 VITE_SUPABASE_URL=https://pclntvdmqotqjhiwjpnm.supabase.co
 VITE_SUPABASE_ANON_KEY=<publishable key del proyecto>
+SUPABASE_SERVICE_ROLE_KEY=<service_role / secret key del proyecto>
+SUPABASE_URL=https://pclntvdmqotqjhiwjpnm.supabase.co
+SUPABASE_ANON_KEY=<publishable key del proyecto>
 ```
 
-Nunca uses la `service_role` / secret key en variables `VITE_*` ni en el navegador.
+Nunca uses la `service_role` / secret key en variables `VITE_*` ni en el navegador. La `SUPABASE_SERVICE_ROLE_KEY` solo la lee `api/admin/create-user.js` en el servidor y es necesaria para crear usuarios confirmados desde el panel.
 
 El cliente incluye la URL y la publishable key del proyecto como fallback público para que el sitio no quede sin autenticación si falta la variable en Vercel. Las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` las sobrescriben cuando están presentes. La publishable key no es un secreto; la seguridad depende de RLS.
 
