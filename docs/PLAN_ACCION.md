@@ -19,15 +19,14 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
 - [x] Enlace `Admin` oculto para no administradores.
 - [x] Pruebas de build, responsive 360/390/768/1366/1920, consola y axe.
 - [x] Fichas de la portada del catálogo enlazadas a sus secciones: 19 formaciones, 10 charlas, 5 itinerarios y 60–90 minutos.
-- [x] Botón «Entrar» retirado de la cabecera y del menú móvil. El diálogo de acceso y el código de Auth se conservan ocultos para cuando se active la trivia.
+- [x] Botón «Entrar» retirado de la cabecera y del menú móvil. El diálogo de acceso y el código de Auth se conservan para cuando se configure Auth.
+- [x] Migraciones de trivia aplicadas; 300 preguntas y ranking backend verificados con un usuario temporal.
 
 ## 2. Trivia: qué falta
 
-- [ ] **T-01 Aplicar las migraciones de Supabase.**
-  - Archivos: `supabase/migrations/20261220000000_member_platform.sql` y `supabase/migrations/20261220000100_trivia_seed.sql`.
-  - Estado: **bloqueado**. El token de Supabase actual puede leer, pero la base rechazó una prueba de escritura con «cannot execute CREATE TABLE in a read-only transaction».
-  - El `service_role` del proyecto es accesible, pero es una clave de API de datos: la Management API rechazó su JWT (`JWT failed verification`) y no permite DDL. No hay contraseña de base disponible en local.
-  - Necesito: que las ejecutes en Supabase → SQL Editor, o un PAT/credencial con permiso de escritura en la base. También puedo usar un PAT temporal guardado fuera del chat si se autoriza.
+- [x] **T-01 Aplicar las migraciones de Supabase.**
+  - Ejecutado por el propietario: 7 tablas, RLS activo en todas, 3 temas y 300 preguntas.
+  - Backend probado con usuario temporal: login, perfil, ronda completa de 6, resultado y ranking. Usuario eliminado después.
 - [ ] **T-02 Configurar Auth.**
   - Site URL: `https://otace-ten.vercel.app`.
   - Redirect URLs: Vercel, GitHub Pages y localhost.
@@ -35,10 +34,10 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
   - Alternativa: usar registro con email y confirmar la cuenta.
   - Estado: el token actual no tiene `auth_config_write`; el `service_role` tampoco sirve para la configuración de Auth. El CLI de Vercel local tiene un token inválido.
 - [ ] **T-03 Probar el flujo completo.**
-  - Crear cuenta/iniciar sesión.
+  - Backend verificado con ronda de 6 y ranking.
+  - Falta la prueba desde la interfaz con una cuenta real.
   - Ver la opción Trivia.
-  - Jugar una ronda de 6, 12 y 20 preguntas.
-  - Verificar ranking, tiempo, visibilidad del nombre y fecha.
+  - Jugar rondas de 12 y 20 preguntas.
   - Verificar roles `user`, `admin`, `super_admin`.
 - [ ] **T-04 Revisar el banco de preguntas con un especialista.**
   - Las 300 preguntas ya están en `supabase/seed/trivia/`; falta revisión de contenido.
@@ -87,7 +86,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## 7. Decisiones abiertas
 
-- [ ] Trivia: ¿ejecutas tú las dos migraciones o me das un token con escritura?
+- [x] Trivia: migraciones ejecutadas por el propietario y backend verificado.
 - [ ] Trivia: ¿Google OAuth o registro con email como método principal?
 - [x] Cursos: C-01A hecho. ¿Quieres también C-01B o C-01C?
 - [ ] ¿Incluimos los subpuntos completos de cada ficha en HTML?
@@ -96,7 +95,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## Recomendación de orden
 
-1. T-01 y T-02 para activar la trivia (requiere acceso de escritura).
+1. T-02: configurar Auth, reactivar el acceso y probar la trivia desde la interfaz.
 2. S-01: cabeceras de seguridad; no requiere datos externos.
 3. P-01: Política de Privacidad; requiere datos legales reales.
 4. C-01B/C solo si quieres enlaces por curso o páginas independientes.
