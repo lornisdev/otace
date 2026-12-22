@@ -171,7 +171,14 @@ function buildMessageBlock() {
 }
 
 function requestBudget() {
-  if (!messageField || selection.length === 0) return;
+  if (selection.length === 0) return;
+
+  if (!messageField) {
+    saveStorage();
+    setPanelStatus('Abriendo el formulario con los cursos seleccionados…', 'info');
+    window.location.href = './index.html?presupuesto=1#formulario';
+    return;
+  }
 
   let existing = messageField.value.trim();
   if (existing.startsWith('Cursos de interés:')) {
@@ -225,6 +232,18 @@ function initCatalog() {
 
   clearButton?.addEventListener('click', clearSelection);
   requestButton?.addEventListener('click', requestBudget);
+
+  document.querySelectorAll('a[href="#formulario"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (selection.length === 0) return;
+      event.preventDefault();
+      requestBudget();
+    });
+  });
+
+  if (new URLSearchParams(window.location.search).get('presupuesto') === '1' && selection.length > 0) {
+    requestBudget();
+  }
 }
 
 initCatalog();
