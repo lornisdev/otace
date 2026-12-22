@@ -30,7 +30,7 @@ export function initCompass() {
 
     needle.style.transform = `rotate(${angle.toFixed(2)}deg)`;
 
-    const nextLabel = `AZIMUTH: ${formatted}° ${direction}`;
+    const nextLabel = `RUMBO: ${formatted}° ${direction}`;
     if (nextLabel !== lastLabel) {
       azimuthLabel.textContent = nextLabel;
       lastLabel = nextLabel;

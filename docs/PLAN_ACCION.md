@@ -46,14 +46,10 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
   - [x] Backend verificado con ronda de 6 y ranking.
   - [x] UI verificada con usuario temporal: login, enlace Trivia y comienzo de ronda.
   - [x] Cuenta real de superadmin `lornisdev@gmail.com` creada; rol `super_admin` verificado. Usuario temporal de prueba eliminado.
-  - [ ] Crear la cuenta real de superadmin y probar Trivia/Admin.
   - [x] Ronda de 12 en la interfaz y ronda de 20 en backend desde producción.
   - [x] Ronda de 20 en la interfaz verificada.
   - [x] Enlace Admin y panel verificados con la cuenta superadmin `lornisdev@gmail.com` mediante una sesión temporal de un solo uso; se cerró sesión.
   - [ ] Verificar rol `admin` con una cuenta de ese rol (`enriquerivero1974@gmail.com`).
-- [ ] **T-04 Revisar el banco de preguntas con un especialista.**
-  - Las 300 preguntas ya están en `supabase/seed/trivia/`; falta revisión de contenido.
-
 ## 3. Cursos: abrir en otra pestaña
 
 Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y las fichas de curso son acordeones, no páginas independientes. Hay que decidir el alcance.
@@ -84,14 +80,16 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## 5. Contenido, accesibilidad y navegación
 
-- [ ] **N-01** Quitar o traducir los textos decorativos en inglés de la brújula y marcarlos como aria-hidden.
-- [ ] **N-02** Añadir Trivia y Privacidad al footer.
+- [x] **N-01** Quitar o traducir los textos decorativos en inglés de la brújula y marcarlos como aria-hidden.
+  - Hecho: HUD traducido (DIR. SISTEMA, RUMBO, OBJETIVO, REF. CUADRÍCULA, ESTADO), EXCELENCIA y grupo HUD con `aria-hidden`; descripción accesible en español.
+- [x] **N-02** Añadir Trivia y Privacidad al footer.
+  - Hecho: Trivia añadida a los pies de inicio, trivia, admin, catálogo y privacidad; Privacidad ya estaba.
 - [ ] **N-03** Revisar si la sección «Filosofía» debe llamarse «Modelo 360».
 - [x] **N-04** Revisar los signos + / − en los demás acordeones para lectores de pantalla.
   - Verificado: los iconos + / − están dentro de contenedores `aria-hidden`; los títulos y el estado del `details` siguen siendo anunciados.
 - [x] **N-05** Revisar el menú duplicado móvil/escritorio con aria-hidden.
   - Verificado: el menú móvil inactivo usa `hidden` y la navegación de escritorio está oculta en móvil; no se duplican enlaces accesibles.
-- [ ] **N-06** Añadir la Política de Privacidad al registro de cuentas.
+- [x] **N-06** Añadir la Política de Privacidad al registro de cuentas.
 - [ ] **N-07** Evaluar testimoniales y ampliar bios; falta contenido real.
 
 ## 6. Otros pendientes
@@ -100,6 +98,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 - [ ] **O-02** Yahoo como proveedor de inicio de sesión.
 - [ ] **O-03** Revisar rendimiento y Core Web Vitals.
 - [ ] **O-04** Añadir preguntas frecuentes si se consolida el contenido.
+- [ ] **O-05** Cargar `SUPABASE_SERVICE_ROLE_KEY` en Vercel para que los administradores creen usuarios confirmados de inmediato.
 
 ## 7. Decisiones abiertas
 
@@ -112,7 +111,8 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## Recomendación de orden
 
-1. Revisión legal de la Política de Privacidad y confirmación de plazos.
+1. O-01 y O-05: cargar variables pendientes en Vercel.
 2. T-03: verificar el rol admin con la cuenta de Enrique Rivero cuando exista.
-3. C-01B/C solo si quieres enlaces por curso o páginas independientes.
-4. Resto por prioridad.
+3. Revisión legal de la Política de Privacidad y confirmación de plazos.
+4. C-01B/C y C-02 solo si quieres enlaces por curso, páginas independientes o subpuntos completos.
+5. N-03, O-03 y O-04 por prioridad.
