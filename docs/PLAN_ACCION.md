@@ -41,7 +41,7 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
   - Redirect URLs: Vercel, GitHub Pages y localhost.
   - Hecho: Site URL y redirect URLs configurados por el propietario.
   - Hecho: email habilitado; botón «Entrar» restaurado.
-  - Google: opcional posterior; faltan Client ID y Client Secret de Google Cloud.
+  - Google: solicitado el 23/12/2026; faltan Client ID y Client Secret de Google Cloud y el botón en la interfaz.
 - [ ] **T-03 Probar el flujo completo.**
   - [x] Backend verificado con ronda de 6 y ranking.
   - [x] UI verificada con usuario temporal: login, enlace Trivia y comienzo de ronda.
@@ -94,7 +94,8 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## 6. Otros pendientes
 
-- [ ] **O-01** Vercel Web Analytics visible en el panel admin; falta `VERCEL_ANALYTICS_TOKEN` y `VERCEL_PROJECT_ID`.
+- [x] **O-01** Vercel Web Analytics visible en el panel admin.
+  - Hecho: variables cargadas, Web Analytics activado y API del panel respondiendo 200. Script `/_vercel/insights/script.js` cargando en producción.
 - [ ] **O-02** Yahoo como proveedor de inicio de sesión.
 - [x] **O-03** Revisar rendimiento y Core Web Vitals.
   - Hecho: imágenes de equipo con `loading="lazy"`; admin y trivia fuera del bundle principal (main 286 KB → 240 KB) y cargados solo en sus páginas.
@@ -112,11 +113,29 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 - [ ] ¿Aprobamos la Política de Privacidad y los datos legales?
 - [ ] ¿Vercel Hobby o Vercel Pro/otro hosting?
 
+## 8. Observaciones del 2026-12-23
+
+- [ ] **A-01** Permitir registro e ingreso con Google.
+  - Requiere habilitar el proveedor Google en Supabase y crear credenciales OAuth en Google Cloud.
+- [ ] **A-02** Mostrar/ocultar la contraseña en los formularios de acceso y registro.
+- [ ] **A-03** Historial de participantes de la trivia.
+  - Diagnóstico: la base registra intentos (7 intentos: 2 completados y 5 abandonados; 2 perfiles), pero no existe una pantalla de historial en Admin ni en Mi cuenta. Ambos perfiles tienen `ranking_visible=false`, por eso el ranking se ve vacío.
+  - Decidir si se agrega en Admin, en Mi cuenta o en ambos.
+- [ ] **A-04** Ranking con top 10 de todos los tiempos, del año y del mes.
+  - Requiere ampliar la función SQL del ranking con periodo y añadir selector de periodo en la interfaz.
+- [ ] **A-05** Botón rápido para solicitar información después de seleccionar cursos.
+- [ ] **A-06** Popup de beneficios al registrarse, con opción de no volver a mostrarlo.
+  - Requiere definir el texto de beneficios y guardar la preferencia por cuenta.
+- [ ] **A-07** Hacer el acceso a la trivia más visible.
+  - Decidir si se agrega Trivia a la navegación principal y/o un CTA en el inicio.
+- [ ] **A-08** Inicio orientado a la venta y «Quiénes somos» en una página aparte.
+  - Requiere decidir qué se mueve. Propuesta: mover `#quienes-somos` y `#filosofia` a `/nosotros.html`; dejar en el inicio hero, propuesta de valor, catálogo, cómo trabajamos, contacto y comunidad.
+
 ## Recomendación de orden
 
-1. O-01 y O-05: cargar variables pendientes en Vercel.
-2. T-03: crear y verificar la cuenta admin de Enrique Rivero.
-3. S-02: cargar Resend.
-4. Revisión legal de la Política de Privacidad y confirmación de plazos.
-5. C-01C y C-02 si quieres páginas independientes o subpuntos completos.
-6. N-03, N-07, S-03, S-04 y O-02.
+1. A-02, A-05, A-06 y A-07: cambios acotados de interfaz.
+2. A-03 y A-04: historial y ranking por periodo.
+3. A-01: Google, pendiente de credenciales.
+4. A-08: reestructurar el inicio, previa aprobación del alcance.
+5. O-05, T-03, S-02, P-01, S-03, S-04 y O-02.
+6. C-01C, C-02, N-03 y N-07.
