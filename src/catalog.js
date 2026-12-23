@@ -87,11 +87,36 @@ function setPanelStatus(text, type = 'info') {
   panelStatus.dataset.state = type;
 }
 
+function ensureQuickBar() {
+  let bar = document.getElementById('catalog-quick-bar');
+  if (bar) return bar;
+
+  bar = document.createElement('div');
+  bar.id = 'catalog-quick-bar';
+  bar.className = 'catalog-quick-bar';
+  bar.hidden = true;
+  bar.innerHTML = `
+    <div class="catalog-quick-bar-inner">
+      <p class="catalog-quick-bar-text"><strong id="catalog-quick-count">0</strong> actividades seleccionadas</p>
+      <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" id="catalog-quick-request" type="button">Solicitar información</button>
+    </div>
+  `;
+  document.body.appendChild(bar);
+  document.getElementById('catalog-quick-request')?.addEventListener('click', requestBudget);
+  return bar;
+}
+
 function renderPanel() {
   if (!panel || !list || !count) return;
 
   panel.hidden = selection.length === 0;
   count.textContent = String(selection.length);
+
+  const quickBar = ensureQuickBar();
+  quickBar.hidden = selection.length === 0;
+  const quickCount = document.getElementById('catalog-quick-count');
+  if (quickCount) quickCount.textContent = String(selection.length);
+
   list.innerHTML = '';
 
   selection.forEach((item) => {
@@ -215,6 +240,7 @@ function initCatalog() {
   checkboxes = Array.from(document.querySelectorAll('.program-checkbox'));
   if (!checkboxes.length) return;
 
+  ensureQuickBar();
   selection = readStorage();
   checkboxes.forEach((input) => {
     input.dataset.courseId = checkboxId(input);

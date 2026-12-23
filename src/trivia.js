@@ -137,7 +137,7 @@ function renderShell() {
       <div class="platform-card flex flex-col gap-gutter-md" id="trivia-ranking-card">
         <div class="flex flex-col gap-gutter-xs">
           <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Ranking</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Mejor intento por participante. Si hay empate en aciertos, gana el menor tiempo total. Solo se muestran quienes activaron la visibilidad.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Top 10 por periodo. Mejor intento por participante; si hay empate en aciertos, gana el menor tiempo total. Solo se muestran quienes activaron la visibilidad.</p>
         </div>
         <div class="flex flex-wrap items-end gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs min-w-[180px] flex-1">
@@ -145,11 +145,19 @@ function renderShell() {
             <select class="form-control" id="ranking-topic"></select>
           </div>
           <div class="flex flex-col gap-gutter-xs min-w-[150px] flex-1">
-            <label class="form-label" for="ranking-count">Cantidad</label>
+            <label class="form-label" for="ranking-count">Preguntas</label>
             <select class="form-control" id="ranking-count">
               <option value="6">6 preguntas</option>
               <option value="12">12 preguntas</option>
               <option value="20">20 preguntas</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs min-w-[170px] flex-1">
+            <label class="form-label" for="ranking-period">Periodo</label>
+            <select class="form-control" id="ranking-period">
+              <option value="all">Todos los tiempos</option>
+              <option value="year">Este año</option>
+              <option value="month">Este mes</option>
             </select>
           </div>
           <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg" id="ranking-refresh" type="button">Actualizar</button>
@@ -427,6 +435,7 @@ function showResult(result) {
 async function loadRanking() {
   const topicSelect = document.getElementById('ranking-topic');
   const countSelect = document.getElementById('ranking-count');
+  const periodSelect = document.getElementById('ranking-period');
   const body = document.getElementById('ranking-body');
   const status = document.getElementById('ranking-status');
 
@@ -434,15 +443,38 @@ async function loadRanking() {
 
   const topic = topicSelect.value;
   const count = Number(countSelect.value);
+  const period = periodSelect?.value || 'all';
   if (!topic) return;
 
   setStatus(status, 'Cargando ranking…');
 
-  const { data, error } = await supabase.rpc('get_trivia_leaderboard', {
+  let data;
+  let error;
+  const periodResult = await supabase.rpc('get_trivia_leaderboard_period', {
     p_topic: topic,
     p_question_count: count,
-    p_limit: 50,
+    p_period: period,
+    p_limit: 10,
   });
+
+  if (periodResult.error && /could not find the function|PGRST202/i.test(`${periodResult.error.code || ''} ${periodResult.error.message || ''}`)) {
+    if (period === 'all') {
+      const fallback = await supabase.rpc('get_trivia_leaderboard', {
+        p_topic: topic,
+        p_question_count: count,
+        p_limit: 10,
+      });
+      data = fallback.data;
+      error = fallback.error;
+    } else {
+      body.innerHTML = '';
+      setStatus(status, 'El ranking por año y mes estará disponible cuando se aplique la migración del periodo.', 'info');
+      return;
+    }
+  } else {
+    data = periodResult.data;
+    error = periodResult.error;
+  }
 
   if (error) {
     console.error('No se pudo cargar el ranking:', error);
@@ -540,6 +572,7 @@ function bindEvents() {
   refresh?.addEventListener('click', loadRanking);
   rankingTopic?.addEventListener('change', loadRanking);
   rankingCount?.addEventListener('change', loadRanking);
+  document.getElementById('ranking-period')?.addEventListener('change', loadRanking);
 
   playAgain?.addEventListener('click', () => {
     resetToStart();

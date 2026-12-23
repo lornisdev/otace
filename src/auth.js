@@ -11,6 +11,9 @@ let authInitialized = false;
 let recoveryMode = false;
 let authUI;
 let googleEnabled = null;
+let historyRequest = 0;
+let welcomeShownFor = null;
+let welcomeSuppressed = false;
 
 const ROLE_LABELS = {
   user: 'Usuario',
@@ -105,6 +108,239 @@ function setStatus(element, message, state = 'info') {
   element.dataset.state = state;
 }
 
+
+const ATTEMPT_STATUS_LABELS = {
+  completed: 'Completado',
+  abandoned: 'Abandonado',
+  in_progress: 'En curso',
+};
+
+function formatHistoryDate(value) {
+  if (!value) return '—';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
+  return new Intl.DateTimeFormat('es-VE', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+}
+
+function formatHistoryDuration(value) {
+  const total = Math.max(0, Number(value) || 0);
+  const minutes = Math.floor(total / 60000);
+  const seconds = Math.round((total % 60000) / 1000);
+  return `${minutes}:${String(seconds).padStart(2, '0')}`;
+}
+
+function passwordToggleLabel(input) {
+  return input.type === 'password' ? 'Mostrar contraseña' : 'Ocultar contraseña';
+}
+
+function setPasswordVisibility(input, visible) {
+  input.type = visible ? 'text' : 'password';
+  const button = input.closest('.password-field')?.querySelector('.password-toggle');
+  if (button) {
+    button.textContent = visible ? 'Ocultar' : 'Mostrar';
+    button.setAttribute('aria-label', visible ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    button.setAttribute('aria-pressed', String(visible));
+  }
+}
+
+export function enhancePasswordFields() {
+  document.querySelectorAll('input[type="password"]').forEach((input) => {
+    if (input.dataset.passwordEnhanced === 'true') return;
+    input.dataset.passwordEnhanced = 'true';
+    if (!input.id) input.id = `password-field-${Math.random().toString(36).slice(2)}`;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'password-field';
+    input.parentNode.insertBefore(wrapper, input);
+    wrapper.appendChild(input);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'password-toggle';
+    button.textContent = 'Mostrar';
+    button.setAttribute('aria-label', 'Mostrar contraseña');
+    button.setAttribute('aria-controls', input.id);
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      setPasswordVisibility(input, input.type === 'password');
+    });
+    wrapper.appendChild(button);
+  });
+}
+
+function resetPasswordVisibility() {
+  document.querySelectorAll('input[data-password-enhanced="true"]').forEach((input) => {
+    if (input.type !== 'password') setPasswordVisibility(input, false);
+  });
+}
+
+function ensureHistorySection() {
+  if (document.getElementById('auth-history')) return;
+  const userPanel = document.getElementById('auth-user');
+  if (!userPanel) return;
+
+  const section = document.createElement('section');
+  section.className = 'auth-history';
+  section.id = 'auth-history';
+  section.setAttribute('aria-labelledby', 'auth-history-title');
+  section.innerHTML = `
+    <div class="flex items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-headline text-title-md text-light-primary dark:text-dark-primary" id="auth-history-title">Historial de trivia</h3>
+        <p class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Tus últimos 10 intentos.</p>
+      </div>
+      <button class="auth-link" id="history-refresh" type="button">Actualizar</button>
+    </div>
+    <ul class="auth-history-list" id="auth-history-list"></ul>
+    <p class="form-status" data-state="info" id="auth-history-status" role="status"></p>
+  `;
+
+  const logoutButton = document.getElementById('logout-button');
+  if (logoutButton) userPanel.insertBefore(section, logoutButton);
+  else userPanel.appendChild(section);
+
+  document.getElementById('history-refresh')?.addEventListener('click', () => loadUserHistory(true));
+}
+
+async function loadUserHistory(force = false) {
+  if (!supabase || !authState.user) return;
+  const list = document.getElementById('auth-history-list');
+  const status = document.getElementById('auth-history-status');
+  if (!list) return;
+
+  const request = ++historyRequest;
+  if (force) setStatus(status, 'Actualizando historial…');
+  else setStatus(status, 'Cargando historial…');
+
+  const [attemptsResult, topicsResult] = await Promise.all([
+    supabase
+      .from('trivia_attempts')
+      .select('topic_slug, question_count, score, total_time_ms, status, started_at, completed_at')
+      .eq('user_id', authState.user.id)
+      .order('started_at', { ascending: false })
+      .limit(10),
+    supabase.from('trivia_topics').select('slug, name'),
+  ]);
+
+  if (request !== historyRequest) return;
+
+  if (attemptsResult.error) {
+    console.error('No se pudo cargar el historial de trivia:', attemptsResult.error);
+    list.innerHTML = '';
+    setStatus(status, 'No se pudo cargar el historial.', 'error');
+    return;
+  }
+
+  const attempts = attemptsResult.data || [];
+  const topicMap = new Map((topicsResult.data || []).map((topic) => [topic.slug, topic.name]));
+
+  list.innerHTML = '';
+  if (attempts.length === 0) {
+    setStatus(status, 'Aún no tienes intentos de trivia. Puedes empezar desde tu cuenta o desde la página de trivia.');
+    return;
+  }
+
+  attempts.forEach((attempt) => {
+    const topicName = topicMap.get(attempt.topic_slug) || attempt.topic_slug || 'Trivia';
+    const statusLabel = ATTEMPT_STATUS_LABELS[attempt.status] || attempt.status || '—';
+    const li = document.createElement('li');
+    li.className = 'auth-history-item';
+
+    const main = document.createElement('div');
+    main.className = 'auth-history-main';
+
+    const title = document.createElement('p');
+    title.className = 'auth-history-title';
+    title.textContent = `${topicName} · ${attempt.question_count} preguntas`;
+
+    const meta = document.createElement('p');
+    meta.className = 'auth-history-meta';
+    meta.textContent = `${attempt.score}/${attempt.question_count} aciertos · ${formatHistoryDuration(attempt.total_time_ms)} · ${formatHistoryDate(attempt.completed_at || attempt.started_at)}`;
+
+    main.append(title, meta);
+
+    const badge = document.createElement('span');
+    badge.className = 'auth-history-status';
+    badge.dataset.state = attempt.status === 'completed' ? 'success' : 'info';
+    badge.textContent = statusLabel;
+
+    li.append(main, badge);
+    list.appendChild(li);
+  });
+
+  setStatus(status, '');
+}
+
+function ensureWelcomeDialog() {
+  if (document.getElementById('benefits-dialog')) return;
+  const dialog = document.createElement('dialog');
+  dialog.id = 'benefits-dialog';
+  dialog.className = 'auth-dialog';
+  dialog.setAttribute('aria-labelledby', 'benefits-title');
+  dialog.innerHTML = `
+    <div class="auth-dialog-panel benefits-panel rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+      <div class="flex flex-col gap-gutter-sm">
+        <p class="font-label text-label-md uppercase tracking-wide text-light-secondary dark:text-dark-secondary-accent">Comunidad OTACE</p>
+        <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" id="benefits-title">Tu cuenta está lista</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Como miembro ya puedes:</p>
+      </div>
+      <ul class="benefits-list">
+        <li>Jugar a la trivia y competir en los rankings.</li>
+        <li>Consultar tu historial de intentos y resultados.</li>
+        <li>Decidir si tu nombre aparece en el ranking.</li>
+        <li>Volver cuando quieras: tu cuenta es gratuita.</li>
+      </ul>
+      <label class="auth-check"><input checked id="benefits-hide" type="checkbox"/> No volver a mostrar este mensaje en futuros ingresos.</label>
+      <button class="auth-submit" id="benefits-close" type="button">Entendido</button>
+    </div>
+  `;
+  document.body.appendChild(dialog);
+
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+  });
+
+  document.getElementById('benefits-close')?.addEventListener('click', () => {
+    const hide = document.getElementById('benefits-hide')?.checked !== false;
+    welcomeSuppressed = true;
+    if (dialog.open) dialog.close();
+
+    const user = authState.user;
+    if (!supabase || !user) return;
+    const metadata = { ...(user.user_metadata || {}), otace_welcome_seen: hide };
+    user.user_metadata = metadata;
+    if (authState.session?.user) authState.session.user.user_metadata = metadata;
+    supabase.auth.updateUser({ data: { otace_welcome_seen: hide } }).catch((error) => {
+      console.error('No se pudo guardar la preferencia del mensaje de bienvenida:', error);
+    });
+  });
+
+  authUI = authUI || {};
+  authUI.welcomeDialog = dialog;
+}
+
+function maybeShowWelcome() {
+  if (!supabase || authState.loading || recoveryMode) return;
+  const user = authState.user;
+  if (!user) {
+    welcomeShownFor = null;
+    welcomeSuppressed = false;
+    return;
+  }
+  if (welcomeSuppressed || welcomeShownFor === user.id) return;
+  if (authUI?.dialog?.open) return;
+  if (user.user_metadata?.otace_welcome_seen) {
+    welcomeShownFor = user.id;
+    return;
+  }
+
+  ensureWelcomeDialog();
+  const dialog = authUI?.welcomeDialog || document.getElementById('benefits-dialog');
+  if (!dialog || dialog.open) return;
+  welcomeShownFor = user.id;
+  dialog.showModal();
+}
+
 function setupAuthDialog() {
   const dialog = document.getElementById('auth-dialog');
   if (!dialog) return;
@@ -184,6 +420,8 @@ function setupAuthDialog() {
     if (rankingVisible) rankingVisible.checked = Boolean(authState.profile?.ranking_visible);
     if (adminLink) adminLink.hidden = !['admin', 'super_admin'].includes(authState.profile?.role);
     setStatus(profileStatus, '');
+    ensureHistorySection();
+    loadUserHistory();
   };
 
   const showReset = () => {
@@ -196,6 +434,7 @@ function setupAuthDialog() {
 
   const closeAuthDialog = () => {
     if (dialog.open) dialog.close();
+    resetPasswordVisibility();
   };
 
   const openAuthDialog = (tab = 'login') => {
@@ -447,6 +686,9 @@ export async function initAuthUI() {
   authInitialized = true;
 
   setupAuthDialog();
+  ensureHistorySection();
+  enhancePasswordFields();
+  ensureWelcomeDialog();
   loadGoogleAvailability();
 
   if (supabase) {
@@ -494,6 +736,8 @@ function applyAuthUI() {
   document.querySelectorAll('[data-auth-label]').forEach((element) => {
     element.textContent = loggedIn ? 'Mi cuenta' : 'Entrar';
   });
+
+  maybeShowWelcome();
 
   if (!authUI?.dialog) return;
 

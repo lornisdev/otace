@@ -21,6 +21,7 @@ export default defineConfig({
         privacidad: resolve(__dirname, 'privacidad.html'),
         admin: resolve(__dirname, 'admin.html'),
         faq: resolve(__dirname, 'preguntas-frecuentes.html'),
+        nosotros: resolve(__dirname, 'nosotros.html'),
       },
     },
   },

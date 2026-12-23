@@ -61,6 +61,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 ├── privacidad.html            # Política de Privacidad
 ├── admin.html                 # Panel de administración independiente
 ├── preguntas-frecuentes.html  # Preguntas frecuentes
+├── nosotros.html              # Quiénes somos y Modelo 360
 ├── api/
 │   ├── notify.js              # Vercel Function: consulta → Telegram/email
 │   ├── admin/analytics.js     # Vercel Function: Web Analytics para admin

@@ -1,5 +1,5 @@
 import { supabase } from './supabase.js';
-import { getAuthState, getRoleLabel, onAuthChange } from './auth.js';
+import { enhancePasswordFields, getAuthState, getRoleLabel, onAuthChange } from './auth.js';
 
 const root = document.getElementById('admin-app');
 const section = document.getElementById('admin');
@@ -40,6 +40,13 @@ function formatShortDate(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '—';
   return date.toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function formatDuration(value) {
+  const total = Math.max(0, Number(value) || 0);
+  const minutes = Math.floor(total / 60000);
+  const seconds = Math.round((total % 60000) / 1000);
+  return `${minutes}:${String(seconds).padStart(2, '0')}`;
 }
 
 function setStatus(element, message, type = 'info') {
@@ -83,6 +90,7 @@ function renderShell() {
         <button aria-selected="true" class="platform-tab" data-admin-tab="users" role="tab" type="button">Usuarios</button>
         <button aria-selected="false" class="platform-tab" data-admin-tab="leads" role="tab" type="button">Leads</button>
         <button aria-selected="false" class="platform-tab" data-admin-tab="trivia" role="tab" type="button">Trivia</button>
+        <button aria-selected="false" class="platform-tab" data-admin-tab="history" role="tab" type="button">Historial</button>
         <button aria-selected="false" class="platform-tab" data-admin-tab="analytics" role="tab" type="button">Accesos</button>
         <button aria-selected="false" class="platform-tab" data-admin-tab="settings" role="tab" type="button">Configuración</button>
       </div>
@@ -182,6 +190,20 @@ function renderShell() {
         </div>
       </div>
 
+      <div data-admin-panel="history" hidden>
+        <div class="platform-card flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Historial de trivia</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Intentos de todos los participantes, incluidos los abandonados. Este historial es interno y no cambia la visibilidad del ranking público.</p>
+            </div>
+            <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg" id="admin-history-refresh" type="button">Actualizar</button>
+          </div>
+          <div class="overflow-x-auto" id="admin-history-table"></div>
+          <p class="form-status" data-state="info" id="admin-history-status" role="status"></p>
+        </div>
+      </div>
+
       <div data-admin-panel="analytics" hidden>
         <div class="platform-card flex flex-col gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
@@ -213,6 +235,7 @@ function renderShell() {
   `;
 
   bindAdminEvents();
+  enhancePasswordFields();
 }
 
 function bindAdminEvents() {
@@ -269,6 +292,7 @@ function bindAdminEvents() {
   });
 
   document.getElementById('admin-create-user-form')?.addEventListener('submit', handleCreateUser);
+  document.getElementById('admin-history-refresh')?.addEventListener('click', loadHistory);
 
   createQuestionDialog();
 }
@@ -289,6 +313,7 @@ async function loadTab(tab) {
   if (tab === 'users') await loadUsers();
   if (tab === 'leads') await loadLeads();
   if (tab === 'trivia') await loadTrivia();
+  if (tab === 'history') await loadHistory();
   if (tab === 'analytics') await loadAnalytics();
   if (tab === 'settings') await loadSettingsPanel();
 }
@@ -467,6 +492,68 @@ async function handleCreateUser(event) {
   } finally {
     if (submit) submit.disabled = false;
   }
+}
+
+async function loadHistory() {
+  const container = document.getElementById('admin-history-table');
+  const status = document.getElementById('admin-history-status');
+  if (!container) return;
+
+  setStatus(status, 'Cargando historial…');
+  const [attemptsResult, usersResult, topicsResult] = await Promise.all([
+    supabase
+      .from('trivia_attempts')
+      .select('id, user_id, topic_slug, question_count, score, total_time_ms, status, started_at, completed_at')
+      .order('started_at', { ascending: false })
+      .limit(200),
+    supabase.rpc('admin_list_users'),
+    supabase.from('trivia_topics').select('slug, name'),
+  ]);
+
+  const error = attemptsResult.error || usersResult.error;
+  if (error) {
+    console.error('No se pudo cargar el historial de trivia:', error);
+    container.innerHTML = '';
+    setStatus(status, 'No se pudo cargar el historial de participantes.', 'error');
+    return;
+  }
+
+  const users = new Map((usersResult.data || []).map((user) => [user.id, user]));
+  const topicNames = new Map((topicsResult.data || []).map((topic) => [topic.slug, topic.name]));
+  const attempts = attemptsResult.data || [];
+
+  const { table, tbody } = makeTable(['Participante', 'Tema', 'Preguntas', 'Aciertos', 'Tiempo', 'Estado', 'Inicio', 'Finalización']);
+  container.innerHTML = '';
+  container.appendChild(table);
+
+  if (attempts.length === 0) {
+    setStatus(status, 'Todavía no hay intentos de trivia registrados.');
+    return;
+  }
+
+  attempts.forEach((attempt) => {
+    const user = users.get(attempt.user_id);
+    const tr = document.createElement('tr');
+    const statusLabel = attempt.status === 'completed' ? 'Completado' : attempt.status === 'abandoned' ? 'Abandonado' : 'En curso';
+    const values = [
+      user?.display_name || user?.email || 'Participante',
+      topicNames.get(attempt.topic_slug) || attempt.topic_slug || 'Trivia',
+      String(attempt.question_count),
+      `${attempt.score}/${attempt.question_count}`,
+      formatDuration(attempt.total_time_ms),
+      statusLabel,
+      formatDate(attempt.started_at),
+      formatDate(attempt.completed_at),
+    ];
+    values.forEach((value) => {
+      const td = document.createElement('td');
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+
+  setStatus(status, `${attempts.length} intentos registrados.`);
 }
 
 async function loadLeads() {
