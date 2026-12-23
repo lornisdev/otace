@@ -905,6 +905,8 @@ async function loadAnalytics() {
       } else if (code) {
         message = `Vercel respondió con ${code}. Revisa token, Project ID y Team ID.`;
       }
+      if (data.team_missing) message += ' Falta VERCEL_TEAM_ID.';
+      if (data.vercel_message) message += ` Detalle de Vercel: ${data.vercel_message}`;
       setStatus(status, message, 'error');
     } else {
       setStatus(status, 'No se pudieron consultar las estadísticas de Vercel.', 'error');
