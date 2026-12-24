@@ -134,12 +134,14 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
   - Hecho: Trivia visible en la navegación principal de inicio, catálogo, privacidad, preguntas frecuentes, nosotros, trivia y admin.
 - [x] **A-08** Inicio orientado a la venta y «Quiénes somos» en una página aparte.
   - Hecho: `#quienes-somos` y `#filosofia` movidos a `/nosotros.html`; el inicio queda con hero, enfoque, catálogo, contacto y comunidad. Navegación actualizada a «Nosotros».
-- [ ] **A-09** Mostrar los nombres en el ranking por defecto y permitir ocultarlos desde la propia fila.
-  - Código listo: visibilidad por defecto, botón «Ocultar mi nombre» solo en la fila del dueño y textos actualizados.
-  - Pendiente: aplicar `supabase/migrations/20261224000000_ranking_visible_default.sql` en Supabase.
+- [x] **A-09** Mostrar los nombres en el ranking por defecto y permitir ocultarlos desde la propia fila.
+  - Hecho: migración aplicada; visibilidad por defecto y control en la fila del dueño. El control se refinó en A-10.
+- [ ] **A-10** Reemplazar el texto por un icono de ojo y mostrar «Anónimo» al ocultar.
+  - Código listo: icono de ojo con tooltip Ocultar/Mostrar, nombre «Anónimo» al ocultar y función que incluye a todos los participantes.
+  - Pendiente: aplicar `supabase/migrations/20261224010000_ranking_anonymous.sql` en Supabase.
 
 ## Recomendación de orden
 
-1. Aplicar la migración de A-09.
+1. Aplicar la migración de A-10.
 2. O-05, T-03, S-02, P-01, S-03, S-04 y O-02.
 3. C-01C, C-02, N-03 y N-07.

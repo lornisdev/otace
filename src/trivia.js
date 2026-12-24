@@ -137,7 +137,7 @@ function renderShell() {
       <div class="platform-card flex flex-col gap-gutter-md" id="trivia-ranking-card">
         <div class="flex flex-col gap-gutter-xs">
           <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Ranking</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Top 10 por periodo. Mejor intento por participante; si hay empate en aciertos, gana el menor tiempo total. Los nombres se muestran por defecto; cada dueño puede ocultar el suyo.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Top 10 por periodo. Mejor intento por participante; si hay empate en aciertos, gana el menor tiempo total. Los nombres se muestran por defecto; cada dueño puede aparecer como Anónimo.</p>
         </div>
         <div class="flex flex-wrap items-end gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs min-w-[180px] flex-1">
@@ -419,8 +419,8 @@ function showResult(result) {
   if (visibility) {
     const profile = getAuthState().profile;
     visibility.textContent = profile?.ranking_visible
-      ? 'Tu nombre se mostrará en el ranking. Puedes ocultarlo con el botón junto a tu nombre o en Mi cuenta.'
-      : 'Tu nombre está oculto. Puedes mostrarlo en Mi cuenta.';
+      ? 'Tu nombre se mostrará en el ranking. Puedes ocultarlo con el ojo junto a tu nombre o en Mi cuenta.'
+      : 'Aparecerás como Anónimo. Puedes mostrar tu nombre con el ojo junto a tu nombre o en Mi cuenta.';
   }
 
   if (resultPanel()) resultPanel().scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -506,29 +506,34 @@ async function loadRanking() {
     nameWrap.appendChild(name);
 
     if (row.is_current_user === true) {
-      const hideButton = document.createElement('button');
-      hideButton.type = 'button';
-      hideButton.className = 'ranking-hide-name';
-      hideButton.textContent = 'Ocultar mi nombre';
-      hideButton.setAttribute('aria-label', 'Ocultar mi nombre del ranking');
-      hideButton.addEventListener('click', async () => {
+      const currentlyVisible = getAuthState().profile?.ranking_visible !== false;
+      const visibilityButton = document.createElement('button');
+      visibilityButton.type = 'button';
+      visibilityButton.className = 'ranking-visibility-toggle';
+      visibilityButton.title = currentlyVisible ? 'Ocultar' : 'Mostrar';
+      visibilityButton.setAttribute('aria-label', currentlyVisible ? 'Ocultar mi nombre' : 'Mostrar mi nombre');
+      visibilityButton.innerHTML = currentlyVisible
+        ? '<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>'
+        : '<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="m3 3 18 18"></path><path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3.2 4.1"></path><path d="M6.6 6.7C3.8 8.5 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.2"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>';
+      visibilityButton.addEventListener('click', async () => {
         const user = getAuthState().user;
         if (!user) return;
-        hideButton.disabled = true;
-        const { error: hideError } = await supabase
+        const current = getAuthState().profile?.ranking_visible !== false;
+        visibilityButton.disabled = true;
+        const { error: visibilityError } = await supabase
           .from('profiles')
-          .update({ ranking_visible: false })
+          .update({ ranking_visible: !current })
           .eq('id', user.id);
-        if (hideError) {
-          console.error('No se pudo ocultar el nombre:', hideError);
-          setStatus(status, 'No se pudo ocultar tu nombre. Inténtalo de nuevo.', 'error');
-          hideButton.disabled = false;
+        if (visibilityError) {
+          console.error('No se pudo cambiar la visibilidad del nombre:', visibilityError);
+          setStatus(status, 'No se pudo cambiar tu nombre. Inténtalo de nuevo.', 'error');
+          visibilityButton.disabled = false;
           return;
         }
         await refreshAuthState();
         await loadRanking();
       });
-      nameWrap.appendChild(hideButton);
+      nameWrap.appendChild(visibilityButton);
     }
 
     nameCell.appendChild(nameWrap);

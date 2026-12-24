@@ -1380,20 +1380,23 @@ a.program-title:hover, a.program-title:focus-visible { text-decoration: underlin
 
 /* A-09: ocultar el nombre propio desde el ranking */
 .ranking-name-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-.ranking-hide-name {
+.ranking-visibility-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
   padding: 0;
   border: 0;
+  border-radius: 999px;
   background: transparent;
   color: #5b5f79;
-  font-family: "Inter Variable", sans-serif;
-  font-size: 0.75rem;
-  line-height: 1.2;
-  text-decoration: underline;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.ranking-hide-name:hover { color: #161a30; }
-.ranking-hide-name:focus-visible { outline: 2px solid #3c3b6e; outline-offset: 2px; }
-.ranking-hide-name:disabled { opacity: 0.6; cursor: default; }
-.dark .ranking-hide-name { color: #b8c0cc; }
-.dark .ranking-hide-name:hover { color: #f3f4f6; }
-.dark .ranking-hide-name:focus-visible { outline-color: #e8ecf2; }
+.ranking-visibility-toggle:hover { color: #161a30; background: #eef1fa; }
+.ranking-visibility-toggle:focus-visible { outline: 2px solid #3c3b6e; outline-offset: 2px; }
+.ranking-visibility-toggle:disabled { opacity: 0.55; cursor: default; }
+.dark .ranking-visibility-toggle { color: #b8c0cc; }
+.dark .ranking-visibility-toggle:hover { color: #f3f4f6; background: #202a4e; }
+.dark .ranking-visibility-toggle:focus-visible { outline-color: #e8ecf2; }

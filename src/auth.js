@@ -287,7 +287,7 @@ function ensureWelcomeDialog() {
       <ul class="benefits-list">
         <li>Jugar a la trivia y competir en los rankings.</li>
         <li>Consultar tu historial de intentos y resultados.</li>
-        <li>Decidir si tu nombre aparece en el ranking.</li>
+        <li>Elegir si apareces con tu nombre o como Anónimo.</li>
         <li>Volver cuando quieras: tu cuenta es gratuita.</li>
       </ul>
       <label class="auth-check"><input checked id="benefits-hide" type="checkbox"/> No volver a mostrar este mensaje en futuros ingresos.</label>
