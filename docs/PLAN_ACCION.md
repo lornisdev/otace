@@ -41,7 +41,7 @@ Este plan usa casillas para que vayamos marcando lo que aprobamos y lo que hacem
   - Redirect URLs: Vercel, GitHub Pages y localhost.
   - Hecho: Site URL y redirect URLs configurados por el propietario.
   - Hecho: email habilitado; botón «Entrar» restaurado.
-  - Google: solicitado el 23/12/2026; botón y código listos; faltan Client ID y Client Secret de Google Cloud y habilitar el proveedor en Supabase.
+  - Google: solicitado el 23/12/2026; botón, proveedor y credenciales configurados.
 - [ ] **T-03 Probar el flujo completo.**
   - [x] Backend verificado con ronda de 6 y ranking.
   - [x] UI verificada con usuario temporal: login, enlace Trivia y comienzo de ronda.
@@ -115,9 +115,9 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## 8. Observaciones del 2026-12-23
 
-- [ ] **A-01** Permitir registro e ingreso con Google.
-  - Código y botón «Continuar con Google» ya presentes en la interfaz.
-  - Pendiente: habilitar el proveedor Google en Supabase y cargar Client ID y Client Secret de Google Cloud.
+- [x] **A-01** Permitir registro e ingreso con Google.
+  - Hecho: botón «Continuar con Google», proveedor habilitado en Supabase con Client ID y Client Secret cargados.
+  - Verificado en Supabase: proveedor activo y credenciales presentes; pendiente prueba de inicio de sesión con una cuenta Google.
 - [x] **A-02** Mostrar/ocultar la contraseña en los formularios de acceso y registro.
   - Hecho: botón Mostrar/Ocultar en acceso, registro, recuperación y alta de usuarios del panel.
 - [x] **A-03** Historial de participantes de la trivia.
@@ -138,6 +138,6 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## Recomendación de orden
 
-1. Aplicar la migración de A-04 y configurar Google para A-01.
+1. Aplicar la migración de A-04.
 2. O-05, T-03, S-02, P-01, S-03, S-04 y O-02.
 3. C-01C, C-02, N-03 y N-07.
