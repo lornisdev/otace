@@ -113,7 +113,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - Autenticación con **Supabase Auth**: Google y email/contraseña con confirmación.
 - Roles: `user` por defecto, `admin` para `enriquerivero1974@gmail.com` y `super_admin` para `lornisdev@gmail.com` y `lhervi@yahoo.com`.
 - El rol se asigna automáticamente por correo desde el trigger `handle_new_user`; no existe un selector de rol para iniciar sesión.
-- Perfil: nombre visible y visibilidad en el ranking. La visibilidad está desactivada por defecto.
+- Perfil: nombre visible y visibilidad en el ranking. La visibilidad está activada por defecto; el usuario puede ocultar su nombre desde el ranking o desde Mi cuenta.
 - Yahoo OAuth queda para una fase posterior; la cuenta de respaldo puede usar email/contraseña.
 
 ### Trivia
@@ -123,7 +123,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - Selección aleatoria con distribución: 6 → 1/2/3; 12 → 2/4/6; 20 → 4/6/10.
 - 4 alternativas, una correcta, y 10 segundos por defecto (configurable de 3 a 120).
 - Ranking por tema y cantidad de preguntas, mejor intento por usuario, ordenado por aciertos y mejor tiempo total.
-- El nombre se muestra solo si el usuario activa la visibilidad.
+- El nombre se muestra por defecto; el dueño de la cuenta puede ocultarlo con un botón junto a su nombre o desde Mi cuenta.
 - La validación de respuestas, puntaje y tiempo se realizan en funciones de Supabase; las respuestas correctas no se envían al navegador.
 
 ### Panel de administración
@@ -220,7 +220,7 @@ Falta cargar `RESEND_API_KEY` en Vercel. Sin esa clave el formulario sigue notif
 
 Falta configurar el proveedor Google en Supabase y, si se quiere un remitente propio para las verificaciones, un SMTP en Supabase Auth. La configuración de URLs está descrita arriba. El botón "Continuar con Google" muestra un aviso si el proveedor está deshabilitado.
 
-El botón «Entrar» está activo. El acceso por email y las URLs de Auth están configurados; Google queda como opción posterior. La trivia ya tiene tablas, 300 preguntas y ranking backend verificado.
+El botón «Entrar» está activo. El acceso por email y las URLs de Auth están configurados; Google está configurado. La trivia ya tiene tablas, 300 preguntas y ranking backend verificado.
 
 ### Estadísticas de Vercel
 

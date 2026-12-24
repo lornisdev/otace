@@ -52,7 +52,7 @@ function fallbackProfile(user) {
       user.user_metadata?.name ||
       (user.email ? user.email.split('@')[0] : ''),
     role: 'user',
-    ranking_visible: false,
+    ranking_visible: true,
   };
 }
 

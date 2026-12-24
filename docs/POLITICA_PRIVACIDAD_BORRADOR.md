@@ -31,7 +31,7 @@ No solicitamos datos sensibles. Si alguien los incluye voluntariamente en un men
 - Responder consultas, solicitudes de información y presupuestos.
 - Prestar los servicios de catálogo, área de miembros y trivia.
 - Gestionar cuentas, roles, accesos y seguridad.
-- Mostrar el ranking de trivia cuando el usuario lo autoriza.
+- Mostrar el ranking de trivia; el usuario puede ocultar su nombre en cualquier momento.
 - Enviar comunicaciones relacionadas con la consulta o el servicio.
 - Cumplir obligaciones legales, prevenir fraude y resolver incidentes.
 - Elaborar estadísticas agregadas para mejorar el sitio.

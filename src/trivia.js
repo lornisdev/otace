@@ -1,5 +1,5 @@
 import { supabase } from './supabase.js';
-import { getAuthState, onAuthChange } from './auth.js';
+import { getAuthState, onAuthChange, refreshAuthState } from './auth.js';
 
 const root = document.getElementById('trivia-app');
 const section = document.getElementById('trivia');
@@ -137,7 +137,7 @@ function renderShell() {
       <div class="platform-card flex flex-col gap-gutter-md" id="trivia-ranking-card">
         <div class="flex flex-col gap-gutter-xs">
           <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Ranking</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Top 10 por periodo. Mejor intento por participante; si hay empate en aciertos, gana el menor tiempo total. Solo se muestran quienes activaron la visibilidad.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Top 10 por periodo. Mejor intento por participante; si hay empate en aciertos, gana el menor tiempo total. Los nombres se muestran por defecto; cada dueño puede ocultar el suyo.</p>
         </div>
         <div class="flex flex-wrap items-end gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs min-w-[180px] flex-1">
@@ -419,8 +419,8 @@ function showResult(result) {
   if (visibility) {
     const profile = getAuthState().profile;
     visibility.textContent = profile?.ranking_visible
-      ? 'Tu nombre aparecerá en el ranking. Puedes desactivarlo en Mi cuenta.'
-      : 'Para aparecer en el ranking, activa “Mostrar mi nombre en el ranking” en Mi cuenta.';
+      ? 'Tu nombre se mostrará en el ranking. Puedes ocultarlo con el botón junto a tu nombre o en Mi cuenta.'
+      : 'Tu nombre está oculto. Puedes mostrarlo en Mi cuenta.';
   }
 
   if (resultPanel()) resultPanel().scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -491,19 +491,62 @@ async function loadRanking() {
 
   data.forEach((row) => {
     const tr = document.createElement('tr');
-    const cells = [
-      String(row.place),
-      row.display_name || 'Participante',
-      `${row.score} / ${count}`,
-      formatTime(row.total_time_ms),
-      formatDate(row.completed_at),
-    ];
-    cells.forEach((value, index) => {
-      const td = document.createElement('td');
-      td.textContent = value;
-      if (index === 0 || index === 2) td.className = 'tabular-nums';
-      tr.appendChild(td);
-    });
+
+    const placeCell = document.createElement('td');
+    placeCell.textContent = String(row.place);
+    placeCell.className = 'tabular-nums';
+    tr.appendChild(placeCell);
+
+    const nameCell = document.createElement('td');
+    const nameWrap = document.createElement('div');
+    nameWrap.className = 'ranking-name-cell';
+
+    const name = document.createElement('span');
+    name.textContent = row.display_name || 'Participante';
+    nameWrap.appendChild(name);
+
+    if (row.is_current_user === true) {
+      const hideButton = document.createElement('button');
+      hideButton.type = 'button';
+      hideButton.className = 'ranking-hide-name';
+      hideButton.textContent = 'Ocultar mi nombre';
+      hideButton.setAttribute('aria-label', 'Ocultar mi nombre del ranking');
+      hideButton.addEventListener('click', async () => {
+        const user = getAuthState().user;
+        if (!user) return;
+        hideButton.disabled = true;
+        const { error: hideError } = await supabase
+          .from('profiles')
+          .update({ ranking_visible: false })
+          .eq('id', user.id);
+        if (hideError) {
+          console.error('No se pudo ocultar el nombre:', hideError);
+          setStatus(status, 'No se pudo ocultar tu nombre. Inténtalo de nuevo.', 'error');
+          hideButton.disabled = false;
+          return;
+        }
+        await refreshAuthState();
+        await loadRanking();
+      });
+      nameWrap.appendChild(hideButton);
+    }
+
+    nameCell.appendChild(nameWrap);
+    tr.appendChild(nameCell);
+
+    const scoreCell = document.createElement('td');
+    scoreCell.textContent = `${row.score} / ${count}`;
+    scoreCell.className = 'tabular-nums';
+    tr.appendChild(scoreCell);
+
+    const timeCell = document.createElement('td');
+    timeCell.textContent = formatTime(row.total_time_ms);
+    tr.appendChild(timeCell);
+
+    const dateCell = document.createElement('td');
+    dateCell.textContent = formatDate(row.completed_at);
+    tr.appendChild(dateCell);
+
     body.appendChild(tr);
   });
 

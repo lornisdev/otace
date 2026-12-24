@@ -122,11 +122,10 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
   - Hecho: botón Mostrar/Ocultar en acceso, registro, recuperación y alta de usuarios del panel.
 - [x] **A-03** Historial de participantes de la trivia.
   - Hecho: pestaña «Historial» en Admin con todos los intentos y sección «Historial de trivia» en Mi cuenta con los últimos 10.
-  - Diagnóstico: la base registra intentos (7 intentos: 2 completados y 5 abandonados; 2 perfiles), pero no existe una pantalla de historial en Admin ni en Mi cuenta. Ambos perfiles tienen `ranking_visible=false`, por eso el ranking se ve vacío.
+  - Diagnóstico inicial: la base registraba intentos pero no había pantalla de historial; ambos perfiles tenían `ranking_visible=false`. El historial ya está en Admin y Mi cuenta; la visibilidad por defecto y el control para ocultarse se gestionan en A-09.
   - Decidir si se agrega en Admin, en Mi cuenta o en ambos.
-- [ ] **A-04** Ranking con top 10 de todos los tiempos, del año y del mes.
-  - Código y selector de periodo listos; el ranking de todos los tiempos conserva el respaldo anterior.
-  - Pendiente: aplicar `supabase/migrations/20261223000000_trivia_leaderboard_period.sql` en Supabase.
+- [x] **A-04** Ranking con top 10 de todos los tiempos, del año y del mes.
+  - Hecho: migración aplicada y función `get_trivia_leaderboard_period` confirmada en Supabase; selector de periodo en la interfaz.
 - [x] **A-05** Botón rápido para solicitar información después de seleccionar cursos.
   - Hecho: barra fija con el contador y botón «Solicitar información» al seleccionar cursos.
 - [x] **A-06** Popup de beneficios al registrarse, con opción de no volver a mostrarlo.
@@ -135,9 +134,12 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
   - Hecho: Trivia visible en la navegación principal de inicio, catálogo, privacidad, preguntas frecuentes, nosotros, trivia y admin.
 - [x] **A-08** Inicio orientado a la venta y «Quiénes somos» en una página aparte.
   - Hecho: `#quienes-somos` y `#filosofia` movidos a `/nosotros.html`; el inicio queda con hero, enfoque, catálogo, contacto y comunidad. Navegación actualizada a «Nosotros».
+- [ ] **A-09** Mostrar los nombres en el ranking por defecto y permitir ocultarlos desde la propia fila.
+  - Código listo: visibilidad por defecto, botón «Ocultar mi nombre» solo en la fila del dueño y textos actualizados.
+  - Pendiente: aplicar `supabase/migrations/20261224000000_ranking_visible_default.sql` en Supabase.
 
 ## Recomendación de orden
 
-1. Aplicar la migración de A-04.
+1. Aplicar la migración de A-09.
 2. O-05, T-03, S-02, P-01, S-03, S-04 y O-02.
 3. C-01C, C-02, N-03 y N-07.

@@ -1377,3 +1377,23 @@ a.program-title:hover, a.program-title:focus-visible { text-decoration: underlin
 
 /* A-08: contraste del enlace actual en la navegación del catálogo en modo oscuro */
 .dark .catalog-nav a[aria-current="page"] { color: #ff9a9a; }
+
+/* A-09: ocultar el nombre propio desde el ranking */
+.ranking-name-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.ranking-hide-name {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #5b5f79;
+  font-family: "Inter Variable", sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ranking-hide-name:hover { color: #161a30; }
+.ranking-hide-name:focus-visible { outline: 2px solid #3c3b6e; outline-offset: 2px; }
+.ranking-hide-name:disabled { opacity: 0.6; cursor: default; }
+.dark .ranking-hide-name { color: #b8c0cc; }
+.dark .ranking-hide-name:hover { color: #f3f4f6; }
+.dark .ranking-hide-name:focus-visible { outline-color: #e8ecf2; }
