@@ -58,9 +58,10 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
   - Hecho: «Ver catálogo» y el enlace «Catálogo» del footer abren nueva pestaña en escritorio y mantienen la misma pestaña en móvil.
 - [x] **C-01B** Que cada curso tenga un enlace al catálogo con su ancla (`#formacion-01`, `#charla-01`, `#formacion-ia`) y se abra en pestaña nueva en escritorio.
   - Hecho: 29 títulos del inicio enlazados a su ficha; el catálogo abre el detalle al llegar por ancla; nueva pestaña solo en escritorio.
-- [ ] **C-01C** Crear una página independiente por curso.
-  - Propuesta: páginas estáticas por curso para SEO + ficha en modal dentro de la app, con URL real y contenido idéntico (sin cloaking).
-- [ ] **C-02** Decidir si las fichas HTML deben incluir también los subpuntos de cada tema que hoy están en el PDF.
+- [x] **C-01C** Crear una página independiente por curso.
+  - Hecho: el build genera 29 páginas estáticas en `/cursos/<id>.html` con título, descripción, canonical, JSON-LD de `Course` y sitemap. La ficha dentro de la app sigue siendo el acordeón del catálogo; debajo de «Ver ficha» se añadió «Ver página del curso», que abre la página estática en otra pestaña. El contenido de la página y de la ficha es el mismo.
+- [x] **C-02** Incluir en las fichas HTML los subpuntos de cada tema que están en el PDF.
+  - Hecho: los 18 programas de formación incorporan los subtemas del PDF; el programa 12 se separó en sus 5 temas reales. El programa de IA ya tenía sus bloques detallados.
 - [x] **C-03** Revisar en escritorio y móvil el comportamiento de la nueva pestaña.
   - Verificado: escritorio abre pestaña nueva y conserva la original; móvil navega en la misma pestaña.
 
@@ -114,8 +115,8 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 - [x] Trivia: migraciones ejecutadas por el propietario y backend verificado.
 - [x] Trivia: acceso con email como método principal; Google opcional posterior.
-- [x] Cursos: C-01A y C-01B hechos. ¿Quieres C-01C?
-- [ ] ¿Incluimos los subpuntos completos de cada ficha en HTML?
+- [x] Cursos: C-01A, C-01B, C-01C y C-02 hechos.
+- [x] No eliminar las cuentas adicionales de prueba; `lornis.dev@gmail.com` y `lornisdev@gmail.com` se consideran la misma persona de Google. No aplicar la transferencia de T-05.
 - [ ] ¿Aprobamos la Política de Privacidad y los datos legales?
 - [ ] ¿Vercel Hobby o Vercel Pro/otro hosting?
 
@@ -147,12 +148,20 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 - [x] **A-11** Mostrar un ojo en cada fila del ranking y avisar cuando la cuenta actual no tiene intentos.
   - Hecho: ojo visible en todas las filas; solo se activa en la fila de la cuenta conectada. Las demás quedan bloqueadas por privacidad.
   - Hecho: aviso con el correo de la cuenta actual cuando no hay un intento suyo en el filtro.
-- [ ] **T-05** Unificar las cuentas duplicadas de Lornis en la cuenta de Google `lornis.dev@gmail.com`.
-  - Hecho: `lornis.dev@gmail.com` es superadmin; `lhervi@gmail.com` y `lornishervilla@gmail.com` eliminadas; `lornisdev@gmail.com` conserva sus 2 intentos y quedó oculta.
-  - Pendiente: aplicar `supabase/migrations/20261227000000_unify_lornis_accounts.sql` para transferir los intentos; después eliminar `lornisdev@gmail.com`.
+- [x] **A-12** Paginar el ranking desde 10 participantes, con wizard de 10/25/50.
+  - Hecho: la consulta carga hasta 100 participantes; el wizard aparece al superar 10 y permite elegir 10, 25 o 50 por página; se añaden Anterior/Siguiente, resumen de rango y persistencia de la preferencia.
+  - Probado con 13 participantes simulados: wizard inicial, 25 por página, 10 por página y página 2.
+- [x] **N-09** Mover «Ver catálogo» y «Descargar PDF» debajo de «Inteligencia artificial para profesionales» y antes de «Solicitar información».
+  - Hecho y verificado en escritorio y móvil; el orden es IA → botones → Solicitar información.
+- [x] **N-10** Añadir «Ver página del curso» debajo de «Ver ficha» y abrirla en otra pestaña.
+  - Hecho: 29 enlaces con destino `_blank`; cada uno abre su página estática.
+- [x] **T-05** (cerrado por indicación del propietario) No eliminar cuentas adicionales.
+  - Decisión: `lornis.dev@gmail.com` y `lornisdev@gmail.com` se usan para pruebas y se consideran la misma persona de Google, aunque Supabase las trate como usuarios distintos. `lornis.dev` es superadmin y `lornisdev` conserva sus 2 intentos.
+  - Aviso: `lhervi@gmail.com` y `lornishervilla@gmail.com` se eliminaron antes de esta indicación; no hay datos de intentos perdidos y se pueden recrear iniciando sesión con Google. No se elimina ninguna cuenta más.
+  - La migración de transferencia `20261227000000_unify_lornis_accounts.sql` se retiró del repositorio para no aplicarla por error.
 
 ## Recomendación de orden
 
-1. Aplicar la transferencia de T-05 y eliminar la cuenta antigua.
-2. C-01C (la última pieza grande de código) y C-02.
-3. O-05, T-03, S-02, S-04 y O-02.
+1. Revisar C-01C/C-02 y las cuentas de prueba; no eliminar ninguna.
+2. O-05, T-03, S-02, S-04 y O-02.
+3. Testimonios reales y revisión legal (P-01) cuando corresponda.

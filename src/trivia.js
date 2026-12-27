@@ -7,6 +7,10 @@ const section = document.getElementById('trivia');
 let topics = [];
 let settingsSeconds = 10;
 let loaded = false;
+let rankingRows = [];
+let rankingPage = 1;
+let rankingPageSize = 10;
+let rankingQuestionCount = 6;
 let state = {
   active: false,
   attemptId: null,
@@ -137,7 +141,7 @@ function renderShell() {
       <div class="platform-card flex flex-col gap-gutter-md" id="trivia-ranking-card">
         <div class="flex flex-col gap-gutter-xs">
           <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Ranking</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Top 10 por periodo. Mejor intento por participante; si hay empate en aciertos, gana el menor tiempo total. Cada fila tiene un ojo; solo el dueño de esa cuenta puede decidir si aparece con su nombre o como Anónimo.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Lista por periodo. Mejor intento por participante; si hay empate en aciertos, gana el menor tiempo total. Cada fila tiene un ojo; solo el dueño de esa cuenta puede decidir si aparece con su nombre o como Anónimo.</p>
         </div>
         <div class="flex flex-wrap items-end gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs min-w-[180px] flex-1">
@@ -168,9 +172,41 @@ function renderShell() {
             <tbody id="ranking-body"></tbody>
           </table>
         </div>
+        <div class="ranking-pagination" id="ranking-pagination" hidden>
+          <p class="ranking-pagination-summary" id="ranking-pagination-summary"></p>
+          <div class="ranking-pagination-controls">
+            <button class="inline-flex items-center justify-center min-h-[40px] px-4 rounded-md border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-md" id="ranking-wizard-open" type="button">Elegir paginación</button>
+            <button class="ranking-page-button" id="ranking-page-prev" type="button">Anterior</button>
+            <span class="ranking-page-info" id="ranking-page-info"></span>
+            <button class="ranking-page-button" id="ranking-page-next" type="button">Siguiente</button>
+          </div>
+        </div>
         <p class="form-status" data-state="info" id="ranking-status" role="status"></p>
         <p class="form-status" data-state="info" id="ranking-self-note" role="status" hidden></p>
       </div>
+      <dialog class="auth-dialog" id="ranking-pagination-wizard">
+        <div class="auth-dialog-panel platform-card">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Paginar participantes</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">Elige cuántos participantes quieres ver por página. Podrás cambiar la página con Anterior y Siguiente.</p>
+            </div>
+            <button class="auth-dialog-close" id="ranking-wizard-close" type="button" aria-label="Cerrar paginación">×</button>
+          </div>
+          <div class="mt-gutter-md">
+            <label class="form-label" for="ranking-wizard-size">Participantes por página</label>
+            <select class="form-control" id="ranking-wizard-size">
+              <option value="10">10 por página</option>
+              <option value="25">25 por página</option>
+              <option value="50">50 por página</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm mt-gutter-lg">
+            <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg" id="ranking-wizard-apply" type="button">Aplicar</button>
+            <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg" id="ranking-wizard-cancel" type="button">Cancelar</button>
+          </div>
+        </div>
+      </dialog>
     </div>
   `;
 }
@@ -433,7 +469,136 @@ function showResult(result) {
   loadRanking();
 }
 
-async function loadRanking() {
+function getStoredRankingPageSize() {
+  const stored = Number(localStorage.getItem('otace_ranking_page_size'));
+  return [10, 25, 50].includes(stored) ? stored : null;
+}
+
+function openRankingWizard() {
+  const dialog = document.getElementById('ranking-pagination-wizard');
+  const select = document.getElementById('ranking-wizard-size');
+  if (!dialog || !select) return;
+  select.value = String(rankingPageSize);
+  if (dialog.open) return;
+  if (typeof dialog.showModal === 'function') dialog.showModal();
+  else dialog.setAttribute('open', '');
+}
+
+function appendRankingRow(row, body, status) {
+  const tr = document.createElement('tr');
+
+  const placeCell = document.createElement('td');
+  placeCell.textContent = String(row.place);
+  placeCell.className = 'tabular-nums';
+  tr.appendChild(placeCell);
+
+  const nameCell = document.createElement('td');
+  const nameWrap = document.createElement('div');
+  nameWrap.className = 'ranking-name-cell';
+
+  const name = document.createElement('span');
+  name.textContent = row.display_name || 'Participante';
+  nameWrap.appendChild(name);
+
+  const isOwner = row.is_current_user === true;
+  const currentlyVisible = isOwner
+    ? getAuthState().profile?.ranking_visible !== false
+    : row.display_name !== 'Anónimo';
+  const visibilityButton = document.createElement('button');
+  visibilityButton.type = 'button';
+  visibilityButton.className = 'ranking-visibility-toggle';
+  visibilityButton.disabled = !isOwner;
+  visibilityButton.title = isOwner
+    ? currentlyVisible ? 'Ocultar' : 'Mostrar'
+    : 'Solo el dueño de esta cuenta puede cambiar su nombre';
+  visibilityButton.setAttribute(
+    'aria-label',
+    isOwner
+      ? currentlyVisible ? 'Ocultar mi nombre' : 'Mostrar mi nombre'
+      : 'Solo el dueño de esta cuenta puede cambiar su nombre'
+  );
+  visibilityButton.innerHTML = currentlyVisible
+    ? '<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>'
+    : '<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="m3 3 18 18"></path><path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3.2 4.1"></path><path d="M6.6 6.7C3.8 8.5 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.2"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>';
+  if (isOwner) {
+    visibilityButton.addEventListener('click', async () => {
+      const user = getAuthState().user;
+      if (!user) return;
+      const current = getAuthState().profile?.ranking_visible !== false;
+      visibilityButton.disabled = true;
+      const { error: visibilityError } = await supabase
+        .from('profiles')
+        .update({ ranking_visible: !current })
+        .eq('id', user.id);
+      if (visibilityError) {
+        console.error('No se pudo cambiar la visibilidad del nombre:', visibilityError);
+        setStatus(status, 'No se pudo cambiar tu nombre. Inténtalo de nuevo.', 'error');
+        visibilityButton.disabled = false;
+        return;
+      }
+      await refreshAuthState();
+      await loadRanking();
+    });
+  }
+  nameWrap.appendChild(visibilityButton);
+
+  nameCell.appendChild(nameWrap);
+  tr.appendChild(nameCell);
+
+  const scoreCell = document.createElement('td');
+  scoreCell.textContent = `${row.score} / ${rankingQuestionCount}`;
+  scoreCell.className = 'tabular-nums';
+  tr.appendChild(scoreCell);
+
+  const timeCell = document.createElement('td');
+  timeCell.textContent = formatTime(row.total_time_ms);
+  tr.appendChild(timeCell);
+
+  const dateCell = document.createElement('td');
+  dateCell.textContent = formatDate(row.completed_at);
+  tr.appendChild(dateCell);
+
+  body.appendChild(tr);
+}
+
+function renderRankingPage() {
+  const body = document.getElementById('ranking-body');
+  const bar = document.getElementById('ranking-pagination');
+  const summary = document.getElementById('ranking-pagination-summary');
+  const info = document.getElementById('ranking-page-info');
+  const prev = document.getElementById('ranking-page-prev');
+  const next = document.getElementById('ranking-page-next');
+  const status = document.getElementById('ranking-status');
+  if (!body) return;
+
+  const total = rankingRows.length;
+  if (!total) {
+    body.innerHTML = '';
+    if (bar) bar.hidden = true;
+    return;
+  }
+
+  const pages = Math.max(1, Math.ceil(total / rankingPageSize));
+  rankingPage = Math.min(Math.max(1, rankingPage), pages);
+  const start = (rankingPage - 1) * rankingPageSize;
+  const end = Math.min(start + rankingPageSize, total);
+
+  body.innerHTML = '';
+  rankingRows.slice(start, end).forEach((row) => appendRankingRow(row, body, status));
+
+  if (bar) {
+    const showPagination = total > 10;
+    bar.hidden = !showPagination;
+    if (showPagination) {
+      if (summary) summary.textContent = `Mostrando ${start + 1}–${end} de ${total} participantes · ${rankingPageSize} por página`;
+      if (info) info.textContent = `Página ${rankingPage} de ${pages}`;
+      if (prev) prev.disabled = rankingPage <= 1;
+      if (next) next.disabled = rankingPage >= pages;
+    }
+  }
+}
+
+async function loadRanking({ resetPage = false } = {}) {
   const topicSelect = document.getElementById('ranking-topic');
   const countSelect = document.getElementById('ranking-count');
   const periodSelect = document.getElementById('ranking-period');
@@ -455,7 +620,7 @@ async function loadRanking() {
     p_topic: topic,
     p_question_count: count,
     p_period: period,
-    p_limit: 10,
+    p_limit: 100,
   });
 
   if (periodResult.error && /could not find the function|PGRST202/i.test(`${periodResult.error.code || ''} ${periodResult.error.message || ''}`)) {
@@ -463,12 +628,13 @@ async function loadRanking() {
       const fallback = await supabase.rpc('get_trivia_leaderboard', {
         p_topic: topic,
         p_question_count: count,
-        p_limit: 10,
+        p_limit: 100,
       });
       data = fallback.data;
       error = fallback.error;
     } else {
       body.innerHTML = '';
+      if (document.getElementById('ranking-pagination')) document.getElementById('ranking-pagination').hidden = true;
       setStatus(status, 'El ranking por año y mes estará disponible cuando se aplique la migración del periodo.', 'info');
       return;
     }
@@ -480,18 +646,27 @@ async function loadRanking() {
   if (error) {
     console.error('No se pudo cargar el ranking:', error);
     body.innerHTML = '';
+    rankingRows = [];
+    if (document.getElementById('ranking-pagination')) document.getElementById('ranking-pagination').hidden = true;
     setStatus(status, 'No se pudo cargar el ranking.', 'error');
     return;
   }
 
-  body.innerHTML = '';
-  if (!data || data.length === 0) {
+  const storedPageSize = getStoredRankingPageSize();
+  if (storedPageSize) rankingPageSize = storedPageSize;
+  if (resetPage) rankingPage = 1;
+  rankingRows = data || [];
+  rankingQuestionCount = count;
+
+  if (!rankingRows.length) {
+    body.innerHTML = '';
+    if (document.getElementById('ranking-pagination')) document.getElementById('ranking-pagination').hidden = true;
     setStatus(status, 'Todavía no hay participantes visibles en este ranking. Puedes ser el primero.');
     return;
   }
 
   const selfNote = document.getElementById('ranking-self-note');
-  const hasSelf = data.some((row) => row.is_current_user === true);
+  const hasSelf = rankingRows.some((row) => row.is_current_user === true);
   if (selfNote) {
     if (!hasSelf) {
       const account = getAuthState().profile?.email || getAuthState().user?.email || 'actual';
@@ -503,84 +678,10 @@ async function loadRanking() {
     }
   }
 
-  data.forEach((row) => {
-    const tr = document.createElement('tr');
-
-    const placeCell = document.createElement('td');
-    placeCell.textContent = String(row.place);
-    placeCell.className = 'tabular-nums';
-    tr.appendChild(placeCell);
-
-    const nameCell = document.createElement('td');
-    const nameWrap = document.createElement('div');
-    nameWrap.className = 'ranking-name-cell';
-
-    const name = document.createElement('span');
-    name.textContent = row.display_name || 'Participante';
-    nameWrap.appendChild(name);
-
-    const isOwner = row.is_current_user === true;
-    const currentlyVisible = isOwner
-      ? getAuthState().profile?.ranking_visible !== false
-      : row.display_name !== 'Anónimo';
-    const visibilityButton = document.createElement('button');
-    visibilityButton.type = 'button';
-    visibilityButton.className = 'ranking-visibility-toggle';
-    visibilityButton.disabled = !isOwner;
-    visibilityButton.title = isOwner
-      ? currentlyVisible ? 'Ocultar' : 'Mostrar'
-      : 'Solo el dueño de esta cuenta puede cambiar su nombre';
-    visibilityButton.setAttribute(
-      'aria-label',
-      isOwner
-        ? currentlyVisible ? 'Ocultar mi nombre' : 'Mostrar mi nombre'
-        : 'Solo el dueño de esta cuenta puede cambiar su nombre'
-    );
-    visibilityButton.innerHTML = currentlyVisible
-      ? '<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>'
-      : '<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="m3 3 18 18"></path><path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3.2 4.1"></path><path d="M6.6 6.7C3.8 8.5 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.2"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>';
-    if (isOwner) {
-      visibilityButton.addEventListener('click', async () => {
-        const user = getAuthState().user;
-        if (!user) return;
-        const current = getAuthState().profile?.ranking_visible !== false;
-        visibilityButton.disabled = true;
-        const { error: visibilityError } = await supabase
-          .from('profiles')
-          .update({ ranking_visible: !current })
-          .eq('id', user.id);
-        if (visibilityError) {
-          console.error('No se pudo cambiar la visibilidad del nombre:', visibilityError);
-          setStatus(status, 'No se pudo cambiar tu nombre. Inténtalo de nuevo.', 'error');
-          visibilityButton.disabled = false;
-          return;
-        }
-        await refreshAuthState();
-        await loadRanking();
-      });
-    }
-    nameWrap.appendChild(visibilityButton);
-
-    nameCell.appendChild(nameWrap);
-    tr.appendChild(nameCell);
-
-    const scoreCell = document.createElement('td');
-    scoreCell.textContent = `${row.score} / ${count}`;
-    scoreCell.className = 'tabular-nums';
-    tr.appendChild(scoreCell);
-
-    const timeCell = document.createElement('td');
-    timeCell.textContent = formatTime(row.total_time_ms);
-    tr.appendChild(timeCell);
-
-    const dateCell = document.createElement('td');
-    dateCell.textContent = formatDate(row.completed_at);
-    tr.appendChild(dateCell);
-
-    body.appendChild(tr);
-  });
-
+  renderRankingPage();
   setStatus(status, '');
+
+  if (rankingRows.length > 10 && !storedPageSize) openRankingWizard();
 }
 
 async function startTrivia() {
@@ -642,10 +743,40 @@ function bindEvents() {
     startTrivia();
   });
 
-  refresh?.addEventListener('click', loadRanking);
-  rankingTopic?.addEventListener('change', loadRanking);
-  rankingCount?.addEventListener('change', loadRanking);
-  document.getElementById('ranking-period')?.addEventListener('change', loadRanking);
+  refresh?.addEventListener('click', () => loadRanking({ resetPage: true }));
+  rankingTopic?.addEventListener('change', () => loadRanking({ resetPage: true }));
+  rankingCount?.addEventListener('change', () => loadRanking({ resetPage: true }));
+  document.getElementById('ranking-period')?.addEventListener('change', () => loadRanking({ resetPage: true }));
+
+  document.getElementById('ranking-wizard-open')?.addEventListener('click', openRankingWizard);
+  document.getElementById('ranking-wizard-close')?.addEventListener('click', () => document.getElementById('ranking-pagination-wizard')?.close());
+  document.getElementById('ranking-wizard-cancel')?.addEventListener('click', () => document.getElementById('ranking-pagination-wizard')?.close());
+  document.getElementById('ranking-wizard-apply')?.addEventListener('click', () => {
+    const select = document.getElementById('ranking-wizard-size');
+    const size = Number(select?.value);
+    if (![10, 25, 50].includes(size)) return;
+    rankingPageSize = size;
+    rankingPage = 1;
+    localStorage.setItem('otace_ranking_page_size', String(size));
+    document.getElementById('ranking-pagination-wizard')?.close();
+    renderRankingPage();
+  });
+  document.getElementById('ranking-pagination-wizard')?.addEventListener('close', () => {
+    if (!localStorage.getItem('otace_ranking_page_size')) {
+      rankingPageSize = 10;
+      rankingPage = 1;
+      localStorage.setItem('otace_ranking_page_size', '10');
+      if (rankingRows.length) renderRankingPage();
+    }
+  });
+  document.getElementById('ranking-page-prev')?.addEventListener('click', () => {
+    rankingPage -= 1;
+    renderRankingPage();
+  });
+  document.getElementById('ranking-page-next')?.addEventListener('click', () => {
+    rankingPage += 1;
+    renderRankingPage();
+  });
 
   playAgain?.addEventListener('click', () => {
     resetToStart();
