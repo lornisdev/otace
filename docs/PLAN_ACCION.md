@@ -175,9 +175,10 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 - [x] **J-05** Ideas del juego para mejorar la trivia.
   - Hecho: respuestas con teclado 1–4, récord personal por tema y cantidad, y «Compartir resultado» con Web Share o portapapeles.
   - No se incorporaron aún la retroalimentación inmediata ni el modo práctica; requieren cambiar el flujo del backend y, en el caso de la retroalimentación, añadir explicaciones al banco de preguntas.
-- [ ] **J-06** Conectar el ranking público del juego con Supabase.
-  - Código listo: tabla `arcade_scores`, RPC `get_arcade_leaderboard`, envío al terminar la misión y ranking en el hub.
-  - Pendiente: aplicar `supabase/migrations/20261227020000_arcade_scores.sql` en Supabase. Hasta entonces el juego conserva su récord local y el hub muestra un aviso.
+- [x] **J-06** Conectar el ranking público del juego con Supabase.
+  - Hecho: migración aplicada por el propietario; verificadas la tabla `arcade_scores`, RLS y la función `get_arcade_leaderboard`. El RPC responde correctamente con la clave anónima.
+  - Hecho: envío del puntaje al terminar el modo desafío, ranking en el hub y estado de sesión. El modo práctica no entra al ranking.
+  - Sin puntajes aún; el juego conserva también su récord local.
 - [ ] **J-07** Evaluar para la trivia la retroalimentación inmediata, el modo práctica y las insignias del juego.
   - Requiere cambiar el flujo del backend y añadir explicaciones al banco de preguntas; se dejó fuera de esta iteración.
 
