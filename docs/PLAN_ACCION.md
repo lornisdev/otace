@@ -95,6 +95,8 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 - [x] **N-06** Añadir la Política de Privacidad al registro de cuentas.
 - [x] **N-07** Evaluar testimoniales y ampliar bios; falta contenido real.
   - Hecho: sección de testimonios de ejemplo en el inicio, con asterisco y aviso visible. Contenido editable en `src/testimonials.js`; las bios ampliadas siguen pendientes de contenido real.
+- [x] **N-08** Capa de humanidad y calidez visual.
+  - Hecho: retratos más cercanos y panel cálido, cita editorial con Newsreader, presentación menos repetida, microcopy del formulario más conversacional, movimiento sutil en retratos y aviso honesto en los testimonios.
 
 ## 6. Otros pendientes
 

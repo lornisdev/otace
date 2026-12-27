@@ -130,19 +130,13 @@ details.otace-details[open] > div > ul > li {
 
 /* ---------- Team profile panels ---------- */
 .team-portrait-panel {
-  background-color: #eff1f8;
-  background-image:
-    radial-gradient(circle at 50% 36%, rgba(60, 59, 110, 0.12), transparent 54%),
-    repeating-linear-gradient(0deg, transparent 0 23px, rgba(60, 59, 110, 0.035) 23px 24px),
-    repeating-linear-gradient(90deg, transparent 0 23px, rgba(60, 59, 110, 0.035) 23px 24px);
+  background-color: #f4f1ee;
+  background-image: radial-gradient(circle at 50% 38%, #fffaf6, #f0ebe6 70%);
 }
 
 .dark .team-portrait-panel {
-  background-color: #171f3d;
-  background-image:
-    radial-gradient(circle at 50% 36%, rgba(232, 236, 242, 0.09), transparent 54%),
-    repeating-linear-gradient(0deg, transparent 0 23px, rgba(232, 236, 242, 0.035) 23px 24px),
-    repeating-linear-gradient(90deg, transparent 0 23px, rgba(232, 236, 242, 0.035) 23px 24px);
+  background-color: #1b2238;
+  background-image: radial-gradient(circle at 50% 38%, #26304f, #161d31 72%);
 }
 
 /* ---------- Program lists inside accordions ---------- */
@@ -1450,3 +1444,33 @@ a.program-title:hover, a.program-title:focus-visible { text-decoration: underlin
 .dark .testimonial-name sup { color: #ff9a9a; }
 .testimonial-role { font-family: "Inter Variable", sans-serif; font-size: 0.78rem; color: #5b5f79; }
 .dark .testimonial-role { color: #b8c0cc; }
+
+
+/* N-08: cita editorial en la sección de filosofía */
+.editorial-quote {
+  margin: 0.4rem 0 0;
+  padding: 1.35rem 1.5rem;
+  border-left: 3px solid #b22234;
+  border-radius: 0 0.8rem 0.8rem 0;
+  background: #faf7f5;
+  color: #20233b;
+  box-shadow: 0 12px 34px rgb(0 0 0 / 0.16);
+}
+.editorial-quote blockquote {
+  margin: 0;
+  font-family: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+  font-style: italic;
+  font-weight: 450;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.editorial-quote figcaption {
+  margin-top: 0.9rem;
+  color: #8b1d2c;
+  font-family: "Manrope Variable", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
