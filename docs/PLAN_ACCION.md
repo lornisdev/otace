@@ -187,3 +187,10 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 1. C-01C retirado; C-02 terminado. Recursos para miembros y Caza-Mitos integrados. Revisar las cuentas de prueba; no eliminar ninguna.
 2. Aplicar la migración de J-06; evaluar J-07. Después O-05, T-03, S-02, S-04 y O-02.
 3. Testimonios reales y revisión legal (P-01) cuando corresponda.
+- [x] **J-08** Rediseñar la interfaz de Caza-Mitos para hacerla menos densa y más legible.
+  - Hecho: pestañas Jugar / Bitácora / Récords / Guía; la retroalimentación sigue en el panel lateral. El engranaje de configuración pausa la partida y agrupa tema, sonido y velocidad.
+  - Hecho: botón de tema claro/oscuro, texto de los retos a 18 px con tarjetas más anchas y velocidad de caída reducida por defecto al 55 %.
+  - Hecho: al cambiar de pestaña o abrir configuración durante una misión, la partida se pausa para no perderla.
+- [ ] **J-09** Activar el control de velocidad por superadmin.
+  - Hecho: RPC `get_arcade_config` y `set_arcade_fall_speed`, con comprobación de superadmin.
+  - Pendiente: aplicar `supabase/migrations/20261227030000_arcade_config.sql`; mientras tanto la velocidad por defecto sigue siendo 0.55 y el control solo aparece cuando el RPC está disponible.
