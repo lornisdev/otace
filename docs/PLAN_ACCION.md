@@ -203,5 +203,6 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 - [x] **J-12** Mostrar ambos rankings y la invitación en Recursos.
   - Hecho: el hub muestra el ranking de la Trivia (con tema y cantidad de preguntas) y el de Caza-Mitos.
   - Hecho: si el miembro no tiene intentos ni puntajes, aparece un popup de bienvenida con X y botones para elegir trivia o Caza-Mitos.
-- [ ] **J-13** Activar la detección de participación en Caza-Mitos.
-  - Pendiente: aplicar `supabase/migrations/20261227040000_arcade_select_own.sql` para que el miembro pueda leer sus propios puntajes. Hasta entonces la invitación no puede comprobar si ya jugó Caza-Mitos.
+- [x] **J-13** Activar la detección de participación en Caza-Mitos.
+  - Hecho: migración aplicada; políticas `arcade_scores_insert_own` y `arcade_scores_select_own` verificadas.
+  - Verificado en producción: `lornis.dev` (sin actividades) recibe la invitación; `lornisdev` (con 2 intentos de trivia) no la recibe. Ambos rankings cargan.
