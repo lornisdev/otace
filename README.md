@@ -113,6 +113,7 @@ El resultado queda en `dist/` y está listo para publicarse en Vercel con:
 - Autenticación con **Supabase Auth**: Google y email/contraseña con confirmación.
 - Roles: `user` por defecto, `admin` para `enriquerivero1974@gmail.com` y `super_admin` para `lornisdev@gmail.com` y `lhervi@yahoo.com`.
 - El rol se asigna automáticamente por correo desde el trigger `handle_new_user`; no existe un selector de rol para iniciar sesión.
+- Testimonios de ejemplo en el inicio, editables en `src/testimonials.js`; los placeholders muestran asterisco y aviso.
 - Perfil: nombre visible y visibilidad en el ranking. La visibilidad está activada por defecto; el usuario puede ocultar su nombre y aparecer como Anónimo desde el ranking o desde Mi cuenta.
 - Yahoo OAuth queda para una fase posterior; la cuenta de respaldo puede usar email/contraseña.
 

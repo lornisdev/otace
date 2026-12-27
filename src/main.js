@@ -1,5 +1,6 @@
 import { inject } from '@vercel/analytics';
 import { initContactForm } from './contact-form.js';
+import { initTestimonials } from './testimonials.js';
 import { initCompass } from './compass.js';
 import { initChameleon } from './chameleon.js';
 import { initAuthUI } from './auth.js';
@@ -15,6 +16,7 @@ if (document.getElementById('admin')) {
   import('./admin.js').then(({ initAdmin }) => initAdmin());
 }
 initContactForm();
+initTestimonials();
 initCompass();
 initChameleon();
 

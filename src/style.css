@@ -1,5 +1,6 @@
 @import "@fontsource-variable/manrope/index.css";
 @import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/newsreader/index.css";
 
 @tailwind base;
 @tailwind components;
@@ -1400,3 +1401,52 @@ a.program-title:hover, a.program-title:focus-visible { text-decoration: underlin
 .dark .ranking-visibility-toggle { color: #b8c0cc; }
 .dark .ranking-visibility-toggle:hover { color: #f3f4f6; background: #202a4e; }
 .dark .ranking-visibility-toggle:focus-visible { outline-color: #e8ecf2; }
+
+
+/* N-07: testimonios con un toque editorial y humano */
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.6rem;
+  border: 1px solid #e0e3ee;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgb(11 16 33 / 0.05);
+}
+.dark .testimonial-card { border-color: #2d3550; background: #141b32; box-shadow: 0 8px 28px rgb(0 0 0 / 0.18); }
+.testimonial-quote {
+  margin: 0;
+  font-family: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  font-size: 1.18rem;
+  font-style: italic;
+  font-weight: 420;
+  line-height: 1.55;
+  color: #20233b;
+  text-wrap: pretty;
+}
+.dark .testimonial-quote { color: #eef1f8; }
+.testimonial-author { display: flex; align-items: center; gap: 0.75rem; margin-top: auto; }
+.testimonial-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #ececff;
+  color: #3c3b6e;
+  font-family: "Manrope Variable", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.dark .testimonial-avatar { background: #202a4e; color: #dce4ff; }
+.testimonial-meta { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.testimonial-name { font-family: "Manrope Variable", sans-serif; font-size: 0.9rem; font-weight: 700; color: #161a30; }
+.dark .testimonial-name { color: #f3f4f6; }
+.testimonial-name sup { margin-left: 0.15rem; color: #b22234; font-weight: 600; }
+.dark .testimonial-name sup { color: #ff9a9a; }
+.testimonial-role { font-family: "Inter Variable", sans-serif; font-size: 0.78rem; color: #5b5f79; }
+.dark .testimonial-role { color: #b8c0cc; }

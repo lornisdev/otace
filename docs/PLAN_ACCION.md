@@ -59,7 +59,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 - [x] **C-01B** Que cada curso tenga un enlace al catálogo con su ancla (`#formacion-01`, `#charla-01`, `#formacion-ia`) y se abra en pestaña nueva en escritorio.
   - Hecho: 29 títulos del inicio enlazados a su ficha; el catálogo abre el detalle al llegar por ancla; nueva pestaña solo en escritorio.
 - [ ] **C-01C** Crear una página independiente por curso.
-  - Cambio mayor; útil si se busca más SEO y compartir fichas por URL propia.
+  - Propuesta: páginas estáticas por curso para SEO + ficha en modal dentro de la app, con URL real y contenido idéntico (sin cloaking).
 - [ ] **C-02** Decidir si las fichas HTML deben incluir también los subpuntos de cada tema que hoy están en el PDF.
 - [x] **C-03** Revisar en escritorio y móvil el comportamiento de la nueva pestaña.
   - Verificado: escritorio abre pestaña nueva y conserva la original; móvil navega en la misma pestaña.
@@ -67,6 +67,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 ## 4. Privacidad, seguridad y confianza
 
 - [x] **P-01** Crear la Política de Privacidad y enlazarla desde el footer y el formulario.
+  - La revisión legal externa queda diferida para la versión definitiva, según indicación del 27/12/2026.
   - Publicada en `/privacidad.html` y enlazada desde footer, formulario, registro y la propia página.
   - Datos: OTACE, C.A.; RIF J-31719336-9; domicilio fiscal de la factura (Barcelona, Estado Anzoátegui); fecha 22/12/2026.
   - Plazos: consultas 2 años; cuenta activa y 30 días de respaldo; trivia mientras la cuenta esté activa; registros 12 meses.
@@ -76,6 +77,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
   - Verificado en producción: login, cambio de tema, catálogo, trivia, PDF y Analytics (script 200) sin violaciones CSP.
 - [ ] **S-02** Cargar `RESEND_API_KEY` para notificaciones por correo.
 - [ ] **S-03** Verificar el plan de Vercel y el uso comercial.
+  - Diferido: el prototipo se evaluará antes de decidir plan/ hosting definitivo.
 - [ ] **S-04** Evaluar el dominio propio y su configuración SEO.
 
 ## 5. Contenido, accesibilidad y navegación
@@ -84,13 +86,15 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
   - Hecho: HUD traducido (DIR. SISTEMA, RUMBO, OBJETIVO, REF. CUADRÍCULA, ESTADO), EXCELENCIA y grupo HUD con `aria-hidden`; descripción accesible en español.
 - [x] **N-02** Añadir Trivia y Privacidad al footer.
   - Hecho: Trivia añadida a los pies de inicio, trivia, admin, catálogo y privacidad; Privacidad ya estaba.
-- [ ] **N-03** Revisar si la sección «Filosofía» debe llamarse «Modelo 360».
+- [x] **N-03** Revisar si la sección «Filosofía» debe llamarse «Modelo 360».
+  - Hecho: ahora se llama «Nuestra filosofía» y el subtítulo es «Excelencia 360»; se conservan ambos conceptos.
 - [x] **N-04** Revisar los signos + / − en los demás acordeones para lectores de pantalla.
   - Verificado: los iconos + / − están dentro de contenedores `aria-hidden`; los títulos y el estado del `details` siguen siendo anunciados.
 - [x] **N-05** Revisar el menú duplicado móvil/escritorio con aria-hidden.
   - Verificado: el menú móvil inactivo usa `hidden` y la navegación de escritorio está oculta en móvil; no se duplican enlaces accesibles.
 - [x] **N-06** Añadir la Política de Privacidad al registro de cuentas.
-- [ ] **N-07** Evaluar testimoniales y ampliar bios; falta contenido real.
+- [x] **N-07** Evaluar testimoniales y ampliar bios; falta contenido real.
+  - Hecho: sección de testimonios de ejemplo en el inicio, con asterisco y aviso visible. Contenido editable en `src/testimonials.js`; las bios ampliadas siguen pendientes de contenido real.
 
 ## 6. Otros pendientes
 
@@ -143,5 +147,5 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 ## Recomendación de orden
 
 1. Aplicar la migración de A-10.
-2. O-05, T-03, S-02, P-01, S-03, S-04 y O-02.
-3. C-01C, C-02, N-03 y N-07.
+2. O-05, T-03, S-02, S-04 y O-02.
+3. Definir e implementar C-01C con el enfoque estático + modal, y C-02.
