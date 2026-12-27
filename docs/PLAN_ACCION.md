@@ -194,3 +194,14 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 - [x] **J-09** Activar el control de velocidad por superadmin.
   - Hecho: migración aplicada por el propietario; verificados `get_arcade_config` y `set_arcade_fall_speed`.
   - Verificado: anónimo recibe `can_edit:false`; superadmin recibe `can_edit:true` y el control aparece en Configuración. La velocidad actual es 0.55×.
+
+- [x] **J-10** Caza-Mitos: seleccionar la tarjeta con clic o toque.
+  - Hecho: al pulsar o tocar una tarjeta, el cañón apunta a ella y la bala queda dirigida a esa tarjeta aunque haya solapamiento. Si se pulsa fuera de una tarjeta, se conserva el disparo por puntería.
+  - Probado: al hacer pointerdown sobre una tarjeta, la bala recibe esa tarjeta como objetivo.
+- [x] **J-11** Llevar el registro a Recursos.
+  - Hecho: el registro con correo redirige a `/recursos.html`; el enlace de confirmación y el acceso con Google también aterrizan en Recursos. El mensaje de bienvenida posterior se omite en Recursos para dejar paso a la invitación.
+- [x] **J-12** Mostrar ambos rankings y la invitación en Recursos.
+  - Hecho: el hub muestra el ranking de la Trivia (con tema y cantidad de preguntas) y el de Caza-Mitos.
+  - Hecho: si el miembro no tiene intentos ni puntajes, aparece un popup de bienvenida con X y botones para elegir trivia o Caza-Mitos.
+- [ ] **J-13** Activar la detección de participación en Caza-Mitos.
+  - Pendiente: aplicar `supabase/migrations/20261227040000_arcade_select_own.sql` para que el miembro pueda leer sus propios puntajes. Hasta entonces la invitación no puede comprobar si ya jugó Caza-Mitos.

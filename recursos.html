@@ -113,6 +113,35 @@
 <a class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./juego.html">Jugar Caza-Mitos</a>
 </article>
 </div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+<div class="platform-card flex flex-col gap-gutter-md" id="ranking-trivia">
+<div class="flex flex-col gap-gutter-xs">
+<p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent">Ranking</p>
+<h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Ranking de la Trivia</h2>
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Mejores resultados por tema y cantidad de preguntas. Si tu nombre está oculto en Mi cuenta, aparecerás como Anónimo.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+<div class="flex flex-col gap-gutter-xs">
+<label class="form-label" for="hub-trivia-topic">Tema</label>
+<select class="form-control" id="hub-trivia-topic"><option value="">Cargando…</option></select>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="form-label" for="hub-trivia-count">Preguntas</label>
+<select class="form-control" id="hub-trivia-count">
+<option value="6">6 preguntas</option>
+<option value="12">12 preguntas</option>
+<option value="20">20 preguntas</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="platform-table">
+<thead><tr><th>#</th><th>Participante</th><th>Aciertos</th><th>Tiempo</th></tr></thead>
+<tbody id="hub-trivia-body"></tbody>
+</table>
+</div>
+<p class="form-status" data-state="info" id="hub-trivia-status" role="status">Cargando ranking…</p>
+</div>
 <div class="platform-card flex flex-col gap-gutter-md" id="ranking-caza-mitos">
 <div class="flex flex-col gap-gutter-xs">
 <p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent">Ranking</p>
@@ -127,7 +156,7 @@
 </div>
 <p class="form-status" data-state="info" id="arcade-ranking-status" role="status">Cargando ranking…</p>
 </div>
-<div class="platform-card flex flex-col gap-gutter-sm">
+</div><div class="platform-card flex flex-col gap-gutter-sm">
 <p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent">Acceso</p>
 <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">La trivia y el ranking de Caza-Mitos te pedirán iniciar sesión para guardar tu historial y participar. Puedes jugar Caza-Mitos sin cuenta; para guardar tu puntaje, entra desde este diálogo. Si aún no tienes cuenta, puedes crearla aquí.</p>
 <div><button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-open="true" type="button">Entrar o crear cuenta</button></div>
@@ -174,6 +203,22 @@
 </div>
 </footer>
 </div>
+<dialog aria-labelledby="activities-welcome-title" class="auth-dialog" id="activities-welcome">
+<div class="auth-dialog-panel rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+<header class="flex items-start justify-between gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<p class="font-label text-label-md uppercase tracking-wide text-light-secondary dark:text-dark-secondary-accent">Actividades para miembros</p>
+<h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" id="activities-welcome-title">Bienvenido a las actividades lúdicas de OTACE</h2>
+</div>
+<button class="auth-dialog-close" id="activities-welcome-close" type="button" aria-label="Cerrar invitación">×</button>
+</header>
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Aquí refuerzas conceptos de manera divertida. Elige con qué quieres empezar:</p>
+<div class="flex flex-col sm:flex-row gap-gutter-sm">
+<a class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg" href="./trivia.html">Jugar trivia</a>
+<a class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg" href="./juego.html">Jugar Caza-Mitos</a>
+</div>
+</div>
+</dialog>
 <dialog aria-labelledby="auth-dialog-title" class="auth-dialog" id="auth-dialog">
 <div class="auth-dialog-panel rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
 <header class="flex items-start justify-between gap-gutter-md">

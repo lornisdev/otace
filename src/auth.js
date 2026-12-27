@@ -43,6 +43,14 @@ function siteUrl() {
   return `${window.location.origin}${window.location.pathname}`;
 }
 
+function resourcesUrl() {
+  return new URL('./recursos.html', window.location.href).href;
+}
+
+function isResourcesPage() {
+  return /\/recursos\.html$/i.test(window.location.pathname);
+}
+
 function fallbackProfile(user) {
   return {
     id: user.id,
@@ -321,6 +329,7 @@ function ensureWelcomeDialog() {
 
 function maybeShowWelcome() {
   if (!supabase || authState.loading || recoveryMode) return;
+  if (isResourcesPage()) return;
   const user = authState.user;
   if (!user) {
     welcomeShownFor = null;
@@ -513,7 +522,7 @@ function setupAuthDialog() {
       password,
       options: {
         data: { full_name: name },
-        emailRedirectTo: siteUrl(),
+        emailRedirectTo: resourcesUrl(),
       },
     });
 
@@ -525,6 +534,7 @@ function setupAuthDialog() {
     if (data.session) {
       registerForm.reset();
       closeAuthDialog();
+      window.location.assign(resourcesUrl());
       return;
     }
 
@@ -550,7 +560,7 @@ function setupAuthDialog() {
     setStatus(status, 'Abriendo Google…');
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: siteUrl() },
+      options: { redirectTo: resourcesUrl() },
     });
 
     if (error) {
