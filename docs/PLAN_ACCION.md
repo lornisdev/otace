@@ -161,8 +161,25 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
   - Aviso: `lhervi@gmail.com` y `lornishervilla@gmail.com` se eliminaron antes de esta indicación; no hay datos de intentos perdidos y se pueden recrear iniciando sesión con Google. No se elimina ninguna cuenta más.
   - La migración de transferencia `20261227000000_unify_lornis_accounts.sql` se retiró del repositorio para no aplicarla por error.
 
+
+## 9. Recursos para miembros (2026-12-27)
+
+- [x] **J-01** Reunir la trivia y los juegos en un área común.
+  - Hecho: `/recursos.html` con el título «Recursos para miembros»; la navegación principal y los pies de página apuntan a «Recursos».
+- [x] **J-02** Integrar El Cañón Caza-Mitos.
+  - Hecho: `/juego.html` con el HTML, CSS y JavaScript del juego; enlazado desde el hub. Control de teclado, táctil, audio, vidas, modos, insignias y bitácora conservados.
+- [x] **J-03** Adaptar el juego al estilo de OTACE.
+  - Hecho: paleta azul/rojo/blanco, tipografías Manrope e Inter, modo oscuro, bordes y radios del sitio. Se retiraron Google Fonts y Lucide remoto; se carga Lucide local y las fuentes del proyecto.
+- [x] **J-04** Adaptar la persistencia del juego al sitio.
+  - Hecho: el adaptador de `notebookAppApi` guarda récord, partidas, insignias, sonido, modo y tema en `localStorage`. La exportación CSV usa descarga local.
+- [x] **J-05** Ideas del juego para mejorar la trivia.
+  - Hecho: respuestas con teclado 1–4, récord personal por tema y cantidad, y «Compartir resultado» con Web Share o portapapeles.
+  - No se incorporaron aún la retroalimentación inmediata ni el modo práctica; requieren cambiar el flujo del backend y, en el caso de la retroalimentación, añadir explicaciones al banco de preguntas.
+- [ ] **J-06** Conectar el ranking público del juego con Supabase.
+  - Pendiente: requiere tabla/RPC nuevos, envío del puntaje al terminar la partida y una pantalla de ranking. Hoy el récord del juego es local.
+
 ## Recomendación de orden
 
-1. C-01C retirado; C-02 terminado. Revisar las cuentas de prueba; no eliminar ninguna.
-2. O-05, T-03, S-02, S-04 y O-02.
+1. C-01C retirado; C-02 terminado. Recursos para miembros y Caza-Mitos integrados. Revisar las cuentas de prueba; no eliminar ninguna.
+2. O-05, T-03, S-02, S-04, O-02 y el ranking del juego (J-06), si se quiere público.
 3. Testimonios reales y revisión legal (P-01) cuando corresponda.

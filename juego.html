@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="es-VE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Cañón Caza-Mitos | Recursos para miembros | OTACE CA</title>
+<script src="./lucide.min.js"></script>
+ <style>
+ :root {
+ color-scheme: light;
+
+ /* Page and surfaces (Bauhaus) */
+ --background: #F7F8FC;
+ --surface-container-low: #FFFFFF;
+ --surface-container: #EFF1F8;
+ --surface-container-high: #E4E7F2;
+
+ /* Ink */
+ --on-surface: #161A30;
+ --on-surface-variant: #42455D;
+
+ /* Lines */
+ --outline: #3C3B6E;
+ --outline-variant: #D5D8E6;
+
+ /* Accents */
+ --primary: #3C3B6E;
+ --on-primary: #ffffff;
+ --primary-container: #ECECFF;
+ --on-primary-container: #161447;
+ --secondary: #B22234;
+ --tertiary: #3C3B6E;
+ --on-tertiary: #ffffff;
+ --error: #B22234;
+ --on-error: #ffffff;
+
+ /* Semantic */
+ --positive: #136F3A;
+ --on-positive: #ffffff;
+ --warning: #9A5800;
+
+ /* Focus ring */
+ --focus: var(--tertiary);
+
+ /* Data series */
+ --data-1: #B22234;
+ --data-2: #3C3B6E;
+ --data-3: #161A30;
+ --data-4: #8A6A1F;
+ --data-context: #B8BDD0;
+
+ /* Fonts */
+ --font-headline: 'Manrope Variable', 'Manrope', sans-serif;
+ --font-body: 'Inter Variable', 'Inter', sans-serif;
+ --font-label: 'Inter Variable', 'Inter', sans-serif;
+
+ /* Type scale (Focused Tool) */
+ --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+ --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+ --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+ --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+ --label-size: 0.75rem;
+
+ /* Shape */
+ --rounded: 0.5rem;
+ --rounded-lg: 0.75rem;
+ --rounded-full: 9999px;
+
+ /* Style effects */
+ --border-thick: 2px solid var(--outline);
+ --border-medium: 1px solid var(--outline-variant);
+ --offset-shadow: 0 8px 24px rgb(11 16 33 / 0.12);
+ --offset-shadow-sm: 0 4px 12px rgb(11 16 33 / 0.10);
+ --rule-heavy: 3px solid var(--outline);
+
+ /* Spacing scale (4pt base) */
+ --space-xs: 0.25rem;
+ --space-sm: 0.5rem;
+ --space-md: 1rem;
+ --space-lg: 1.5rem;
+ --space-xl: 2.5rem;
+ --space-2xl: 4rem;
+
+ /* Motion */
+
+
+
+
+
+
+
+
+ --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+ --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+ --dur-micro: 120ms;
+ --dur-short: 220ms;
+ --dur-long: 420ms;
+ }
+.dark {
+  color-scheme: dark;
+  --background: #0B1021;
+  --surface-container-low: #111730;
+  --surface-container: #171F3D;
+  --surface-container-high: #202A4E;
+  --on-surface: #F3F4F6;
+  --on-surface-variant: #B8C0CC;
+  --outline: #8B95A5;
+  --outline-variant: #2D354C;
+  --primary: #E8ECF2;
+  --on-primary: #0B1021;
+  --primary-container: #171F3D;
+  --on-primary-container: #F3F4F6;
+  --secondary: #C42B3D;
+  --on-secondary: #FFFFFF;
+  --tertiary: #C8CBE8;
+  --on-tertiary: #0B1021;
+  --error: #FF6B78;
+  --on-error: #0B1021;
+  --positive: #6EE7A8;
+  --on-positive: #0B1021;
+  --warning: #F5B86B;
+  --data-1: #FF6B78;
+  --data-2: #C8CBE8;
+  --data-3: #F3F4F6;
+  --data-4: #E8C77A;
+  --data-context: #8B95A5;
+  --offset-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  --offset-shadow-sm: 0 4px 12px rgb(0 0 0 / 0.28);
+}
+
+
+ 
+ .game-back { width: 100%; }
+ .game-back-link { color: var(--primary); font-family: var(--font-label); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+ .game-back-link:hover, .game-back-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+ .game-back-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--rounded); }
+ 
+ /* Base reset */
+ *, *::before, *::after { box-sizing: border-box; }
+ html, body {
+ overflow-x: clip;
+ margin: 0;
+ padding: 0;
+ background-color: var(--background);
+ color: var(--on-surface);
+ font-family: var(--font-body);
+ font-size: var(--body-size);
+ line-height: 1.55;
+ -webkit-font-smoothing: antialiased;
+ }
+ header { position: static !important; }
+
+ .page-grid {
+ display: grid;
+ gap: var(--space-lg);
+ padding: var(--space-lg);
+ max-width: 1240px;
+ margin: 0 auto;
+ overflow: hidden;
+ }
+ .page-grid * { min-width: 0; }
+
+ /* Focus rings */
+ :focus-visible {
+ outline: 3px solid var(--focus);
+ outline-offset: 2px;
+ }
+
+ /* Typography helpers */
+ .kicker {
+ display: inline-block;
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ background: var(--primary);
+ color: var(--on-primary);
+ padding: var(--space-xs) var(--space-sm);
+ margin-bottom: var(--space-sm);
+ }
+
+ .title {
+ font-family: var(--font-headline);
+ font-weight: 700;
+ font-size: var(--display-size);
+ line-height: 0.98;
+ letter-spacing: -0.03em;
+ color: var(--on-surface);
+ margin: 0 0 var(--space-sm) 0;
+ }
+
+ .title mark {
+ background: var(--primary-container);
+ color: var(--on-primary-container);
+ padding-inline: var(--space-xs);
+ box-decoration-break: clone;
+ -webkit-box-decoration-break: clone;
+ }
+
+ .lede {
+ font-size: var(--subhead-size);
+ color: var(--on-surface-variant);
+ max-width: 65ch;
+ margin: 0;
+ }
+
+ .section-open {
+
+
+
+
+
+
+
+
+ border-top: var(--space-sm) solid var(--accent, var(--tertiary));
+ padding-top: var(--space-md);
+ }
+
+ .section-title {
+ font-family: var(--font-headline);
+ font-weight: 700;
+ font-size: var(--headline-size);
+ line-height: 1.1;
+ letter-spacing: -0.02em;
+ margin: 0 0 var(--space-xs) 0;
+ }
+
+ /* Header layout */
+ .hero-header {
+ border-bottom: var(--rule-heavy);
+ padding-bottom: var(--space-lg);
+ display: grid;
+ grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+ gap: var(--space-lg);
+ align-items: end;
+ }
+
+ .hero-meta-box {
+ border: var(--border-thick);
+ border-radius: var(--rounded);
+ box-shadow: var(--offset-shadow-sm);
+ background: var(--primary-container);
+ color: var(--on-primary-container);
+ padding: var(--space-md);
+ }
+
+ .hero-meta-label {
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.08em;
+ display: block;
+ margin-bottom: var(--space-xs);
+ }
+
+ .hero-meta-text {
+ margin: 0;
+ font-size: 0.9rem;
+ font-weight: 600;
+ line-height: 1.4;
+ }
+
+ /* Buttons */
+ .btn {
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.08em;
+ border: var(--border-thick);
+ border-radius: var(--rounded);
+ box-shadow: var(--offset-shadow-sm);
+ background: var(--surface-container-low);
+ color: var(--on-surface);
+ padding: var(--space-sm) var(--space-md);
+ min-height: 44px;
+ cursor: pointer;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: var(--space-sm);
+ transition: transform var(--dur-micro) var(--ease-out),
+ box-shadow var(--dur-micro) var(--ease-out),
+ background-color var(--dur-micro) var(--ease-out),
+ color var(--dur-micro) var(--ease-out);
+ user-select: none;
+ }
+
+ .btn:hover:not(:disabled) {
+ background: var(--primary);
+ color: var(--on-primary);
+
+
+
+
+
+
+
+
+ transform: translate(-2px, -2px);
+ box-shadow: var(--offset-shadow);
+ }
+
+ .btn:active:not(:disabled) {
+ transform: translate(3px, 3px);
+ box-shadow: none;
+ }
+
+ .btn:disabled {
+ opacity: 0.45;
+ cursor: not-allowed;
+ box-shadow: none;
+ }
+
+ .btn-primary {
+ background: var(--primary-container);
+ color: var(--on-primary-container);
+ }
+
+ .btn-blue {
+ background: var(--tertiary);
+ color: var(--on-tertiary);
+ }
+
+ .btn-blue:hover:not(:disabled) {
+ background: var(--primary);
+ color: var(--on-primary);
+ }
+
+ .btn-danger-outline {
+ background: var(--surface-container-low);
+ color: var(--error);
+ }
+
+ .btn-danger-outline:hover:not(:disabled) {
+ background: var(--error);
+ color: var(--on-error);
+ }
+
+ .btn.is-active {
+ background: var(--primary-container);
+ color: var(--on-primary-container);
+ }
+
+ /* Main Asymmetric Workspace */
+ .workspace-grid {
+ display: grid;
+ grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+ gap: var(--space-lg);
+ align-items: start;
+ }
+
+ .arena-column {
+ display: grid;
+ gap: var(--space-md);
+ }
+
+ .sidebar-column {
+ display: grid;
+ gap: var(--space-lg);
+ }
+
+ /* HUD Strip */
+ .hud-grid {
+ display: grid;
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ gap: var(--space-md);
+ }
+
+ .hud-tile {
+ border: var(--border-thick);
+ border-radius: var(--rounded);
+ box-shadow: var(--offset-shadow-sm);
+ background: var(--surface-container-low);
+ padding: var(--space-sm) var(--space-md);
+ display: flex;
+ flex-direction: column;
+
+
+
+
+
+
+
+
+ justify-content: space-between;
+ gap: var(--space-xs);
+ }
+
+ .hud-tile.is-highlight {
+ background: var(--primary-container);
+ color: var(--on-primary-container);
+ }
+
+ .hud-label {
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.08em;
+ color: var(--on-surface-variant);
+ }
+
+ .hud-tile.is-highlight .hud-label {
+ color: var(--on-primary-container);
+ }
+
+ .hud-value {
+ font-family: var(--font-headline);
+ font-weight: 700;
+ font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+ line-height: 1;
+ letter-spacing: -0.03em;
+ font-variant-numeric: tabular-nums;
+ display: flex;
+ align-items: center;
+ gap: var(--space-xs);
+ }
+
+ .hud-sub {
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ }
+
+ .hearts-row {
+ display: inline-flex;
+ align-items: center;
+ gap: var(--space-xs);
+ }
+
+ .heart-pip {
+ width: 18px;
+ height: 18px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ border: var(--border-medium);
+ background: var(--secondary);
+ transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+ }
+
+ .heart-pip.is-lost {
+ background: var(--surface-container-high);
+ opacity: 0.35;
+ }
+
+ /* Arena Container */
+ .arena-frame {
+ position: relative;
+ border: var(--border-thick);
+ border-radius: var(--rounded);
+ box-shadow: var(--offset-shadow);
+ background: var(--surface-container-low);
+ overflow: hidden;
+ min-height: 520px;
+ }
+
+ .arena-topbar {
+ display: flex;
+
+
+
+
+
+
+
+
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: var(--space-sm);
+ padding: var(--space-sm) var(--space-md);
+ background: var(--surface-container-high);
+ border-bottom: var(--border-thick);
+ }
+
+ .arena-status-pill {
+ display: inline-flex;
+ align-items: center;
+ gap: var(--space-xs);
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.08em;
+ padding: var(--space-xs) var(--space-sm);
+ border: var(--border-medium);
+ background: var(--surface-container-low);
+ }
+
+ .arena-status-pill.is-live {
+ background: var(--primary-container);
+ color: var(--on-primary-container);
+ }
+
+ .arena-topbar-actions {
+ display: flex;
+ flex-wrap: wrap;
+ gap: var(--space-sm);
+ align-items: center;
+ }
+
+ .canvas-wrap {
+ position: relative;
+ width: 100%;
+ height: 480px;
+ min-height: 420px;
+ background: var(--surface-container-low);
+ touch-action: none;
+ }
+
+ #game-canvas {
+ display: block;
+ width: 100%;
+ height: 100%;
+ cursor: crosshair;
+ }
+
+ /* Arena Overlays (Start, Pause, Game Over) */
+ .arena-overlay {
+ position: absolute;
+ inset: 0;
+ background: var(--surface-container);
+ padding: var(--space-lg);
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ gap: var(--space-md);
+ overflow-y: auto;
+ z-index: 5;
+ }
+
+ .arena-overlay.is-hidden {
+ display: none;
+ }
+
+ .overlay-header {
+ border-bottom: var(--border-thick);
+ padding-bottom: var(--space-sm);
+ }
+
+ .overlay-title {
+ font-family: var(--font-headline);
+ font-weight: 700;
+ font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+ line-height: 1.05;
+
+
+
+
+
+
+
+
+
+ letter-spacing: -0.02em;
+ margin: 0 0 var(--space-xs) 0;
+ }
+
+ .overlay-rules {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: var(--space-md);
+ }
+
+ .rule-card {
+ border: var(--border-thick);
+ border-radius: var(--rounded);
+ background: var(--surface-container-low);
+ padding: var(--space-md);
+ }
+
+ .rule-card.is-shoot {
+ border-top: 6px solid var(--secondary);
+ }
+
+ .rule-card.is-protect {
+ border-top: 6px solid var(--tertiary);
+ }
+
+ .rule-card h4 {
+ font-family: var(--font-headline);
+ font-size: var(--subhead-size);
+ margin: 0 0 var(--space-xs) 0;
+ }
+
+ .rule-card p {
+ margin: 0;
+ font-size: 0.875rem;
+ color: var(--on-surface-variant);
+ }
+
+ /* Config selectors inside overlay */
+ .config-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: var(--space-md);
+ align-items: end;
+ }
+
+ .field-group {
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-xs);
+ }
+
+ .field-label {
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.08em;
+ color: var(--on-surface);
+ }
+
+ .bauhaus-select {
+ font-family: var(--font-body);
+ font-size: var(--body-size);
+ font-weight: 600;
+ color: var(--on-surface);
+ background: var(--surface-container-low);
+ border: var(--border-thick);
+ border-radius: var(--rounded);
+ padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+ min-height: 44px;
+ width: 100%;
+ cursor: pointer;
+ }
+
+ .mode-switch {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: var(--space-sm);
+
+
+
+
+
+
+
+
+ }
+
+ .mode-btn {
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ border: var(--border-thick);
+ border-radius: var(--rounded);
+ background: var(--surface-container-low);
+ color: var(--on-surface);
+ padding: var(--space-sm);
+ min-height: 44px;
+ cursor: pointer;
+ text-align: left;
+ transition: background-color var(--dur-micro) var(--ease-out);
+ }
+
+ .mode-btn small {
+ display: block;
+ font-family: var(--font-body);
+ font-weight: 500;
+ text-transform: none;
+ letter-spacing: 0;
+ color: var(--on-surface-variant);
+ margin-top: 2px;
+ }
+
+ .mode-btn.is-selected {
+ background: var(--primary-container);
+ color: var(--on-primary-container);
+ box-shadow: var(--offset-shadow-sm);
+ }
+
+ .mode-btn.is-selected small {
+ color: var(--on-primary-container);
+ }
+
+ .overlay-actions {
+ display: flex;
+ flex-wrap: wrap;
+ gap: var(--space-md);
+ align-items: center;
+ justify-content: space-between;
+ border-top: var(--border-thick);
+ padding-top: var(--space-md);
+ }
+
+ /* Game Over stats */
+ .summary-stats {
+ display: grid;
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ gap: var(--space-sm);
+ }
+
+ .summary-stat {
+ border: var(--border-medium);
+ background: var(--surface-container-low);
+ padding: var(--space-sm);
+ }
+
+ .summary-stat-val {
+ font-family: var(--font-headline);
+ font-weight: 700;
+ font-size: 1.4rem;
+ line-height: 1.1;
+ font-variant-numeric: tabular-nums;
+ }
+
+ .badges-earned-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: var(--space-sm);
+ }
+
+ .badge-chip {
+ font-family: var(--font-label);
+
+
+
+
+
+
+
+
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ border: var(--border-medium);
+ border-radius: var(--rounded);
+ padding: var(--space-xs) var(--space-sm);
+ background: var(--primary-container);
+ color: var(--on-primary-container);
+ display: inline-flex;
+ align-items: center;
+ gap: var(--space-xs);
+ }
+
+ .badge-chip.is-locked {
+ background: var(--surface-container-high);
+ color: var(--on-surface-variant);
+ border-style: dashed;
+ }
+
+ /* Arcade Touch / Keyboard Controls Bar */
+ .controls-bar {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: var(--space-sm);
+ padding: var(--space-md);
+ background: var(--surface-container-high);
+ border-top: var(--border-thick);
+ }
+
+ .controls-group {
+ display: flex;
+ flex-wrap: wrap;
+ gap: var(--space-sm);
+ align-items: center;
+ }
+
+ .control-hint {
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ color: var(--on-surface-variant);
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ }
+
+ /* Sidebar Blocks */
+ .block {
+ border: var(--border-thick);
+ border-radius: var(--rounded);
+ box-shadow: var(--offset-shadow);
+ background: var(--surface-container-low);
+ padding: var(--space-lg);
+ }
+
+ .feedback-panel {
+ --accent: var(--tertiary);
+ }
+
+ .feedback-verdict {
+ display: inline-block;
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.08em;
+ padding: var(--space-xs) var(--space-sm);
+ border: var(--border-medium);
+ margin-bottom: var(--space-sm);
+ background: var(--surface-container-high);
+ color: var(--on-surface);
+ }
+
+ .feedback-verdict.is-hit-myth {
+ background: var(--positive);
+ color: var(--on-positive);
+ }
+
+
+
+
+
+
+
+
+ .feedback-verdict.is-safe-practice {
+ background: var(--tertiary);
+ color: var(--on-tertiary);
+ }
+
+ .feedback-verdict.is-error {
+ background: var(--error);
+ color: var(--on-error);
+ }
+
+ .feedback-claim {
+ font-family: var(--font-headline);
+ font-weight: 700;
+ font-size: var(--subhead-size);
+ line-height: 1.25;
+ margin: 0 0 var(--space-sm) 0;
+ }
+
+ .feedback-explanation {
+ margin: 0;
+ color: var(--on-surface-variant);
+ font-size: 0.9375rem;
+ }
+
+ .feedback-meta {
+ margin-top: var(--space-md);
+ padding-top: var(--space-sm);
+ border-top: 2px solid var(--outline-variant);
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ color: var(--on-surface-variant);
+ }
+
+ /* Record & Badges Sidebar Card */
+ .records-row {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: var(--space-sm);
+ margin-bottom: var(--space-md);
+ }
+
+ .mini-metric {
+ border: var(--border-medium);
+ background: var(--surface-container);
+ padding: var(--space-sm);
+ }
+
+ .mini-metric-val {
+ font-family: var(--font-headline);
+ font-weight: 700;
+ font-size: 1.5rem;
+ line-height: 1.1;
+ font-variant-numeric: tabular-nums;
+ }
+
+ .legend-list {
+ list-style: none;
+ padding: 0;
+ margin: var(--space-sm) 0 0 0;
+ display: grid;
+ gap: var(--space-sm);
+ }
+
+ .legend-item {
+ display: grid;
+ grid-template-columns: 16px minmax(0, 1fr);
+ gap: var(--space-sm);
+ align-items: start;
+ font-size: 0.9rem;
+ }
+
+
+
+
+
+
+
+
+
+ .swatch {
+ width: 16px;
+ height: 16px;
+ border: var(--border-medium);
+ margin-top: 3px;
+ }
+
+ .swatch-red { background: var(--secondary); }
+ .swatch-blue { background: var(--tertiary); }
+ .swatch-yellow { background: var(--primary-container); }
+
+ /* Learning Log Section */
+ .divider {
+ border-top: var(--rule-heavy);
+ margin-block: var(--space-md);
+ }
+
+ .log-header {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: flex-end;
+ justify-content: space-between;
+ gap: var(--space-md);
+ margin-bottom: var(--space-md);
+ }
+
+ .filter-tabs {
+ display: flex;
+ flex-wrap: wrap;
+ gap: var(--space-sm);
+ }
+
+ .log-table-wrap {
+ border: var(--border-thick);
+ border-radius: var(--rounded);
+ box-shadow: var(--offset-shadow);
+ background: var(--surface-container-low);
+ overflow-x: auto;
+ }
+
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ text-align: left;
+ }
+
+ thead th {
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.08em;
+ background: var(--surface-container-high);
+ border-bottom: var(--border-thick);
+ padding: var(--space-sm) var(--space-md);
+ }
+
+ tbody td {
+ padding: var(--space-md);
+ border-bottom: 1px solid var(--outline-variant);
+ vertical-align: top;
+ font-size: 0.92rem;
+ }
+
+ tbody tr:last-child td {
+ border-bottom: none;
+ }
+
+ .tag-badge {
+ display: inline-block;
+ font-family: var(--font-label);
+ font-size: var(--label-size);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ border: var(--border-medium);
+ border-radius: var(--rounded);
+ padding: 2px var(--space-sm);
+
+
+
+
+
+
+
+
+ white-space: nowrap;
+ }
+
+ .tag-myth {
+ background: var(--primary-container);
+ color: var(--on-primary-container);
+ }
+
+ .tag-practice {
+ background: var(--tertiary);
+ color: var(--on-tertiary);
+ }
+
+ .tag-ok {
+ background: var(--positive);
+ color: var(--on-positive);
+ }
+
+ .tag-err {
+ background: var(--error);
+ color: var(--on-error);
+ }
+
+ .empty-log {
+ padding: var(--space-xl);
+ text-align: left;
+ color: var(--on-surface-variant);
+ }
+
+ /* Footer */
+ .artifact-footer {
+ border-top: var(--border-thick);
+ padding-top: var(--space-md);
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ gap: var(--space-md);
+ font-size: 0.85rem;
+ color: var(--on-surface-variant);
+ }
+
+ /* Responsive adjustments */
+ @media (max-width: 960px) {
+ .hero-header,
+ .workspace-grid {
+ grid-template-columns: 1fr;
+ }
+ }
+
+ @media (max-width: 640px) {
+ .page-grid {
+ padding: var(--space-sm);
+ gap: var(--space-md);
+ }
+ .hud-grid {
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ }
+ .overlay-rules,
+ .config-grid,
+ .summary-stats {
+ grid-template-columns: 1fr;
+ }
+ .canvas-wrap {
+ height: 410px;
+ min-height: 360px;
+ }
+ .block {
+ padding: var(--space-md);
+ }
+ }
+
+ @media (prefers-reduced-motion: reduce) {
+ *, *::before, *::after {
+ animation-duration: 0.01ms !important;
+ transition-duration: 0.01ms !important;
+ scroll-behavior: auto !important;
+ }
+ }
+
+
+
+
+
+
+
+
+ </style>
+ <meta content="Juego arcade de OTACE CA para practicar mitos y buenas prácticas de gestión, liderazgo, agilidad, sesgos cognitivos e IA." name="description"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="OTACE CA" name="author"/>
+<meta content="#FFFFFF" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="#0B1021" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<link href="./favicon.png" rel="icon" type="image/png"/>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('otace-theme');
+      var isDark = saved ? saved === 'dark' : true;
+      document.documentElement.classList.toggle('dark', isDark);
+    } catch (e) {}
+  })();
+</script>
+<script type="module" src="/src/juego-page.js"></script>
+</head>
+ <body>
+ <div class="page-grid">
+ <nav class="game-back" aria-label="Volver a recursos">
+ <a class="game-back-link" href="./recursos.html">← Recursos para miembros</a>
+</nav>
+
+ <!-- HEADER -->
+ <header class="hero-header">
+ <div>
+ <span class="kicker">OTACE CA · Módulo Arcade de Entrenamiento</span>
+ <h1 class="title">El Cañón <mark>Caza-Mitos</mark></h1>
+ <p class="lede">
+ Apunta y dispara únicamente a mitos, falsas creencias e ineficiencias laborales antes de que lleguen a la base. Deja
+ pasar intactas las buenas prácticas de gestión.
+ </p>
+ </div>
+ <div class="hero-meta-box">
+ <span class="hero-meta-label">Criterio bajo presión</span>
+ <p class="hero-meta-text">
+ Cuatro áreas clave del catálogo OTACE CA: Liderazgo, Agilidad / Kanban, Sesgos Cognitivos e Indicadores de Gestión.
+ </p>
+ </div>
+ </header>
+
+ <!-- MAIN WORKSPACE -->
+ <main class="workspace-grid">
+ <!-- LEFT: HUD + ARENA -->
+ <section class="arena-column" aria-label="Área de juego arcade">
+ <!-- Live HUD -->
+ <div class="hud-grid">
+ <div class="hud-tile is-highlight">
+ <span class="hud-label">Puntos</span>
+ <div class="hud-value" id="hud-score">0</div>
+ <span class="hud-sub" id="hud-streak">Racha ×1 (0 seguidos)</span>
+ </div>
+ <div class="hud-tile">
+ <span class="hud-label">Vidas</span>
+ <div class="hud-value">
+ <div class="hearts-row" id="hud-lives" aria-label="Vidas restantes"></div>
+ </div>
+ <span class="hud-sub" id="hud-lives-text">3 de 3 disponibles</span>
+ </div>
+ <div class="hud-tile">
+ <span class="hud-label" id="hud-timer-label">Tiempo</span>
+ <div class="hud-value" id="hud-timer">60s</div>
+ <span class="hud-sub" id="hud-mode-badge">Modo Desafío</span>
+ </div>
+ <div class="hud-tile">
+ <span class="hud-label">Precisión</span>
+ <div class="hud-value" id="hud-accuracy">100%</div>
+ <span class="hud-sub" id="hud-resolved">0 evaluadas</span>
+ </div>
+ </div>
+
+ <!-- Arcade Frame -->
+ <div class="arena-frame">
+ <div class="arena-topbar">
+ <span class="arena-status-pill" id="arena-status-pill">Listo para despegar</span>
+ <div class="arena-topbar-actions">
+ <button type="button" class="btn" id="btn-sound" onclick="toggleSound()">
+ <i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i>
+ <span id="btn-sound-label">Sonido: ON</span>
+ </button>
+ <button type="button" class="btn" id="btn-pause" onclick="togglePause()" disabled>
+ <i data-lucide="pause" width="16" height="16" aria-hidden="true"></i>
+ <span id="btn-pause-label">Pausar</span>
+ </button>
+ <button type="button" class="btn" id="btn-restart-top" onclick="openSetupScreen()">
+ <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+ <span>Configurar</span>
+ </button>
+ </div>
+ </div>
+
+ <div class="canvas-wrap" id="canvas-wrap">
+ <canvas id="game-canvas" aria-label="Tablero del Cañón Caza-Mitos"></canvas>
+
+ <!-- START / CONFIG OVERLAY -->
+ <div class="arena-overlay" id="overlay-start">
+ <div class="overlay-header">
+
+
+
+
+
+
+
+
+ <span class="kicker">Preparar misión</span>
+ <h2 class="overlay-title">Calibra tu criterio antes de disparar</h2>
+ </div>
+
+ <div class="overlay-rules">
+ <div class="rule-card is-shoot">
+ <h4>Dispara a los Mitos (+100 pts)</h4>
+ <p>Detecta falsas creencias e ineficiencias laborales y derríbalas antes de que toquen la línea base. Si un mito pasa sin
+ ser destruido, pierdes 1 vida.</p>
+ </div>
+ <div class="rule-card is-protect">
+ <h4>Protege las Buenas Prácticas (+25 pts)</h4>
+ <p>No dispares a las prácticas reales: si llegan limpias a la zona segura suman puntos de criterio y mantienen tu racha.
+ Dispararles resta 1 vida.</p>
+ </div>
+ </div>
+
+ <div class="config-grid">
+ <div class="field-group">
+ <span class="field-label">Modalidad de juego</span>
+ <div class="mode-switch">
+ <button type="button" class="mode-btn is-selected" id="mode-challenge" onclick="selectMode('challenge')">
+ Desafío 60s
+ <small>3 vidas · velocidad creciente</small>
+ </button>
+ <button type="button" class="mode-btn" id="mode-practice" onclick="selectMode('practice')">
+ Práctica libre
+ <small>5 vidas · sin límite de tiempo</small>
+ </button>
+ </div>
+ </div>
+
+ <div class="field-group">
+ <label class="field-label" for="topic-select">Enfoque temático</label>
+ <select class="bauhaus-select" id="topic-select" onchange="selectTopic(this.value)">
+ <option value="all">Todos los temas (28 afirmaciones)</option>
+ <option value="Liderazgo">Liderazgo y Equipos</option>
+ <option value="Agilidad / Kanban">Agilidad y Kanban</option>
+ <option value="Sesgos Cognitivos">Sesgos Cognitivos</option>
+ <option value="Indicadores">Indicadores de Gestión</option>
+ </select>
+ </div>
+ </div>
+
+ <div class="overlay-actions">
+ <span class="control-hint">Mouse / Táctil: apunta y haz clic · Teclado: ← → y Espacio</span>
+ <button type="button" class="btn btn-primary" onclick="startGame()">
+ <i data-lucide="crosshair" width="18" height="18" aria-hidden="true"></i>
+ <span>Iniciar misión</span>
+ </button>
+ </div>
+ </div>
+
+ <!-- PAUSE OVERLAY -->
+ <div class="arena-overlay is-hidden" id="overlay-pause">
+ <div class="overlay-header">
+ <span class="kicker">Juego detenido</span>
+ <h2 class="overlay-title">Misión en pausa</h2>
+ </div>
+ <p class="lede">Tómate un momento para revisar la última retroalimentación en el panel derecho o retoma cuando estés
+ listo.</p>
+ <div class="overlay-actions">
+ <button type="button" class="btn" onclick="openSetupScreen()">Cambiar modo / tema</button>
+ <button type="button" class="btn btn-primary" onclick="togglePause()">
+ <i data-lucide="play" width="18" height="18" aria-hidden="true"></i>
+ <span>Continuar misión</span>
+ </button>
+ </div>
+ </div>
+
+ <!-- GAME OVER OVERLAY -->
+ <div class="arena-overlay is-hidden" id="overlay-gameover">
+ <div class="overlay-header">
+ <span class="kicker" id="gameover-kicker">Misión finalizada</span>
+ <h2 class="overlay-title" id="gameover-title">Resultado de tu entrenamiento</h2>
+ </div>
+
+ <div class="summary-stats">
+
+
+
+
+
+
+
+
+ <div class="summary-stat">
+ <span class="hud-label">Puntaje final</span>
+ <div class="summary-stat-val" id="go-score">0</div>
+ </div>
+ <div class="summary-stat">
+ <span class="hud-label">Mitos derribados</span>
+ <div class="summary-stat-val" id="go-myths">0</div>
+ </div>
+ <div class="summary-stat">
+ <span class="hud-label">Prácticas protegidas</span>
+ <div class="summary-stat-val" id="go-practices">0</div>
+ </div>
+ <div class="summary-stat">
+ <span class="hud-label">Precisión</span>
+ <div class="summary-stat-val" id="go-accuracy">0%</div>
+ </div>
+ </div>
+
+ <div>
+ <span class="field-label">Insignias de la partida</span>
+ <div class="badges-earned-row" id="go-badges"></div>
+ </div>
+
+ <div class="overlay-actions">
+ <button type="button" class="btn" onclick="scrollToLog()">
+ <i data-lucide="clipboard-list" width="16" height="16" aria-hidden="true"></i>
+ <span>Revisar bitácora</span>
+ </button>
+ <div class="controls-group">
+ <button type="button" class="btn" onclick="openSetupScreen()">Configurar</button>
+ <button type="button" class="btn btn-primary" onclick="startGame()">
+ <i data-lucide="rotate-cw" width="16" height="16" aria-hidden="true"></i>
+ <span>Jugar otra vez</span>
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Accessible Keyboard / Touch Controls -->
+ <div class="controls-bar">
+ <div class="controls-group">
+ <button type="button" class="btn" id="btn-aim-left"
+ onpointerdown="setAimInput(-1)" onpointerup="setAimInput(0)" onpointerleave="setAimInput(0)"
+ onclick="nudgeAim(-0.14)" aria-label="Apuntar a la izquierda">
+ <i data-lucide="chevron-left" width="18" height="18" aria-hidden="true"></i>
+ <span>Izq (←)</span>
+ </button>
+ <button type="button" class="btn btn-blue" id="btn-fire" onclick="fireCannonManual()">
+ <i data-lucide="zap" width="18" height="18" aria-hidden="true"></i>
+ <span>Disparar (Espacio)</span>
+ </button>
+ <button type="button" class="btn" id="btn-aim-right"
+ onpointerdown="setAimInput(1)" onpointerup="setAimInput(0)" onpointerleave="setAimInput(0)"
+ onclick="nudgeAim(0.14)" aria-label="Apuntar a la derecha">
+ <span>Der (→)</span>
+ <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+ </button>
+ </div>
+ <span class="control-hint">Tip: También puedes tocar directamente cualquier tarjeta que cae</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- RIGHT: LIVE FEEDBACK + RECORDS -->
+ <aside class="sidebar-column" aria-label="Retroalimentación y récords">
+ <!-- Live Feedback Panel -->
+ <div class="block section-open feedback-panel">
+ <span class="kicker">Retroalimentación inmediata</span>
+ <h2 class="section-title">Monitor de criterio</h2>
+ <div id="feedback-box">
+ <span class="feedback-verdict" id="fb-verdict">En espera de disparo</span>
+ <p class="feedback-claim" id="fb-claim">Inicia una misión para poner a prueba tu criterio gerencial y técnico.</p>
+ <p class="feedback-explanation" id="fb-explanation">
+ Cada afirmación que derribes o dejes pasar mostrará aquí su trampa común o el principio de gestión detrás.
+ </p>
+ <div class="feedback-meta">
+ <span id="fb-category">Tema: General</span>
+
+
+
+
+
+
+
+
+ <span id="fb-delta">0 pts</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- Personal Records & Badges -->
+ <div class="block section-open" style="--accent: var(--primary-container);">
+ <span class="kicker">Progreso guardado</span>
+ <h2 class="section-title">Historial de entrenamiento</h2>
+ <div class="records-row">
+ <div class="mini-metric">
+ <span class="hud-label">Récord personal</span>
+ <div class="mini-metric-val" id="stat-best-score">0</div>
+ </div>
+ <div class="mini-metric">
+ <span class="hud-label">Misiones jugadas</span>
+ <div class="mini-metric-val" id="stat-games-played">0</div>
+ </div>
+ </div>
+
+ <span class="field-label">Insignias desbloqueadas</span>
+ <div class="badges-earned-row" id="sidebar-badges" style="margin-top: var(--space-xs); margin-bottom:
+ var(--space-md);"></div>
+
+ <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+ <button type="button" class="btn btn-danger-outline" id="btn-reset-records" onclick="resetSavedProgress(this)">
+ Reiniciar récords
+ </button>
+ <span class="control-hint" id="reset-status-msg"></span>
+ </div>
+ </div>
+
+ <!-- Legend & Mechanics -->
+ <div class="block section-open" style="--accent: var(--secondary);">
+ <span class="kicker">Guía rápida</span>
+ <h2 class="section-title">Reglas de puntuación</h2>
+ <ul class="legend-list">
+ <li class="legend-item">
+ <span class="swatch swatch-red" aria-hidden="true"></span>
+ <span><strong>Mito derribado:</strong> +100 pts × multiplicador de racha (hasta ×2).</span>
+ </li>
+ <li class="legend-item">
+ <span class="swatch swatch-blue" aria-hidden="true"></span>
+ <span><strong>Buena práctica protegida:</strong> +25 pts al llegar intacta a la base.</span>
+ </li>
+ <li class="legend-item">
+ <span class="swatch swatch-yellow" aria-hidden="true"></span>
+ <span><strong>Error de criterio:</strong> disparar a una buena práctica o dejar caer un mito resta 1 vida y reinicia la
+ racha.</span>
+ </li>
+ </ul>
+ </div>
+ </aside>
+ </main>
+
+ <!-- LEARNING LOG SECTION -->
+ <div class="divider"></div>
+ <section id="learning-log-section" class="section-open" style="--accent: var(--primary);">
+ <div class="log-header">
+ <div>
+ <span class="kicker">Repaso post-partida</span>
+ <h2 class="section-title">Bitácora de aprendizaje</h2>
+ <p class="lede" style="font-size: var(--body-size);">
+ Revisa cada afirmación evaluada en tu misión actual para reforzar por qué es un mito o una buena práctica.
+ </p>
+ </div>
+ <div class="controls-group">
+ <div class="filter-tabs" role="group" aria-label="Filtrar bitácora">
+ <button type="button" class="btn is-active" id="log-filter-all" onclick="setLogFilter('all')">Todas</button>
+ <button type="button" class="btn" id="log-filter-ok" onclick="setLogFilter('ok')">Aciertos</button>
+ <button type="button" class="btn" id="log-filter-err" onclick="setLogFilter('err')">Errores</button>
+ </div>
+ <button type="button" class="btn btn-blue" id="btn-export-csv" onclick="exportLogCsv()" disabled>
+ <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+ <span>Exportar CSV</span>
+ </button>
+ </div>
+ </div>
+
+
+
+
+
+
+
+
+ <div class="log-table-wrap">
+ <table>
+ <thead>
+ <tr>
+ <th>Tema</th>
+ <th>Afirmación</th>
+ <th>Naturaleza</th>
+ <th>Tu acción</th>
+ <th>Explicación clave</th>
+ </tr>
+ </thead>
+ <tbody id="log-tbody">
+ <tr>
+ <td colspan="5" class="empty-log">
+ Aún no hay jugadas registradas en esta sesión. Inicia una misión arriba para construir tu bitácora de repaso.
+ </td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </section>
+
+ <footer class="artifact-footer">
+ <span>OTACE CA · Formación, Facilitación y Desarrollo de Capacidades</span>
+ <span>Recurso didáctico basado en el catálogo de formación OTACE CA (Liderazgo, Kanban, Sesgos e Indicadores).</span>
+ </footer>
+ </div>
+
+ <api-shim></api-shim>
+
+ <script>
+ /* =========================================================
+ BANCO DE AFIRMACIONES (MITOS VS. BUENAS PRÁCTICAS)
+ ========================================================= */
+ const STATEMENTS_BANK = [
+ // LIDERAZGO Y EQUIPOS
+ {
+ id: `lid-01`,
+ topic: `Liderazgo`,
+ isMyth: true,
+ text: `Un buen líder siempre tiene todas las respuestas.`,
+ explanation: `Mito clásico: cuando cambian personas y condiciones, el liderazgo adaptativo formula mejores preguntas y
+ habilita el criterio del equipo.`
+ },
+ {
+ id: `lid-02`,
+ topic: `Liderazgo`,
+ isMyth: true,
+ text: `Delegar es entregar una tarea y olvidarse hasta el final.`,
+ explanation: `Trampa común: delegar con efectividad requiere acordar resultados esperados, nivel de autonomía e hitos
+ claros de seguimiento.`
+ },
+ {
+ id: `lid-03`,
+ topic: `Liderazgo`,
+ isMyth: true,
+ text: `En un equipo sano nunca existen desacuerdos ni conflictos.`,
+ explanation: `Falso: evitar el disenso empobrece las decisiones. El conflicto productivo discute ideas con respeto sin
+ atacar a las personas.`
+ },
+ {
+ id: `lid-04`,
+ topic: `Liderazgo`,
+ isMyth: true,
+ text: `Dar feedback una vez al año basta para corregir el rumbo.`,
+ explanation: `Mito de gestión: el feedback que motiva y corrige es específico, cercano al hecho y orientado a acuerdos
+ futuros.`
+ },
+ {
+ id: `lid-05`,
+ topic: `Liderazgo`,
+ isMyth: false,
+ text: `Acordar responsabilidades explícitas entre áreas evita reprocesos.`,
+ explanation: `¡Buena práctica! Dejar por escrito quién entrega qué y cuándo elimina fricciones, esperas y duplicidades.`
+ },
+ {
+ id: `lid-06`,
+
+
+
+
+
+
+
+
+ topic: `Liderazgo`,
+ isMyth: false,
+ text: `Escuchar primero antes de proponer destraba conversaciones difíciles.`,
+ explanation: `¡Buena práctica! Comprender la realidad operativa del interlocutor construye acuerdos sostenibles y
+ lenguaje común.`
+ },
+ {
+ id: `lid-07`,
+ topic: `Liderazgo`,
+ isMyth: false,
+ text: `Regular el estrés con pausas y prioridades claras sostiene el desempeño.`,
+ explanation: `¡Buena práctica! Bajo alta presión, ordenar prioridades protege la calidad del criterio y previene errores
+ evitables.`
+ },
+
+ // AGILIDAD Y KANBAN
+ {
+ id: `kan-01`,
+ topic: `Agilidad / Kanban`,
+ isMyth: true,
+ text: `Estar al 100 % de ocupación todo el día acelera las entregas.`,
+ explanation: `Mito operativo: trabajar sin holgura multiplica las colas de espera y convierte cualquier imprevisto en un
+ cuello de botella.`
+ },
+ {
+ id: `kan-02`,
+ topic: `Agilidad / Kanban`,
+ isMyth: true,
+ text: `Kanban es solo pegar notas en un tablero sin reglas explícitas.`,
+ explanation: `Falso: Kanban exige visualizar el flujo, limitar el trabajo en curso (WIP) y acordar políticas claras para
+ mover tarjetas.`
+ },
+ {
+ id: `kan-03`,
+ topic: `Agilidad / Kanban`,
+ isMyth: true,
+ text: `Abrir muchas tareas a la vez hace que terminemos más rápido.`,
+ explanation: `Trampa de la multitarea: iniciar sin terminar dispara los cambios de contexto y alarga el tiempo real de
+ entrega.`
+ },
+ {
+ id: `kan-04`,
+ topic: `Agilidad / Kanban`,
+ isMyth: true,
+ text: `Ser ágil significa trabajar sin planificación ni acuerdos de servicio.`,
+ explanation: `Mito frecuente: la agilidad combina planificación iterativa, acuerdos explícitos y adaptación continua con
+ base en datos.`
+ },
+ {
+ id: `kan-05`,
+ topic: `Agilidad / Kanban`,
+ isMyth: false,
+ text: `Limitar el trabajo en curso (WIP) destraba cuellos de botella.`,
+ explanation: `¡Buena práctica! Terminar lo empezado antes de tomar trabajo nuevo hace fluir el tablero y reduce demoras.`
+ },
+ {
+ id: `kan-06`,
+ topic: `Agilidad / Kanban`,
+ isMyth: false,
+ text: `Medir el tiempo de ciclo revela esperas ocultas entre áreas.`,
+ explanation: `¡Buena práctica! Observar cuánto tiempo pasa una tarea esperando muestra dónde se erosiona la promesa de
+ servicio.`
+ },
+ {
+ id: `kan-07`,
+ topic: `Agilidad / Kanban`,
+ isMyth: false,
+ text: `Definir acuerdos de servicio claros alinea pedir y cumplir.`,
+ explanation: `¡Buena práctica! Un acuerdo explícito de entrada y salida evita sorpresas al cliente interno y externo.`
+ },
+
+ // SESGOS COGNITIVOS
+ {
+ id: `ses-01`,
+ topic: `Sesgos Cognitivos`,
+ isMyth: true,
+ text: `La experiencia basta para evitar sesgos al tomar decisiones.`,
+ explanation: `Mito peligroso: la veteranía puede reforzar el exceso de confianza o el sesgo de confirmación si no se
+
+
+
+
+
+
+
+
+ contrastan hipótesis.`
+ },
+ {
+ id: `ses-02`,
+ topic: `Sesgos Cognitivos`,
+ isMyth: true,
+ text: `Si algo funcionó hace cinco años, seguro funcionará igual hoy.`,
+ explanation: `Sesgo de statu quo: asumir estabilidad ignora cambios en tecnología, clientes y capacidades del equipo.`
+ },
+ {
+ id: `ses-03`,
+ topic: `Sesgos Cognitivos`,
+ isMyth: true,
+ text: `Buscar solo datos que confirmen nuestra idea acelera el juicio.`,
+ explanation: `Sesgo de confirmación: filtrar evidencia a favor oculta riesgos críticos antes de comprometer recursos.`
+ },
+ {
+ id: `ses-04`,
+ topic: `Sesgos Cognitivos`,
+ isMyth: true,
+ text: `Decidir por intuición inmediata siempre supera a un método.`,
+ explanation: `Trampa cognitiva: en entornos inciertos, estructurar alternativas y revisar supuestos mejora la calidad de
+ la decisión.`
+ },
+ {
+ id: `ses-05`,
+ topic: `Sesgos Cognitivos`,
+ isMyth: false,
+ text: `Hacer explícitos los supuestos antes de invertir reduce riesgos.`,
+ explanation: `¡Buena práctica! Preguntar qué tendría que ser cierto para que el plan funcione expone debilidades a
+ tiempo.`
+ },
+ {
+ id: `ses-06`,
+ topic: `Sesgos Cognitivos`,
+ isMyth: false,
+ text: `Pedir una mirada crítica externa expone puntos ciegos del grupo.`,
+ explanation: `¡Buena práctica! Contrastar con alguien ajeno a la idea inicial contrarresta el pensamiento grupal.`
+ },
+ {
+ id: `ses-07`,
+ topic: `Sesgos Cognitivos`,
+ isMyth: false,
+ text: `Analizar causas de fondo evita tratar únicamente los síntomas.`,
+ explanation: `¡Buena práctica! El enfoque sistémico busca la estructura que genera el problema en lugar de aplicar
+ parches.`
+ },
+
+ // INDICADORES DE GESTIÓN
+ {
+ id: `ind-01`,
+ topic: `Indicadores`,
+ isMyth: true,
+ text: `Tener más métricas en el tablero garantiza mejores decisiones.`,
+ explanation: `Mito clásico: demasiados indicadores producen ceguera por ruido; unos pocos indicadores clave orientan
+ mejor la acción.`
+ },
+ {
+ id: `ind-02`,
+ topic: `Indicadores`,
+ isMyth: true,
+ text: `Un indicador sirve ante todo para vigilar y sancionar al equipo.`,
+ explanation: `Falso: cuando la métrica se usa como castigo, las personas maquillan cifras en lugar de mejorar el
+ proceso.`
+ },
+ {
+ id: `ind-03`,
+ topic: `Indicadores`,
+ isMyth: true,
+ text: `Contar horas de conexión mide la efectividad real del trabajo.`,
+ explanation: `Ineficiencia común: estar ocupado no equivale a generar valor ni a cumplir acuerdos con calidad.`
+ },
+ {
+ id: `ind-04`,
+ topic: `Indicadores`,
+ isMyth: true,
+ text: `Comprar una herramienta nueva sube la productividad por sí sola.`,
+ explanation: `Mito tecnológico: la ventaja no está en la herramienta, sino en las personas, su criterio y los procesos
+ alineados.`
+
+
+
+
+
+
+
+
+ },
+ {
+ id: `ind-05`,
+ topic: `Indicadores`,
+ isMyth: false,
+ text: `Cada indicador debe asociarse a un objetivo y a una acción clara.`,
+ explanation: `¡Buena práctica! Si un número cambia y nadie sabe qué decisión tomar, ese indicador no aporta gestión.`
+ },
+ {
+ id: `ind-06`,
+ topic: `Indicadores`,
+ isMyth: false,
+ text: `Combinar métricas de proceso y resultado da lectura temprana.`,
+ explanation: `¡Buena práctica! Seguir el flujo permite corregir desvíos antes de que impacten el resultado final.`
+ },
+ {
+ id: `ind-07`,
+ topic: `Indicadores`,
+ isMyth: false,
+ text: `Usar la IA con criterio humano acelera sin delegar el pensamiento.`,
+ explanation: `¡Buena práctica! La IA genera borradores y análisis iniciales, pero validar supuestos y decidir sigue
+ siendo humano.`
+ }
+ ];
+
+ const BADGE_CATALOG = [
+ { id: `first_mission`, label: `Primer Despliegue`, desc: `Completa tu primera misión` },
+ { id: `streak_5`, label: `Racha ×5`, desc: `Encadena 5 aciertos seguidos` },
+ { id: `sharp_eye`, label: `Ojo Clínico 85%+`, desc: `Termina con ≥ 85 % de precisión (mín. 8 evaluadas)` },
+ { id: `score_1000`, label: `Caza-Mitos Elite`, desc: `Supera los 1,000 puntos en una misión` }
+ ];
+
+ /* =========================================================
+ PALETTE FROM CSS TOKENS (Single Source of Truth)
+ ========================================================= */
+ const PALETTE = {};
+ function loadPaletteFromTokens() {
+ const styles = getComputedStyle(document.documentElement);
+ const keys = [
+ `--background`, `--surface-container-low`, `--surface-container`,
+ `--surface-container-high`, `--on-surface`, `--on-surface-variant`,
+ `--outline`, `--outline-variant`, `--primary`, `--on-primary`,
+ `--primary-container`, `--on-primary-container`, `--secondary`,
+ `--tertiary`, `--on-tertiary`, `--error`, `--positive`
+ ];
+ keys.forEach((k) => {
+ PALETTE[k] = styles.getPropertyValue(k).trim();
+ });
+ }
+
+ /* =========================================================
+ WEB AUDIO SYNTHESIS (Zero external audio files)
+ ========================================================= */
+ let audioCtx = null;
+ function ensureAudio() {
+ if (!state.soundEnabled) return null;
+ if (!audioCtx) {
+ const Ctx = window.AudioContext || window.webkitAudioContext;
+ if (Ctx) audioCtx = new Ctx();
+ }
+ if (audioCtx && audioCtx.state === `suspended`) {
+ audioCtx.resume().catch(() => {});
+ }
+ return audioCtx;
+ }
+
+ function playTone(freq, duration, type, gainVal, slideToFreq) {
+ const ctx = ensureAudio();
+ if (!ctx) return;
+ const now = ctx.currentTime;
+ const osc = ctx.createOscillator();
+ const gain = ctx.createGain();
+ osc.type = type || `square`;
+ osc.frequency.setValueAtTime(freq, now);
+ if (slideToFreq) {
+ osc.frequency.exponentialRampToValueAtTime(slideToFreq, now + duration);
+ }
+ gain.gain.setValueAtTime(gainVal || 0.08, now);
+
+
+
+
+
+
+
+
+ gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+ osc.connect(gain);
+ gain.connect(ctx.destination);
+ osc.start(now);
+ osc.stop(now + duration);
+ }
+
+ function sfxShoot() { playTone(520, 0.09, `triangle`, 0.08, 220); }
+ function sfxHitMyth() { playTone(440, 0.08, `square`, 0.07, 880); setTimeout(() => playTone(880, 0.1, `square`, 0.06,
+ 1180), 55); }
+ function sfxError() { playTone(180, 0.24, `sawtooth`, 0.09, 95); }
+ function sfxSafePass() { playTone(660, 0.09, `sine`, 0.06, 790); }
+
+ /* =========================================================
+ GAME & PERSISTED STATE
+ ========================================================= */
+ const state = {
+ phase: `idle`, // idle | playing | paused | gameover
+ mode: `challenge`, // challenge | practice
+ topic: `all`,
+ soundEnabled: true,
+
+ // Persisted stats
+ bestScore: 0,
+ gamesPlayed: 0,
+ unlockedBadges: [],
+
+ // Active run stats
+ score: 0,
+ lives: 3,
+ maxLives: 3,
+ timeLeft: 60,
+ elapsedTime: 0,
+ streak: 0,
+ bestRunStreak: 0,
+ mythsDestroyed: 0,
+ practicesSaved: 0,
+ mistakes: 0,
+ logFilter: `all`,
+ missionLog: [],
+ runBadges: [],
+
+ // Entities
+ cannonAngle: -Math.PI / 2,
+ aimInput: 0, // -1 left, 0 none, 1 right
+ recoil: 0,
+ fireCooldown: 0,
+ spawnTimer: 0,
+ deck: [],
+ cards: [],
+ bullets: [],
+ particles: [],
+ floaters: []
+ };
+
+ let animFrameId = null;
+ let lastTimestamp = 0;
+ let canvasEl = null;
+ let ctx2d = null;
+ let canvasWidth = 640;
+ let canvasHeight = 480;
+
+ /* =========================================================
+ PERSISTENCE VIA notebookAppApi
+ ========================================================= */
+ async function loadPersistedState() {
+ try {
+ if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+ const saved = await window.notebookAppApi.getAppState();
+ if (saved && typeof saved === `object`) {
+ if (typeof saved.bestScore === `number`) state.bestScore = saved.bestScore;
+ if (typeof saved.gamesPlayed === `number`) state.gamesPlayed = saved.gamesPlayed;
+ if (Array.isArray(saved.unlockedBadges)) state.unlockedBadges = saved.unlockedBadges.slice();
+ if (typeof saved.soundEnabled === `boolean`) state.soundEnabled = saved.soundEnabled;
+ if (saved.mode === `challenge` || saved.mode === `practice`) state.mode = saved.mode;
+ if (typeof saved.topic === `string`) state.topic = saved.topic;
+ }
+ }
+
+
+
+
+
+
+
+
+ } catch (err) {
+ // Fallback to defaults silently
+ }
+ applyConfigUI();
+ renderSidebarStats();
+ }
+
+ async function persistState() {
+ try {
+ if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+ await window.notebookAppApi.setAppState({
+ bestScore: state.bestScore,
+ gamesPlayed: state.gamesPlayed,
+ unlockedBadges: state.unlockedBadges,
+ soundEnabled: state.soundEnabled,
+ mode: state.mode,
+ topic: state.topic
+ });
+ }
+ } catch (err) {
+ // Ignore persistence errors silently
+ }
+ }
+
+ /* =========================================================
+ UI CONFIG & CONTROL HANDLERS (Hoisted Functions)
+ ========================================================= */
+ function selectMode(mode) {
+ state.mode = mode === `practice` ? `practice` : `challenge`;
+ applyConfigUI();
+ persistState();
+ }
+
+ function selectTopic(topic) {
+ state.topic = topic || `all`;
+ persistState();
+ }
+
+ function applyConfigUI() {
+ const btnCh = document.getElementById(`mode-challenge`);
+ const btnPr = document.getElementById(`mode-practice`);
+ if (btnCh && btnPr) {
+ btnCh.classList.toggle(`is-selected`, state.mode === `challenge`);
+ btnPr.classList.toggle(`is-selected`, state.mode === `practice`);
+ }
+ const sel = document.getElementById(`topic-select`);
+ if (sel) sel.value = state.topic;
+
+ const soundLabel = document.getElementById(`btn-sound-label`);
+ if (soundLabel) soundLabel.textContent = state.soundEnabled ? `Sonido: ON` : `Sonido: OFF`;
+ }
+
+ function toggleSound() {
+ state.soundEnabled = !state.soundEnabled;
+ applyConfigUI();
+ if (state.soundEnabled) sfxSafePass();
+ persistState();
+ }
+
+ function setAimInput(dir) {
+ state.aimInput = dir;
+ }
+
+ function nudgeAim(delta) {
+ state.cannonAngle = clampAngle(state.cannonAngle + delta);
+ }
+
+ function fireCannonManual() {
+ if (state.phase !== `playing`) return;
+ spawnBullet(state.cannonAngle);
+ }
+
+ function openSetupScreen() {
+ state.phase = `idle`;
+ updateOverlays();
+ updateTopbarControls();
+ }
+
+
+
+
+
+
+
+
+
+ function togglePause() {
+ if (state.phase === `playing`) {
+ state.phase = `paused`;
+ } else if (state.phase === `paused`) {
+ state.phase = `playing`;
+ lastTimestamp = performance.now();
+ }
+ updateOverlays();
+ updateTopbarControls();
+ }
+
+ function setLogFilter(filter) {
+ state.logFilter = filter;
+ const filters = [`all`, `ok`, `err`];
+ filters.forEach((f) => {
+ const b = document.getElementById(`log-filter-${f}`);
+ if (b) b.classList.toggle(`is-active`, f === filter);
+ });
+ renderLearningLog();
+ }
+
+ function scrollToLog() {
+ const sec = document.getElementById(`learning-log-section`);
+ if (sec) sec.scrollIntoView({ behavior: `smooth` });
+ }
+
+ function resetSavedProgress(btn) {
+ const msgEl = document.getElementById(`reset-status-msg`);
+ if (btn.dataset.armed !== `true`) {
+ btn.dataset.armed = `true`;
+ btn.textContent = `Confirmar reinicio`;
+ if (msgEl) msgEl.textContent = `Pulsa otra vez para borrar récords`;
+ setTimeout(() => {
+ if (btn.dataset.armed === `true`) {
+ btn.dataset.armed = `false`;
+ btn.textContent = `Reiniciar récords`;
+ if (msgEl) msgEl.textContent = ``;
+ }
+ }, 3500);
+ return;
+ }
+ btn.dataset.armed = `false`;
+ btn.textContent = `Reiniciar récords`;
+ state.bestScore = 0;
+ state.gamesPlayed = 0;
+ state.unlockedBadges = [];
+ if (msgEl) msgEl.textContent = `Historial reiniciado`;
+ renderSidebarStats();
+ persistState();
+ }
+
+ function exportLogCsv() {
+ if (!state.missionLog.length) return;
+ const header = [`Tema`, `Afirmacion`, `Naturaleza`, `Tu_Accion`, `Resultado`, `Explicacion`];
+ const rows = state.missionLog.map((entry) => {
+ const nat = entry.isMyth ? `Mito / Ineficiencia` : `Buena practica`;
+ const res = entry.isCorrect ? `Acierto` : `Error`;
+ return [
+ entry.topic,
+ entry.text,
+ nat,
+ entry.actionLabel,
+ res,
+ entry.explanation
+ ].map((cell) => `"${String(cell).replace(/"/g, `""`)}"`).join(`,`);
+ });
+ const csvContent = `\uFEFF` + [header.join(`,`), ...rows].join(`\n`);
+
+ if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+ window.notebookAppApi.triggerFileDownload({
+ content: csvContent,
+ contentType: `text/csv`,
+ encoding: `UTF-8`,
+ filename: `bitacora-caza-mitos-otace.csv`
+ });
+ }
+ }
+
+
+
+
+
+
+
+
+
+ /* =========================================================
+ MISSION LIFECYCLE
+ ========================================================= */
+ function buildShuffledDeck() {
+ const pool = state.topic === `all`
+ ? STATEMENTS_BANK.slice()
+ : STATEMENTS_BANK.filter((s) => s.topic === state.topic);
+
+ for (let i = pool.length - 1; i > 0; i--) {
+ const j = Math.floor(Math.random() * (i + 1));
+ const tmp = pool[i];
+ pool[i] = pool[j];
+ pool[j] = tmp;
+ }
+ return pool;
+ }
+
+ function startGame() {
+ ensureAudio();
+ state.phase = `playing`;
+ state.score = 0;
+ state.maxLives = state.mode === `practice` ? 5 : 3;
+ state.lives = state.maxLives;
+ state.timeLeft = 60;
+ state.elapsedTime = 0;
+ state.streak = 0;
+ state.bestRunStreak = 0;
+ state.mythsDestroyed = 0;
+ state.practicesSaved = 0;
+ state.mistakes = 0;
+ state.missionLog = [];
+ state.runBadges = [];
+
+ state.cannonAngle = -Math.PI / 2;
+ state.aimInput = 0;
+ state.recoil = 0;
+ state.fireCooldown = 0;
+ state.spawnTimer = 0.35;
+ state.deck = buildShuffledDeck();
+ state.cards = [];
+ state.bullets = [];
+ state.particles = [];
+ state.floaters = [];
+
+ updateFeedbackBox({
+ verdictType: `neutral`,
+ verdictText: `Misión en curso`,
+ claim: `¡Cañón calibrado! Evalúa cada tarjeta antes de disparar.`,
+ explanation: `Derriba los mitos e ineficiencias; deja llegar intactas las buenas prácticas a la base.`,
+ category: state.topic === `all` ? `Todos los temas` : state.topic,
+ delta: `0 pts`
+ });
+
+ resizeCanvas();
+ updateOverlays();
+ updateTopbarControls();
+ updateHudUI();
+ renderLearningLog();
+ lastTimestamp = performance.now();
+ }
+
+ function endGame(reason) {
+ state.phase = `gameover`;
+ state.gamesPlayed += 1;
+ if (state.score > state.bestScore) {
+ state.bestScore = state.score;
+ }
+
+ const totalEvaluated = state.mythsDestroyed + state.practicesSaved + state.mistakes;
+ const accuracy = totalEvaluated > 0
+ ? Math.round(((state.mythsDestroyed + state.practicesSaved) / totalEvaluated) * 100)
+ : 0;
+
+ // Evaluate badges
+ const earnedNow = [];
+ function grantBadge(id) {
+ earnedNow.push(id);
+ if (!state.unlockedBadges.includes(id)) {
+
+
+
+
+
+
+
+
+ state.unlockedBadges.push(id);
+ }
+ }
+ grantBadge(`first_mission`);
+ if (state.bestRunStreak >= 5) grantBadge(`streak_5`);
+ if (totalEvaluated >= 8 && accuracy >= 85) grantBadge(`sharp_eye`);
+ if (state.score >= 1000) grantBadge(`score_1000`);
+ state.runBadges = earnedNow;
+
+ // Update Game Over DOM
+ const goKicker = document.getElementById(`gameover-kicker`);
+ const goTitle = document.getElementById(`gameover-title`);
+ if (goKicker) {
+ goKicker.textContent = reason === `time` ? `Tiempo completado` : `Sin vidas restantes`;
+ }
+ if (goTitle) {
+ if (accuracy >= 85 && state.score >= 800) {
+ goTitle.textContent = `¡Criterio sobresaliente!`;
+ } else if (state.lives > 0) {
+ goTitle.textContent = `Misión completada con éxito`;
+ } else {
+ goTitle.textContent = `La trampa de los mitos te alcanzó`;
+ }
+ }
+
+ const setEl = (id, val) => {
+ const el = document.getElementById(id);
+ if (el) el.textContent = val;
+ };
+ setEl(`go-score`, state.score);
+ setEl(`go-myths`, state.mythsDestroyed);
+ setEl(`go-practices`, state.practicesSaved);
+ setEl(`go-accuracy`, `${accuracy}%`);
+
+ const goBadgesEl = document.getElementById(`go-badges`);
+ if (goBadgesEl) {
+ goBadgesEl.innerHTML = BADGE_CATALOG.map((b) => {
+ const has = earnedNow.includes(b.id);
+ return `<span class="badge-chip ${has ? `` : `is-locked`}" title="${b.desc}">${has ? `★ ` : ``}${b.label}</span>`;
+ }).join(``);
+ }
+
+ updateOverlays();
+ updateTopbarControls();
+ renderSidebarStats();
+ renderLearningLog();
+ persistState();
+ }
+
+ function updateOverlays() {
+ const ovStart = document.getElementById(`overlay-start`);
+ const ovPause = document.getElementById(`overlay-pause`);
+ const ovOver = document.getElementById(`overlay-gameover`);
+ if (ovStart) ovStart.classList.toggle(`is-hidden`, state.phase !== `idle`);
+ if (ovPause) ovPause.classList.toggle(`is-hidden`, state.phase !== `paused`);
+ if (ovOver) ovOver.classList.toggle(`is-hidden`, state.phase !== `gameover`);
+ }
+
+ function updateTopbarControls() {
+ const pill = document.getElementById(`arena-status-pill`);
+ const btnPause = document.getElementById(`btn-pause`);
+ const lblPause = document.getElementById(`btn-pause-label`);
+ const btnFire = document.getElementById(`btn-fire`);
+
+ if (pill) {
+ pill.classList.toggle(`is-live`, state.phase === `playing`);
+ if (state.phase === `idle`) pill.textContent = `Listo para despegar`;
+ else if (state.phase === `playing`) pill.textContent = `En misión · ${state.topic === `all` ? `Todos los temas` :
+ state.topic}`;
+ else if (state.phase === `paused`) pill.textContent = `En pausa`;
+ else pill.textContent = `Misión finalizada`;
+ }
+
+ if (btnPause && lblPause) {
+ const canPause = state.phase === `playing` || state.phase === `paused`;
+ btnPause.disabled = !canPause;
+ lblPause.textContent = state.phase === `paused` ? `Reanudar` : `Pausar`;
+ }
+
+
+
+
+
+
+
+
+ if (btnFire) {
+ btnFire.disabled = state.phase !== `playing`;
+ }
+ }
+
+ /* =========================================================
+ HUD, FEEDBACK & LOG RENDERING
+ ========================================================= */
+ function getMultiplier() {
+ if (state.streak >= 5) return 2;
+ if (state.streak >= 3) return 1.5;
+ return 1;
+ }
+
+ function updateHudUI() {
+ const scoreEl = document.getElementById(`hud-score`);
+ const streakEl = document.getElementById(`hud-streak`);
+ const livesEl = document.getElementById(`hud-lives`);
+ const livesTextEl = document.getElementById(`hud-lives-text`);
+ const timerEl = document.getElementById(`hud-timer`);
+ const timerLbl = document.getElementById(`hud-timer-label`);
+ const modeBadge = document.getElementById(`hud-mode-badge`);
+ const accEl = document.getElementById(`hud-accuracy`);
+ const resEl = document.getElementById(`hud-resolved`);
+
+ if (scoreEl) scoreEl.textContent = state.score;
+ if (streakEl) streakEl.textContent = `Racha ×${getMultiplier()} (${state.streak} seguidos)`;
+
+ if (livesEl) {
+ let html = ``;
+ for (let i = 0; i < state.maxLives; i++) {
+ const lost = i >= state.lives;
+ html += `<span class="heart-pip ${lost ? `is-lost` : ``}" aria-hidden="true"></span>`;
+ }
+ livesEl.innerHTML = html;
+ }
+ if (livesTextEl) livesTextEl.textContent = `${state.lives} de ${state.maxLives} disponibles`;
+
+ if (timerLbl && timerEl && modeBadge) {
+ if (state.mode === `challenge`) {
+ timerLbl.textContent = `Tiempo`;
+ timerEl.textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
+ modeBadge.textContent = `Modo Desafío`;
+ } else {
+ timerLbl.textContent = `Transcurrido`;
+ timerEl.textContent = `${Math.floor(state.elapsedTime)}s`;
+ modeBadge.textContent = `Práctica libre`;
+ }
+ }
+
+ const total = state.mythsDestroyed + state.practicesSaved + state.mistakes;
+ const acc = total > 0 ? Math.round(((state.mythsDestroyed + state.practicesSaved) / total) * 100) : 100;
+ if (accEl) accEl.textContent = `${acc}%`;
+ if (resEl) resEl.textContent = `${total} evaluadas`;
+ }
+
+ function updateFeedbackBox(info) {
+ const vEl = document.getElementById(`fb-verdict`);
+ const cEl = document.getElementById(`fb-claim`);
+ const eEl = document.getElementById(`fb-explanation`);
+ const catEl = document.getElementById(`fb-category`);
+ const dEl = document.getElementById(`fb-delta`);
+
+ if (vEl) {
+ vEl.className = `feedback-verdict`;
+ if (info.verdictType === `hit-myth`) vEl.classList.add(`is-hit-myth`);
+ else if (info.verdictType === `safe-practice`) vEl.classList.add(`is-safe-practice`);
+ else if (info.verdictType === `error`) vEl.classList.add(`is-error`);
+ vEl.textContent = info.verdictText;
+ }
+ if (cEl) cEl.textContent = info.claim;
+ if (eEl) eEl.textContent = info.explanation;
+ if (catEl) catEl.textContent = `Tema: ${info.category}`;
+ if (dEl) dEl.textContent = info.delta;
+ }
+
+ function renderSidebarStats() {
+
+
+
+
+
+
+
+
+ const bestEl = document.getElementById(`stat-best-score`);
+ const gamesEl = document.getElementById(`stat-games-played`);
+ const badgesEl = document.getElementById(`sidebar-badges`);
+ if (bestEl) bestEl.textContent = state.bestScore;
+ if (gamesEl) gamesEl.textContent = state.gamesPlayed;
+ if (badgesEl) {
+ badgesEl.innerHTML = BADGE_CATALOG.map((b) => {
+ const has = state.unlockedBadges.includes(b.id);
+ return `<span class="badge-chip ${has ? `` : `is-locked`}" title="${b.desc}">${has ? `★ ` : ``}${b.label}</span>`;
+ }).join(``);
+ }
+ }
+
+ function renderLearningLog() {
+ const tbody = document.getElementById(`log-tbody`);
+ const btnCsv = document.getElementById(`btn-export-csv`);
+ if (!tbody) return;
+
+ if (btnCsv) btnCsv.disabled = state.missionLog.length === 0;
+
+ const filtered = state.missionLog.filter((item) => {
+ if (state.logFilter === `ok`) return item.isCorrect;
+ if (state.logFilter === `err`) return !item.isCorrect;
+ return true;
+ });
+
+ if (!filtered.length) {
+ const msg = state.missionLog.length === 0
+ ? `Aún no hay jugadas registradas en esta sesión. Inicia una misión arriba para construir tu bitácora de repaso.`
+ : `No hay registros en este filtro.`;
+ tbody.innerHTML = `<tr><td colspan="5" class="empty-log">${msg}</td></tr>`;
+ return;
+ }
+
+ tbody.innerHTML = filtered.map((row) => {
+ const natTag = row.isMyth
+ ? `<span class="tag-badge tag-myth">Mito</span>`
+ : `<span class="tag-badge tag-practice">Buena práctica</span>`;
+ const actTag = row.isCorrect
+ ? `<span class="tag-badge tag-ok">${row.actionLabel}</span>`
+ : `<span class="tag-badge tag-err">${row.actionLabel}</span>`;
+ return `
+ <tr>
+ <td><strong>${row.topic}</strong></td>
+ <td>${row.text}</td>
+ <td>${natTag}</td>
+ <td>${actTag}</td>
+ <td>${row.explanation}</td>
+ </tr>
+ `;
+ }).join(``);
+ }
+
+ /* =========================================================
+ CANVAS PHYSICS, COLLISIONS & BAUHAUS RENDERING
+ ========================================================= */
+ function clampAngle(angle) {
+ const minA = -Math.PI + 0.24;
+ const maxA = -0.24;
+ return Math.max(minA, Math.min(maxA, angle));
+ }
+
+ function resizeCanvas() {
+ const wrap = document.getElementById(`canvas-wrap`);
+ if (!wrap || !canvasEl || !ctx2d) return;
+ const rect = wrap.getBoundingClientRect();
+ if (rect.width < 10 || rect.height < 10) return;
+
+ const dpr = Math.min(window.devicePixelRatio || 1, 2);
+ canvasWidth = rect.width;
+ canvasHeight = rect.height;
+ canvasEl.width = Math.floor(canvasWidth * dpr);
+ canvasEl.height = Math.floor(canvasHeight * dpr);
+ ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+ }
+
+ function wrapCardLines(ctx, text, maxWidth) {
+ const words = text.split(` `);
+
+
+
+
+
+
+
+
+ const lines = [];
+ let current = ``;
+ for (let i = 0; i < words.length; i++) {
+ const test = current ? `${current} ${words[i]}` : words[i];
+ if (ctx.measureText(test).width <= maxWidth) {
+ current = test;
+ } else {
+ if (current) lines.push(current);
+ current = words[i];
+ }
+ }
+ if (current) lines.push(current);
+ return lines;
+ }
+
+ function spawnCard() {
+ if (!ctx2d) return;
+ if (state.deck.length === 0) {
+ state.deck = buildShuffledDeck();
+ }
+ const item = state.deck.pop();
+ if (!item) return;
+
+ const cardW = Math.min(258, Math.max(195, canvasWidth * 0.36));
+ ctx2d.font = `600 13px Inter, sans-serif`;
+ const lines = wrapCardLines(ctx2d, item.text, cardW - 24);
+ const cardH = Math.max(66, 30 + lines.length * 17 + 12);
+
+ // Avoid overlapping horizontal X with recent top cards
+ const margin = 16;
+ const maxX = Math.max(margin, canvasWidth - cardW - margin);
+ let x = margin + Math.random() * (maxX - margin);
+ for (let attempt = 0; attempt < 5; attempt++) {
+ const candidate = margin + Math.random() * (maxX - margin);
+ const overlaps = state.cards.some((c) => c.y < 140 && Math.abs(c.x - candidate) < cardW * 0.78);
+ if (!overlaps) {
+ x = candidate;
+ break;
+ }
+ }
+
+ const speedRamp = state.mode === `challenge`
+ ? 44 + Math.min(34, (60 - state.timeLeft) * 0.55)
+ : 38 + Math.min(18, state.elapsedTime * 0.15);
+
+ state.cards.push({
+ data: item,
+ x: x,
+ y: -cardH - 8,
+ w: cardW,
+ h: cardH,
+ lines: lines,
+ vy: speedRamp + Math.random() * 8
+ });
+ }
+
+ function spawnBullet(angle) {
+ if (state.fireCooldown > 0) return;
+ const cx = canvasWidth / 2;
+ const cy = canvasHeight - 36;
+ const barrelLen = 44;
+ const bx = cx + Math.cos(angle) * barrelLen;
+ const by = cy + Math.sin(angle) * barrelLen;
+ const speed = 760;
+
+ state.bullets.push({
+ x: bx,
+ y: by,
+ vx: Math.cos(angle) * speed,
+ vy: Math.sin(angle) * speed,
+ r: 7
+ });
+ state.recoil = 8;
+ state.fireCooldown = 0.18;
+ sfxShoot();
+ }
+
+ function spawnBurst(x, y, color, count) {
+
+
+
+
+
+
+
+
+ for (let i = 0; i < count; i++) {
+ const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+ const spd = 70 + Math.random() * 170;
+ state.particles.push({
+ x: x,
+ y: y,
+ vx: Math.cos(ang) * spd,
+ vy: Math.sin(ang) * spd,
+ size: 5 + Math.random() * 6,
+ life: 0.42 + Math.random() * 0.18,
+ maxLife: 0.55,
+ color: color
+ });
+ }
+ }
+
+ function addFloater(x, y, text, color) {
+ state.floaters.push({
+ x: x,
+ y: y,
+ text: text,
+ color: color,
+ life: 0.95
+ });
+ }
+
+ function resolveCardOutcome(card, wasShot) {
+ const item = card.data;
+ const cx = card.x + card.w / 2;
+ const cy = card.y + card.h / 2;
+
+ if (wasShot && item.isMyth) {
+ // Correct shot!
+ state.streak += 1;
+ if (state.streak > state.bestRunStreak) state.bestRunStreak = state.streak;
+ const pts = Math.round(100 * getMultiplier());
+ state.score += pts;
+ state.mythsDestroyed += 1;
+
+ sfxHitMyth();
+ spawnBurst(cx, cy, PALETTE[`--primary-container`], 12);
+ addFloater(cx, cy, `+${pts}`, PALETTE[`--positive`]);
+
+ updateFeedbackBox({
+ verdictType: `hit-myth`,
+ verdictText: `Mito derribado`,
+ claim: item.text,
+ explanation: item.explanation,
+ category: item.topic,
+ delta: `+${pts} pts`
+ });
+
+ state.missionLog.unshift({
+ topic: item.topic,
+ text: item.text,
+ isMyth: true,
+ actionLabel: `Disparo certero (+${pts})`,
+ isCorrect: true,
+ explanation: item.explanation
+ });
+ } else if (wasShot && !item.isMyth) {
+ // Shot a good practice -> lose life!
+ state.streak = 0;
+ state.lives = Math.max(0, state.lives - 1);
+ state.mistakes += 1;
+
+ sfxError();
+ spawnBurst(cx, cy, PALETTE[`--error`], 12);
+ addFloater(cx, cy, `-1 VIDA`, PALETTE[`--error`]);
+
+ updateFeedbackBox({
+ verdictType: `error`,
+ verdictText: `¡Error! Era una buena práctica`,
+ claim: item.text,
+ explanation: item.explanation,
+ category: item.topic,
+ delta: `-1 vida · Racha en 0`
+ });
+
+
+
+
+
+
+
+
+ state.missionLog.unshift({
+ topic: item.topic,
+ text: item.text,
+ isMyth: false,
+ actionLabel: `Disparo erróneo (-1 vida)`,
+ isCorrect: false,
+ explanation: item.explanation
+ });
+ } else if (!wasShot && !item.isMyth) {
+ // Good practice reached safe zone!
+ state.streak += 1;
+ if (state.streak > state.bestRunStreak) state.bestRunStreak = state.streak;
+ const pts = 25;
+ state.score += pts;
+ state.practicesSaved += 1;
+
+ sfxSafePass();
+ spawnBurst(cx, canvasHeight - 62, PALETTE[`--tertiary`], 7);
+ addFloater(cx, canvasHeight - 75, `+${pts} CRITERIO`, PALETTE[`--tertiary`]);
+
+ updateFeedbackBox({
+ verdictType: `safe-practice`,
+ verdictText: `Buena práctica protegida`,
+ claim: item.text,
+ explanation: item.explanation,
+ category: item.topic,
+ delta: `+${pts} pts`
+ });
+
+ state.missionLog.unshift({
+ topic: item.topic,
+ text: item.text,
+ isMyth: false,
+ actionLabel: `Protegida (+${pts})`,
+ isCorrect: true,
+ explanation: item.explanation
+ });
+ } else {
+ // Myth slipped past defense!
+ state.streak = 0;
+ state.lives = Math.max(0, state.lives - 1);
+ state.mistakes += 1;
+
+ sfxError();
+ spawnBurst(cx, canvasHeight - 62, PALETTE[`--secondary`], 10);
+ addFloater(cx, canvasHeight - 75, `¡MITO INFILTRADO! -1 VIDA`, PALETTE[`--error`]);
+
+ updateFeedbackBox({
+ verdictType: `error`,
+ verdictText: `¡Mito infiltrado!`,
+ claim: item.text,
+ explanation: item.explanation,
+ category: item.topic,
+ delta: `-1 vida · Debías derribarlo`
+ });
+
+ state.missionLog.unshift({
+ topic: item.topic,
+ text: item.text,
+ isMyth: true,
+ actionLabel: `Dejado pasar (-1 vida)`,
+ isCorrect: false,
+ explanation: item.explanation
+ });
+ }
+
+ updateHudUI();
+ renderLearningLog();
+
+ if (state.lives <= 0) {
+ endGame(`lives`);
+ }
+ }
+
+ function updateSimulation(dt) {
+ if (state.phase !== `playing`) return;
+
+
+
+
+
+
+
+
+
+ // Timer
+ state.elapsedTime += dt;
+ if (state.mode === `challenge`) {
+ state.timeLeft -= dt;
+ if (state.timeLeft <= 0) {
+ state.timeLeft = 0;
+ updateHudUI();
+ endGame(`time`);
+ return;
+ }
+ }
+
+ // Cannon movement & cooldown
+ if (state.aimInput !== 0) {
+ state.cannonAngle = clampAngle(state.cannonAngle + state.aimInput * 2.4 * dt);
+ }
+ if (state.recoil > 0) state.recoil = Math.max(0, state.recoil - 36 * dt);
+ if (state.fireCooldown > 0) state.fireCooldown = Math.max(0, state.fireCooldown - dt);
+
+ // Spawning
+ state.spawnTimer -= dt;
+ const maxSimultaneous = state.mode === `challenge` ? 3 : 2;
+ const spawnInterval = state.mode === `challenge`
+ ? Math.max(1.85, 2.8 - (60 - state.timeLeft) * 0.015)
+ : 2.9;
+
+ if (state.spawnTimer <= 0 && state.cards.length < maxSimultaneous) {
+ spawnCard();
+ state.spawnTimer = spawnInterval;
+ }
+
+ // Update bullets & check collisions
+ for (let i = state.bullets.length - 1; i >= 0; i--) {
+ const b = state.bullets[i];
+ b.x += b.vx * dt;
+ b.y += b.vy * dt;
+
+ if (b.x < -20 || b.x > canvasWidth + 20 || b.y < -20 || b.y > canvasHeight + 20) {
+ state.bullets.splice(i, 1);
+ continue;
+ }
+
+ let hitIndex = -1;
+ for (let cIdx = state.cards.length - 1; cIdx >= 0; cIdx--) {
+ const c = state.cards[cIdx];
+ if (b.x >= c.x - b.r && b.x <= c.x + c.w + b.r && b.y >= c.y - b.r && b.y <= c.y + c.h + b.r) {
+ hitIndex = cIdx;
+ break;
+ }
+ }
+
+ if (hitIndex !== -1) {
+ const hitCard = state.cards[hitIndex];
+ state.cards.splice(hitIndex, 1);
+ state.bullets.splice(i, 1);
+ resolveCardOutcome(hitCard, true);
+ if (state.phase !== `playing`) return;
+ }
+ }
+
+ // Update falling cards
+ const defenseLineY = canvasHeight - 66;
+ for (let cIdx = state.cards.length - 1; cIdx >= 0; cIdx--) {
+ const c = state.cards[cIdx];
+ c.y += c.vy * dt;
+ if (c.y + c.h >= defenseLineY) {
+ state.cards.splice(cIdx, 1);
+ resolveCardOutcome(c, false);
+ if (state.phase !== `playing`) return;
+ }
+ }
+
+ // Update particles
+ for (let p = state.particles.length - 1; p >= 0; p--) {
+ const pt = state.particles[p];
+ pt.x += pt.vx * dt;
+ pt.y += pt.vy * dt;
+ pt.life -= dt;
+
+
+
+
+
+
+
+
+ if (pt.life <= 0) state.particles.splice(p, 1);
+ }
+
+ // Update floaters
+ for (let f = state.floaters.length - 1; f >= 0; f--) {
+ const fl = state.floaters[f];
+ fl.y -= 34 * dt;
+ fl.life -= dt;
+ if (fl.life <= 0) state.floaters.splice(f, 1);
+ }
+
+ updateHudUI();
+ }
+
+ function drawCanvas() {
+ if (!ctx2d) return;
+ const ctx = ctx2d;
+
+ // 1. Background paper & Bauhaus architectural grid
+ ctx.fillStyle = PALETTE[`--surface-container-low`];
+ ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+ ctx.strokeStyle = PALETTE[`--outline-variant`];
+ ctx.lineWidth = 1;
+ const step = 40;
+ ctx.beginPath();
+ for (let gx = step; gx < canvasWidth; gx += step) {
+ ctx.moveTo(gx, 0);
+ ctx.lineTo(gx, canvasHeight - 66);
+ }
+ for (let gy = step; gy < canvasHeight - 66; gy += step) {
+ ctx.moveTo(0, gy);
+ ctx.lineTo(canvasWidth, gy);
+ }
+ ctx.stroke();
+
+ // 2. Safe defense line & base zone
+ const defenseLineY = canvasHeight - 66;
+ ctx.fillStyle = PALETTE[`--surface-container-high`];
+ ctx.fillRect(0, defenseLineY, canvasWidth, 66);
+
+ ctx.strokeStyle = PALETTE[`--outline`];
+ ctx.lineWidth = 3;
+ ctx.beginPath();
+ ctx.moveTo(0, defenseLineY);
+ ctx.lineTo(canvasWidth, defenseLineY);
+ ctx.stroke();
+
+ ctx.fillStyle = PALETTE[`--on-surface-variant`];
+ ctx.font = `700 10px "Space Grotesk", sans-serif`;
+ ctx.textAlign = `left`;
+ ctx.fillText(`ZONA DE CRITERIO · LAS BUENAS PRÁCTICAS PASAN AQUÍ`, 12, canvasHeight - 10);
+
+ // 3. Aiming guide dashed line
+ const cx = canvasWidth / 2;
+ const cy = canvasHeight - 36;
+ ctx.save();
+ ctx.strokeStyle = PALETTE[`--tertiary`];
+ ctx.lineWidth = 2;
+ ctx.setLineDash([6, 6]);
+ ctx.beginPath();
+ ctx.moveTo(cx + Math.cos(state.cannonAngle) * 46, cy + Math.sin(state.cannonAngle) * 46);
+ ctx.lineTo(cx + Math.cos(state.cannonAngle) * 260, cy + Math.sin(state.cannonAngle) * 260);
+ ctx.stroke();
+ ctx.restore();
+
+ // 4. Falling Statement Cards (Thick border + hard offset shadow, identical neutral styling so player reads!)
+ for (let i = 0; i < state.cards.length; i++) {
+ const c = state.cards[i];
+
+ // Offset shadow
+ ctx.fillStyle = PALETTE[`--outline`];
+ ctx.fillRect(c.x + 4, c.y + 4, c.w, c.h);
+
+ // Card fill
+ ctx.fillStyle = PALETTE[`--background`];
+ ctx.fillRect(c.x, c.y, c.w, c.h);
+
+
+
+
+
+
+
+
+
+ // Thick border
+ ctx.strokeStyle = PALETTE[`--outline`];
+ ctx.lineWidth = 3;
+ ctx.strokeRect(c.x, c.y, c.w, c.h);
+
+ // Top category strip (black fill, white text)
+ ctx.fillStyle = PALETTE[`--primary`];
+ ctx.fillRect(c.x, c.y, c.w, 22);
+ ctx.fillStyle = PALETTE[`--on-primary`];
+ ctx.font = `700 10px "Space Grotesk", sans-serif`;
+ ctx.textAlign = `left`;
+ ctx.fillText(c.data.topic.toUpperCase(), c.x + 10, c.y + 15);
+
+ // Card statement text
+ ctx.fillStyle = PALETTE[`--on-surface`];
+ ctx.font = `600 13px Inter, sans-serif`;
+ for (let l = 0; l < c.lines.length; l++) {
+ ctx.fillText(c.lines[l], c.x + 12, c.y + 40 + l * 17);
+ }
+ }
+
+ // 5. Projectiles
+ for (let i = 0; i < state.bullets.length; i++) {
+ const b = state.bullets[i];
+ ctx.fillStyle = PALETTE[`--outline`];
+ ctx.fillRect(b.x - b.r + 2, b.y - b.r + 2, b.r * 2, b.r * 2);
+ ctx.fillStyle = PALETTE[`--secondary`];
+ ctx.fillRect(b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
+ ctx.strokeStyle = PALETTE[`--outline`];
+ ctx.lineWidth = 2;
+ ctx.strokeRect(b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
+ }
+
+ // 6. Cannon (Bauhaus geometric turret)
+ ctx.save();
+ ctx.translate(cx, cy);
+
+ // Barrel
+ ctx.save();
+ ctx.rotate(state.cannonAngle);
+ const recoilShift = -state.recoil;
+ ctx.fillStyle = PALETTE[`--outline`];
+ ctx.fillRect(10 + recoilShift + 3, -9 + 3, 38, 18);
+ ctx.fillStyle = PALETTE[`--tertiary`];
+ ctx.fillRect(10 + recoilShift, -9, 38, 18);
+ ctx.strokeStyle = PALETTE[`--outline`];
+ ctx.lineWidth = 3;
+ ctx.strokeRect(10 + recoilShift, -9, 38, 18);
+
+ // Muzzle tip accent
+ ctx.fillStyle = PALETTE[`--primary-container`];
+ ctx.fillRect(42 + recoilShift, -11, 8, 22);
+ ctx.strokeRect(42 + recoilShift, -11, 8, 22);
+ ctx.restore();
+
+ // Turret base circle/octagon
+ ctx.beginPath();
+ ctx.arc(0, 0, 22, Math.PI, 0, false);
+ ctx.lineTo(26, 16);
+ ctx.lineTo(-26, 16);
+ ctx.closePath();
+ ctx.fillStyle = PALETTE[`--primary-container`];
+ ctx.fill();
+ ctx.lineWidth = 3;
+ ctx.strokeStyle = PALETTE[`--outline`];
+ ctx.stroke();
+
+ // Center pivot dot
+ ctx.beginPath();
+ ctx.arc(0, -2, 6, 0, Math.PI * 2);
+ ctx.fillStyle = PALETTE[`--outline`];
+ ctx.fill();
+
+ ctx.restore();
+
+ // 7. Particles
+ for (let i = 0; i < state.particles.length; i++) {
+ const pt = state.particles[i];
+
+
+
+
+
+
+
+
+
+ ctx.save();
+ ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+ ctx.fillStyle = pt.color;
+ ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
+ ctx.strokeStyle = PALETTE[`--outline`];
+ ctx.lineWidth = 1.5;
+ ctx.strokeRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
+ ctx.restore();
+ }
+
+ // 8. Floating score/life tags
+ for (let i = 0; i < state.floaters.length; i++) {
+ const fl = state.floaters[i];
+ ctx.save();
+ ctx.globalAlpha = Math.min(1, fl.life * 1.3);
+ ctx.font = `700 14px "Space Grotesk", sans-serif`;
+ ctx.textAlign = `center`;
+ const w = ctx.measureText(fl.text).width + 14;
+ ctx.fillStyle = PALETTE[`--background`];
+ ctx.fillRect(fl.x - w / 2, fl.y - 16, w, 22);
+ ctx.strokeStyle = PALETTE[`--outline`];
+ ctx.lineWidth = 2;
+ ctx.strokeRect(fl.x - w / 2, fl.y - 16, w, 22);
+ ctx.fillStyle = fl.color;
+ ctx.fillText(fl.text, fl.x, fl.y);
+ ctx.restore();
+ }
+ }
+
+ function gameLoop(ts) {
+ const dt = Math.min(0.05, Math.max(0, (ts - lastTimestamp) / 1000));
+ lastTimestamp = ts;
+ updateSimulation(dt);
+ drawCanvas();
+ animFrameId = requestAnimationFrame(gameLoop);
+ }
+
+ /* =========================================================
+ POINTER & KEYBOARD INPUTS
+ ========================================================= */
+ function aimAtClientPoint(clientX, clientY) {
+ if (!canvasEl) return;
+ const rect = canvasEl.getBoundingClientRect();
+ const px = clientX - rect.left;
+ const py = clientY - rect.top;
+ const cx = canvasWidth / 2;
+ const cy = canvasHeight - 36;
+ const ang = Math.atan2(py - cy, px - cx);
+ state.cannonAngle = clampAngle(ang);
+ }
+
+ function setupInputListeners() {
+ if (canvasEl) {
+ canvasEl.addEventListener(`pointermove`, (e) => {
+ if (state.phase !== `playing`) return;
+ aimAtClientPoint(e.clientX, e.clientY);
+ });
+
+ canvasEl.addEventListener(`pointerdown`, (e) => {
+ if (state.phase !== `playing`) return;
+ aimAtClientPoint(e.clientX, e.clientY);
+ spawnBullet(state.cannonAngle);
+ });
+ }
+
+ window.addEventListener(`keydown`, (e) => {
+ if (state.phase !== `playing` && state.phase !== `paused`) return;
+ const tag = e.target && e.target.tagName;
+ if (tag === `SELECT` || tag === `INPUT` || tag === `TEXTAREA`) return;
+
+ if (e.key === `ArrowLeft` || e.key === `a` || e.key === `A`) {
+ e.preventDefault();
+ state.aimInput = -1;
+ } else if (e.key === `ArrowRight` || e.key === `d` || e.key === `D`) {
+ e.preventDefault();
+ state.aimInput = 1;
+ } else if (e.key === ` ` || e.key === `ArrowUp` || e.key === `w` || e.key === `W`) {
+ if (state.phase === `playing`) {
+
+
+
+
+
+
+
+
+ e.preventDefault();
+ spawnBullet(state.cannonAngle);
+ }
+ } else if (e.key === `p` || e.key === `P`) {
+ e.preventDefault();
+ togglePause();
+ }
+ });
+
+ window.addEventListener(`keyup`, (e) => {
+ if (e.key === `ArrowLeft` || e.key === `a` || e.key === `A`) {
+ if (state.aimInput === -1) state.aimInput = 0;
+ } else if (e.key === `ArrowRight` || e.key === `d` || e.key === `D`) {
+ if (state.aimInput === 1) state.aimInput = 0;
+ }
+ });
+
+ window.addEventListener(`resize`, () => {
+ resizeCanvas();
+ });
+ }
+
+ /* =========================================================
+ INIT
+ ========================================================= */
+ async function initApp() {
+ loadPaletteFromTokens();
+
+ if (window.lucide && typeof window.lucide.createIcons === `function`) {
+ window.lucide.createIcons();
+ }
+
+ canvasEl = document.getElementById(`game-canvas`);
+ if (canvasEl) {
+ ctx2d = canvasEl.getContext(`2d`);
+ }
+
+ resizeCanvas();
+ setupInputListeners();
+ await loadPersistedState();
+ updateHudUI();
+ updateOverlays();
+ updateTopbarControls();
+
+ if (animFrameId) cancelAnimationFrame(animFrameId);
+ lastTimestamp = performance.now();
+ animFrameId = requestAnimationFrame(gameLoop);
+
+ if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+ window.notebookAppApi.notifyAppReady();
+ }
+ }
+
+ document.addEventListener(`DOMContentLoaded`, initApp);
+ </script>
+ </body>
+ </html>

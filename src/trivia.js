@@ -11,6 +11,7 @@ let rankingRows = [];
 let rankingPage = 1;
 let rankingPageSize = 10;
 let rankingQuestionCount = 6;
+let lastResult = null;
 let state = {
   active: false,
   attemptId: null,
@@ -74,6 +75,7 @@ function renderShell() {
             <li>Si el tiempo termina, la pregunta cuenta como incorrecta.</li>
             <li>El ranking se ordena por respuestas correctas y luego por mejor tiempo total.</li>
             <li>Tu nombre solo aparece si lo activas en <strong>Mi cuenta</strong>.</li>
+            <li>También puedes responder con las teclas <strong>1, 2, 3 y 4</strong>.</li>
           </ul>
           <form class="flex flex-col gap-gutter-md" id="trivia-start-form">
             <div class="flex flex-col gap-gutter-xs">
@@ -129,11 +131,14 @@ function renderShell() {
               <div><span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant block">Tiempo total</span><span class="font-headline text-headline-md text-light-primary dark:text-dark-primary" id="trivia-result-time"></span></div>
             </div>
             <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="trivia-result-date"></p>
+            <p class="font-body text-body-md text-light-secondary dark:text-dark-secondary-accent" id="trivia-result-record"></p>
             <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="trivia-result-visibility"></p>
             <div class="flex flex-wrap gap-gutter-sm">
               <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg" id="trivia-play-again" type="button">Jugar otra vez</button>
+              <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg" id="trivia-share" type="button">Compartir resultado</button>
               <a class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg" href="#trivia-ranking-card">Ver ranking</a>
             </div>
+            <p class="form-status" data-state="info" id="trivia-share-status" role="status"></p>
           </div>
         </div>
       </div>
@@ -356,6 +361,7 @@ function showQuestion(question, meta) {
       button.type = 'button';
       button.className = 'trivia-option';
       button.textContent = option;
+      button.setAttribute('aria-keyshortcuts', String(index + 1));
       button.addEventListener('click', () => submitAnswer(index));
       options.appendChild(button);
     });
@@ -438,7 +444,32 @@ async function submitAnswer(selectedIndex, timedOut = false) {
   });
 }
 
+async function shareLastResult() {
+  const status = document.getElementById('trivia-share-status');
+  if (!lastResult) return;
+  const topic = topics.find((item) => item.slug === (state.topic || ''))?.name || 'OTACE CA';
+  const text = `Hice ${lastResult.score}/${lastResult.total} en la Trivia de ${topic} de OTACE CA. ¿Te animas?`;
+  const url = `${window.location.origin}/trivia.html`;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: 'Trivia OTACE CA', text, url });
+      setStatus(status, 'Resultado compartido.', 'success');
+      return;
+    }
+    await navigator.clipboard.writeText(`${text} ${url}`);
+    setStatus(status, 'Resultado copiado al portapapeles.', 'success');
+  } catch (error) {
+    if (error?.name === 'AbortError') return;
+    try {
+      window.prompt('Copia tu resultado:', `${text} ${url}`);
+    } catch (promptError) {
+      setStatus(status, 'No se pudo compartir el resultado.', 'error');
+    }
+  }
+}
+
 function showResult(result) {
+  lastResult = result;
   clearTimer();
   state.active = false;
   disableOptions();
@@ -453,6 +484,37 @@ function showResult(result) {
   if (score) score.textContent = `${result.score} / ${result.total}`;
   if (time) time.textContent = formatTime(result.total_time_ms);
   if (date) date.textContent = `Fecha del test: ${formatDate(result.completed_at)}`;
+
+  const record = document.getElementById('trivia-result-record');
+  if (record) {
+    const topic = state.topic || 'general';
+    const key = `otace_trivia_best_${topic}_${result.total}`;
+    let previous = null;
+    try {
+      previous = JSON.parse(localStorage.getItem(key) || 'null');
+    } catch (error) {
+      previous = null;
+    }
+    const isBetter = !previous
+      || result.score > Number(previous.score || 0)
+      || (result.score === Number(previous.score || 0)
+        && Number(result.total_time_ms || 0) < Number(previous.total_time_ms || Number.POSITIVE_INFINITY));
+    if (isBetter) {
+      try {
+        localStorage.setItem(key, JSON.stringify({
+          score: result.score,
+          total: result.total,
+          total_time_ms: result.total_time_ms,
+          completed_at: result.completed_at,
+        }));
+      } catch (error) {
+        // La marca personal es opcional.
+      }
+      record.textContent = `Nuevo récord personal: ${result.score}/${result.total} en este tema.`;
+    } else {
+      record.textContent = `Tu mejor marca personal en este tema: ${previous.score}/${previous.total}.`;
+    }
+  }
   if (visibility) {
     const profile = getAuthState().profile;
     visibility.textContent = profile?.ranking_visible
@@ -776,6 +838,18 @@ function bindEvents() {
   document.getElementById('ranking-page-next')?.addEventListener('click', () => {
     rankingPage += 1;
     renderRankingPage();
+  });
+  document.getElementById('trivia-share')?.addEventListener('click', shareLastResult);
+
+  window.addEventListener('keydown', (event) => {
+    if (!state.active || state.answerPending) return;
+    const tag = event.target && event.target.tagName;
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    if (!['1', '2', '3', '4'].includes(event.key)) return;
+    const option = document.getElementById('trivia-options')?.children[Number(event.key) - 1];
+    if (!option || option.disabled) return;
+    event.preventDefault();
+    option.click();
   });
 
   playAgain?.addEventListener('click', () => {
