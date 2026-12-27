@@ -147,11 +147,12 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 - [x] **A-11** Mostrar un ojo en cada fila del ranking y avisar cuando la cuenta actual no tiene intentos.
   - Hecho: ojo visible en todas las filas; solo se activa en la fila de la cuenta conectada. Las demás quedan bloqueadas por privacidad.
   - Hecho: aviso con el correo de la cuenta actual cuando no hay un intento suyo en el filtro.
-- [ ] **T-05** Unificar las cuentas duplicadas de Lornis (`lhervi@gmail.com`, `lornishervilla@gmail.com`, `lornisdev@gmail.com`).
-  - Pendiente de decisión del propietario; lornisdev es superadmin y tiene los intentos. Las otras dos no tienen intentos.
+- [ ] **T-05** Unificar las cuentas duplicadas de Lornis en la cuenta de Google `lornis.dev@gmail.com`.
+  - Hecho: `lornis.dev@gmail.com` es superadmin; `lhervi@gmail.com` y `lornishervilla@gmail.com` eliminadas; `lornisdev@gmail.com` conserva sus 2 intentos y quedó oculta.
+  - Pendiente: aplicar `supabase/migrations/20261227000000_unify_lornis_accounts.sql` para transferir los intentos; después eliminar `lornisdev@gmail.com`.
 
 ## Recomendación de orden
 
-1. Definir T-05 (qué cuenta conservar) y C-01C.
-2. O-05, T-03, S-02, S-04 y O-02.
-3. Implementar C-01C y C-02.
+1. Aplicar la transferencia de T-05 y eliminar la cuenta antigua.
+2. C-01C (la última pieza grande de código) y C-02.
+3. O-05, T-03, S-02, S-04 y O-02.
