@@ -1486,28 +1486,6 @@ a.program-title:hover, a.program-title:focus-visible { text-decoration: underlin
 .catalog-topic-grid .catalog-subtopics > li::before { top: 7px; width: 4px; height: 4px; background: #8f94ad; }
 .dark .catalog-topic-grid .catalog-subtopics > li::before { background: #7f88a8; }
 
-/* C-01C: enlace a la página estática del curso */
-.catalog-course-page-link { margin: 0 0 14px; }
-.catalog-course-page-link a { color: #3c3b6e; font-family: "Inter Variable", sans-serif; font-size: 12px; font-weight: 700; text-underline-offset: 3px; }
-.catalog-course-page-link a:hover, .catalog-course-page-link a:focus-visible { text-decoration: underline; }
-.dark .catalog-course-page-link a { color: #c8cbe8; }
-
-/* C-01C: página estática de cada curso */
-.course-page .catalog-course-list { max-width: 980px; margin: 0 auto; }
-.course-page .catalog-course { padding: 0; }
-.course-page .catalog-course-head { padding: 24px 20px 8px; }
-.course-page .program-title { margin: 0; }
-.course-page .course-page-content { display: block; }
-.course-page-back { color: #3c3b6e; font-weight: 700; text-underline-offset: 3px; }
-.dark .course-page-back { color: #c8cbe8; }
-.course-page-actions { display: flex; flex-wrap: wrap; gap: 12px; max-width: 980px; margin: 10px auto 0; padding: 0 20px 40px; }
-.course-page-action, .course-page-action-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 8px; font-family: "Inter Variable", sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; text-align: center; }
-.course-page-action-primary { background: #b22234; color: #ffffff; }
-.dark .course-page-action-primary { background: #e5484d; color: #ffffff; }
-.course-page-action { border: 1px solid #161a30; color: #161a30; }
-.dark .course-page-action { border-color: #e8ecf2; color: #e8ecf2; }
-.course-page-action:hover, .course-page-action-primary:hover { text-decoration: underline; text-underline-offset: 3px; }
-
 /* A-12: paginación de participantes del ranking */
 .ranking-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.25rem; }
 .ranking-pagination-summary { margin: 0; color: #42455d; font-family: "Inter Variable", sans-serif; font-size: 12px; }

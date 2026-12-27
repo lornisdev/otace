@@ -58,8 +58,9 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
   - Hecho: «Ver catálogo» y el enlace «Catálogo» del footer abren nueva pestaña en escritorio y mantienen la misma pestaña en móvil.
 - [x] **C-01B** Que cada curso tenga un enlace al catálogo con su ancla (`#formacion-01`, `#charla-01`, `#formacion-ia`) y se abra en pestaña nueva en escritorio.
   - Hecho: 29 títulos del inicio enlazados a su ficha; el catálogo abre el detalle al llegar por ancla; nueva pestaña solo en escritorio.
-- [x] **C-01C** Crear una página independiente por curso.
-  - Hecho: el build genera 29 páginas estáticas en `/cursos/<id>.html` con título, descripción, canonical, JSON-LD de `Course` y sitemap. La ficha dentro de la app sigue siendo el acordeón del catálogo; debajo de «Ver ficha» se añadió «Ver página del curso», que abre la página estática en otra pestaña. El contenido de la página y de la ficha es el mismo.
+- [x] **C-01C** Páginas independientes por curso (retirado).
+  - Se implementaron 29 páginas estáticas, pero se confirmó que el contenido era idéntico al de la ficha y que el único beneficio posible era SEO/URL compartible. El propietario decidió retirarlas.
+  - Hecho: eliminadas las páginas generadas, los enlaces «Ver página del curso», el generador, los estilos, la entrada del sitemap y el `postbuild`.
 - [x] **C-02** Incluir en las fichas HTML los subpuntos de cada tema que están en el PDF.
   - Hecho: los 18 programas de formación incorporan los subtemas del PDF; el programa 12 se separó en sus 5 temas reales. El programa de IA ya tenía sus bloques detallados.
 - [x] **C-03** Revisar en escritorio y móvil el comportamiento de la nueva pestaña.
@@ -115,7 +116,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 - [x] Trivia: migraciones ejecutadas por el propietario y backend verificado.
 - [x] Trivia: acceso con email como método principal; Google opcional posterior.
-- [x] Cursos: C-01A, C-01B, C-01C y C-02 hechos.
+- [x] Cursos: C-01A, C-01B y C-02 hechos; C-01C retirado.
 - [x] No eliminar las cuentas adicionales de prueba; `lornis.dev@gmail.com` y `lornisdev@gmail.com` se consideran la misma persona de Google. No aplicar la transferencia de T-05.
 - [ ] ¿Aprobamos la Política de Privacidad y los datos legales?
 - [ ] ¿Vercel Hobby o Vercel Pro/otro hosting?
@@ -154,7 +155,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 - [x] **N-09** Mover «Ver catálogo» y «Descargar PDF» debajo de «Inteligencia artificial para profesionales» y antes de «Solicitar información».
   - Hecho y verificado en escritorio y móvil; el orden es IA → botones → Solicitar información.
 - [x] **N-10** Añadir «Ver página del curso» debajo de «Ver ficha» y abrirla en otra pestaña.
-  - Hecho: 29 enlaces con destino `_blank`; cada uno abre su página estática.
+  - Revertido por decisión del propietario: los enlaces y las páginas se eliminaron; solo queda la ficha del catálogo.
 - [x] **T-05** (cerrado por indicación del propietario) No eliminar cuentas adicionales.
   - Decisión: `lornis.dev@gmail.com` y `lornisdev@gmail.com` se usan para pruebas y se consideran la misma persona de Google, aunque Supabase las trate como usuarios distintos. `lornis.dev` es superadmin y `lornisdev` conserva sus 2 intentos.
   - Aviso: `lhervi@gmail.com` y `lornishervilla@gmail.com` se eliminaron antes de esta indicación; no hay datos de intentos perdidos y se pueden recrear iniciando sesión con Google. No se elimina ninguna cuenta más.
@@ -162,6 +163,6 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 
 ## Recomendación de orden
 
-1. Revisar C-01C/C-02 y las cuentas de prueba; no eliminar ninguna.
+1. C-01C retirado; C-02 terminado. Revisar las cuentas de prueba; no eliminar ninguna.
 2. O-05, T-03, S-02, S-04 y O-02.
 3. Testimonios reales y revisión legal (P-01) cuando corresponda.
