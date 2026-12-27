@@ -191,6 +191,6 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
   - Hecho: pestañas Jugar / Bitácora / Récords / Guía; la retroalimentación sigue en el panel lateral. El engranaje de configuración pausa la partida y agrupa tema, sonido y velocidad.
   - Hecho: botón de tema claro/oscuro, texto de los retos a 18 px con tarjetas más anchas y velocidad de caída reducida por defecto al 55 %.
   - Hecho: al cambiar de pestaña o abrir configuración durante una misión, la partida se pausa para no perderla.
-- [ ] **J-09** Activar el control de velocidad por superadmin.
-  - Hecho: RPC `get_arcade_config` y `set_arcade_fall_speed`, con comprobación de superadmin.
-  - Pendiente: aplicar `supabase/migrations/20261227030000_arcade_config.sql`; mientras tanto la velocidad por defecto sigue siendo 0.55 y el control solo aparece cuando el RPC está disponible.
+- [x] **J-09** Activar el control de velocidad por superadmin.
+  - Hecho: migración aplicada por el propietario; verificados `get_arcade_config` y `set_arcade_fall_speed`.
+  - Verificado: anónimo recibe `can_edit:false`; superadmin recibe `can_edit:true` y el control aparece en Configuración. La velocidad actual es 0.55×.
