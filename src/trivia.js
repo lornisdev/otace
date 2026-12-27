@@ -137,7 +137,7 @@ function renderShell() {
       <div class="platform-card flex flex-col gap-gutter-md" id="trivia-ranking-card">
         <div class="flex flex-col gap-gutter-xs">
           <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Ranking</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Top 10 por periodo. Mejor intento por participante; si hay empate en aciertos, gana el menor tiempo total. Los nombres se muestran por defecto; cada dueño puede aparecer como Anónimo.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Top 10 por periodo. Mejor intento por participante; si hay empate en aciertos, gana el menor tiempo total. Cada fila tiene un ojo; solo el dueño de esa cuenta puede decidir si aparece con su nombre o como Anónimo.</p>
         </div>
         <div class="flex flex-wrap items-end gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs min-w-[180px] flex-1">
@@ -169,6 +169,7 @@ function renderShell() {
           </table>
         </div>
         <p class="form-status" data-state="info" id="ranking-status" role="status"></p>
+        <p class="form-status" data-state="info" id="ranking-self-note" role="status" hidden></p>
       </div>
     </div>
   `;
@@ -489,6 +490,19 @@ async function loadRanking() {
     return;
   }
 
+  const selfNote = document.getElementById('ranking-self-note');
+  const hasSelf = data.some((row) => row.is_current_user === true);
+  if (selfNote) {
+    if (!hasSelf) {
+      const account = getAuthState().profile?.email || getAuthState().user?.email || 'actual';
+      selfNote.textContent = `No hay un intento de la cuenta ${account} en este ranking. Las filas visibles son de otras cuentas, aunque tengan el mismo nombre. Si ya jugaste, inicia sesión con la cuenta que hizo el intento; si no, completa una trivia con esta cuenta.`;
+      selfNote.hidden = false;
+    } else {
+      selfNote.hidden = true;
+      selfNote.textContent = '';
+    }
+  }
+
   data.forEach((row) => {
     const tr = document.createElement('tr');
 
@@ -505,16 +519,27 @@ async function loadRanking() {
     name.textContent = row.display_name || 'Participante';
     nameWrap.appendChild(name);
 
-    if (row.is_current_user === true) {
-      const currentlyVisible = getAuthState().profile?.ranking_visible !== false;
-      const visibilityButton = document.createElement('button');
-      visibilityButton.type = 'button';
-      visibilityButton.className = 'ranking-visibility-toggle';
-      visibilityButton.title = currentlyVisible ? 'Ocultar' : 'Mostrar';
-      visibilityButton.setAttribute('aria-label', currentlyVisible ? 'Ocultar mi nombre' : 'Mostrar mi nombre');
-      visibilityButton.innerHTML = currentlyVisible
-        ? '<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>'
-        : '<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="m3 3 18 18"></path><path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3.2 4.1"></path><path d="M6.6 6.7C3.8 8.5 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.2"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>';
+    const isOwner = row.is_current_user === true;
+    const currentlyVisible = isOwner
+      ? getAuthState().profile?.ranking_visible !== false
+      : row.display_name !== 'Anónimo';
+    const visibilityButton = document.createElement('button');
+    visibilityButton.type = 'button';
+    visibilityButton.className = 'ranking-visibility-toggle';
+    visibilityButton.disabled = !isOwner;
+    visibilityButton.title = isOwner
+      ? currentlyVisible ? 'Ocultar' : 'Mostrar'
+      : 'Solo el dueño de esta cuenta puede cambiar su nombre';
+    visibilityButton.setAttribute(
+      'aria-label',
+      isOwner
+        ? currentlyVisible ? 'Ocultar mi nombre' : 'Mostrar mi nombre'
+        : 'Solo el dueño de esta cuenta puede cambiar su nombre'
+    );
+    visibilityButton.innerHTML = currentlyVisible
+      ? '<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>'
+      : '<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="m3 3 18 18"></path><path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3.2 4.1"></path><path d="M6.6 6.7C3.8 8.5 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.2"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>';
+    if (isOwner) {
       visibilityButton.addEventListener('click', async () => {
         const user = getAuthState().user;
         if (!user) return;
@@ -533,8 +558,8 @@ async function loadRanking() {
         await refreshAuthState();
         await loadRanking();
       });
-      nameWrap.appendChild(visibilityButton);
     }
+    nameWrap.appendChild(visibilityButton);
 
     nameCell.appendChild(nameWrap);
     tr.appendChild(nameCell);

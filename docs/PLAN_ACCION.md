@@ -142,12 +142,16 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
   - Hecho: `#quienes-somos` y `#filosofia` movidos a `/nosotros.html`; el inicio queda con hero, enfoque, catálogo, contacto y comunidad. Navegación actualizada a «Nosotros».
 - [x] **A-09** Mostrar los nombres en el ranking por defecto y permitir ocultarlos desde la propia fila.
   - Hecho: migración aplicada; visibilidad por defecto y control en la fila del dueño. El control se refinó en A-10.
-- [ ] **A-10** Reemplazar el texto por un icono de ojo y mostrar «Anónimo» al ocultar.
-  - Código listo: icono de ojo con tooltip Ocultar/Mostrar, nombre «Anónimo» al ocultar y función que incluye a todos los participantes.
-  - Pendiente: aplicar `supabase/migrations/20261224010000_ranking_anonymous.sql` en Supabase.
+- [x] **A-10** Reemplazar el texto por un icono de ojo y mostrar «Anónimo» al ocultar.
+  - Hecho: migración aplicada y verificada; la función ya incluye a todos y devuelve «Anónimo» para los nombres ocultos.
+- [x] **A-11** Mostrar un ojo en cada fila del ranking y avisar cuando la cuenta actual no tiene intentos.
+  - Hecho: ojo visible en todas las filas; solo se activa en la fila de la cuenta conectada. Las demás quedan bloqueadas por privacidad.
+  - Hecho: aviso con el correo de la cuenta actual cuando no hay un intento suyo en el filtro.
+- [ ] **T-05** Unificar las cuentas duplicadas de Lornis (`lhervi@gmail.com`, `lornishervilla@gmail.com`, `lornisdev@gmail.com`).
+  - Pendiente de decisión del propietario; lornisdev es superadmin y tiene los intentos. Las otras dos no tienen intentos.
 
 ## Recomendación de orden
 
-1. Aplicar la migración de A-10.
+1. Definir T-05 (qué cuenta conservar) y C-01C.
 2. O-05, T-03, S-02, S-04 y O-02.
-3. Definir e implementar C-01C con el enfoque estático + modal, y C-02.
+3. Implementar C-01C y C-02.
