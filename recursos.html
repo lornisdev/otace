@@ -113,9 +113,23 @@
 <a class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" href="./juego.html">Jugar Caza-Mitos</a>
 </article>
 </div>
+<div class="platform-card flex flex-col gap-gutter-md" id="ranking-caza-mitos">
+<div class="flex flex-col gap-gutter-xs">
+<p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent">Ranking</p>
+<h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Mejores puntajes de Caza-Mitos</h2>
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Los mejores puntajes del modo desafío. Si tu nombre está oculto en Mi cuenta, aparecerás como Anónimo.</p>
+</div>
+<div class="overflow-x-auto">
+<table class="platform-table">
+<thead><tr><th>#</th><th>Participante</th><th>Puntaje</th><th>Precisión</th><th>Tema</th></tr></thead>
+<tbody id="arcade-ranking-body"></tbody>
+</table>
+</div>
+<p class="form-status" data-state="info" id="arcade-ranking-status" role="status">Cargando ranking…</p>
+</div>
 <div class="platform-card flex flex-col gap-gutter-sm">
 <p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent">Acceso</p>
-<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">La trivia te pedirá iniciar sesión para guardar tu historial y participar en el ranking. Si aún no tienes cuenta, puedes crearla desde el mismo diálogo de acceso.</p>
+<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">La trivia y el ranking de Caza-Mitos te pedirán iniciar sesión para guardar tu historial y participar. Puedes jugar Caza-Mitos sin cuenta; para guardar tu puntaje, entra desde este diálogo. Si aún no tienes cuenta, puedes crearla aquí.</p>
 <div><button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-auth-open="true" type="button">Entrar o crear cuenta</button></div>
 </div>
 </div>
@@ -237,4 +251,5 @@ Continuar con Google
 </div>
 </dialog>
 <script src="/src/main.js" type="module"></script>
+<script src="/src/recursos-page.js" type="module"></script>
 </body></html>

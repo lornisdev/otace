@@ -131,6 +131,8 @@
 
  
  .game-back { width: 100%; }
+ .ranking-submit-status { margin: var(--space-md) 0 0; color: var(--on-surface-variant); font-family: var(--font-body); font-size: var(--body-size); }
+ .ranking-submit-status a { color: var(--tertiary); font-weight: 600; text-underline-offset: 3px; }
  .game-back-link { color: var(--primary); font-family: var(--font-label); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
  .game-back-link:hover, .game-back-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
  .game-back-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--rounded); }
@@ -1289,6 +1291,8 @@
  <div class="badges-earned-row" id="go-badges"></div>
  </div>
 
+ <p class="ranking-submit-status" id="go-ranking-status" role="status"></p>
+
  <div class="overlay-actions">
  <button type="button" class="btn" onclick="scrollToLog()">
  <i data-lucide="clipboard-list" width="16" height="16" aria-hidden="true"></i>
@@ -2173,6 +2177,18 @@
  renderSidebarStats();
  renderLearningLog();
  persistState();
+ if (window.otaceArcade && typeof window.otaceArcade.submitScore === `function`) {
+ window.otaceArcade.submitScore({
+ score: state.score,
+ accuracy,
+ mode: state.mode,
+ topic: state.topic,
+ mythsDestroyed: state.mythsDestroyed,
+ practicesSaved: state.practicesSaved,
+ mistakes: state.mistakes,
+ reason
+ });
+ }
  }
 
  function updateOverlays() {
