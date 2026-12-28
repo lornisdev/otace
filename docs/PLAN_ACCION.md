@@ -188,7 +188,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
 ## Recomendación de orden
 
 1. C-01C retirado; C-02 terminado. Recursos para miembros y Caza-Mitos integrados. Revisar las cuentas de prueba; no eliminar ninguna.
-2. Aplicar la migración de J-07. Después O-05, T-03, S-02, S-04 y O-02.
+2. Después O-05, T-03, S-02, S-04 y O-02.
 3. Testimonios reales y revisión legal (P-01) cuando corresponda.
 - [x] **J-08** Rediseñar la interfaz de Caza-Mitos para hacerla menos densa y más legible.
   - Hecho: pestañas Jugar / Bitácora / Récords / Guía; la retroalimentación sigue en el panel lateral. El engranaje de configuración pausa la partida y agrupa tema, sonido y velocidad.
@@ -210,5 +210,7 @@ Revisión actual: «Ver catálogo» abre `/catalogo.html` en la misma pestaña y
   - Hecho: migración aplicada; políticas `arcade_scores_insert_own` y `arcade_scores_select_own` verificadas.
   - Verificado en producción: `lornis.dev` (sin actividades) recibe la invitación; `lornisdev` (con 2 intentos de trivia) no la recibe. Ambos rankings cargan.
 
-- [ ] **J-14** Aplicar la migración de J-07.
-  - Pendiente: ejecutar `supabase/migrations/20261227050000_trivia_feedback_practice.sql`. Hasta aplicarla, la trivia con ranking mantiene el flujo anterior como respaldo y el modo práctica avisa de que aún no está disponible.
+- [x] **J-14** Aplicar la migración de J-07.
+  - Hecho: migración aplicada; verificados `mark_trivia_practice`, `begin_trivia_question` y `submit_trivia_answer_feedback`.
+  - Verificado: una práctica real se guarda con estado `practice`, puntaje 6/6 y no aparece en el ranking; el ranking conserva su máximo anterior de 5.
+  - Nota: la verificación dejó un intento de práctica 6/6 en la cuenta `lornisdev`; no afecta el ranking.
