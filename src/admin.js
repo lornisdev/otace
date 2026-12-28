@@ -534,7 +534,7 @@ async function loadHistory() {
   attempts.forEach((attempt) => {
     const user = users.get(attempt.user_id);
     const tr = document.createElement('tr');
-    const statusLabel = attempt.status === 'completed' ? 'Completado' : attempt.status === 'abandoned' ? 'Abandonado' : 'En curso';
+    const statusLabel = attempt.status === 'completed' ? 'Completado' : attempt.status === 'practice' ? 'Práctica' : attempt.status === 'abandoned' ? 'Abandonado' : 'En curso';
     const values = [
       user?.display_name || user?.email || 'Participante',
       topicNames.get(attempt.topic_slug) || attempt.topic_slug || 'Trivia',

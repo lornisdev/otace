@@ -12,6 +12,7 @@ let rankingPage = 1;
 let rankingPageSize = 10;
 let rankingQuestionCount = 6;
 let lastResult = null;
+let pendingTriviaResult = null;
 let state = {
   active: false,
   attemptId: null,
@@ -24,7 +25,75 @@ let state = {
   answerPending: false,
   timerId: null,
   deadline: 0,
+  practice: false,
+  streak: 0,
+  bestStreak: 0,
 };
+
+const TRIVIA_BADGES = [
+  { id: 'first_game', label: 'Primera trivia', desc: 'Completa tu primera trivia.' },
+  { id: 'sharp_eye', label: 'Ojo clínico 85%+', desc: 'Acierta al menos el 85 % de las preguntas.' },
+  { id: 'perfect', label: 'Perfecta', desc: 'Acierta todas las preguntas.' },
+  { id: 'streak_5', label: 'Racha ×5', desc: 'Consigue cinco respuestas correctas seguidas.' },
+  { id: 'ten_hits', label: 'Diez aciertos', desc: 'Consigue diez o más aciertos en una trivia.' },
+  { id: 'constant', label: 'Constante', desc: 'Completa tres trivias.' },
+  { id: 'practice', label: 'En práctica', desc: 'Completa una trivia en modo práctica.' },
+];
+
+function getSelectedMode() {
+  return document.querySelector('input[name="trivia-mode"]:checked')?.value === 'practice' ? 'practice' : 'challenge';
+}
+
+function readTriviaBadges() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('otace_trivia_badges_v1') || 'null');
+    if (saved && Array.isArray(saved.unlocked)) return saved;
+  } catch (error) {
+    // Si el almacenamiento local no está disponible, se usan insignias de sesión.
+  }
+  return { games: 0, practiceGames: 0, unlocked: [] };
+}
+
+function awardTriviaBadges(result) {
+  const data = readTriviaBadges();
+  data.games = Number(data.games || 0) + 1;
+  if (result.practice) data.practiceGames = Number(data.practiceGames || 0) + 1;
+  const added = [];
+  const add = (id) => {
+    if (!data.unlocked.includes(id)) {
+      data.unlocked.push(id);
+      added.push(id);
+    }
+  };
+
+  add('first_game');
+  if (result.total > 0 && result.score === result.total) add('perfect');
+  if (result.total > 0 && result.score / result.total >= 0.85) add('sharp_eye');
+  if (Number(state.bestStreak || 0) >= 5) add('streak_5');
+  if (result.score >= 10) add('ten_hits');
+  if (data.games >= 3) add('constant');
+  if (result.practice) add('practice');
+
+  try {
+    localStorage.setItem('otace_trivia_badges_v1', JSON.stringify(data));
+  } catch (error) {
+    // Las insignias son locales; no bloquean el resultado si storage falla.
+  }
+  return { data, added };
+}
+
+function renderTriviaBadges({ data, added }) {
+  const container = document.getElementById('trivia-result-badges');
+  if (!container) return;
+  container.innerHTML = '';
+  TRIVIA_BADGES.filter((badge) => data.unlocked.includes(badge.id)).forEach((badge) => {
+    const chip = document.createElement('span');
+    chip.className = 'inline-flex items-center gap-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-3 py-1 font-label text-label-md text-light-primary dark:text-dark-primary';
+    chip.title = badge.desc;
+    chip.textContent = `${added.includes(badge.id) ? '★ ' : ''}${badge.label}`;
+    container.appendChild(chip);
+  });
+}
 
 function formatTime(ms) {
   if (!Number.isFinite(ms)) return '—';
@@ -75,6 +144,7 @@ function renderShell() {
             <li>Si el tiempo termina, la pregunta cuenta como incorrecta.</li>
             <li>El ranking se ordena por respuestas correctas y luego por mejor tiempo total.</li>
             <li>Tu nombre solo aparece si lo activas en <strong>Mi cuenta</strong>.</li>
+            <li>Modo práctica: sin límite de tiempo y no entra al ranking.</li>
             <li>También puedes responder con las teclas <strong>1, 2, 3 y 4</strong>.</li>
           </ul>
           <form class="flex flex-col gap-gutter-md" id="trivia-start-form">
@@ -90,6 +160,13 @@ function renderShell() {
                 <label class="trivia-option !min-h-[48px] items-center justify-center cursor-pointer"><input class="mr-2" name="trivia-count" type="radio" value="6" checked/>6</label>
                 <label class="trivia-option !min-h-[48px] items-center justify-center cursor-pointer"><input class="mr-2" name="trivia-count" type="radio" value="12"/>12</label>
                 <label class="trivia-option !min-h-[48px] items-center justify-center cursor-pointer"><input class="mr-2" name="trivia-count" type="radio" value="20"/>20</label>
+              </div>
+            </fieldset>
+            <fieldset class="flex flex-col gap-gutter-sm">
+              <legend class="form-label">Modalidad</legend>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <label class="trivia-option !min-h-[48px] items-center justify-center cursor-pointer"><input class="mr-2" name="trivia-mode" type="radio" value="challenge" checked/>Con ranking</label>
+                <label class="trivia-option !min-h-[48px] items-center justify-center cursor-pointer"><input class="mr-2" name="trivia-mode" type="radio" value="practice"/>Práctica</label>
               </div>
             </fieldset>
             <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg transition-opacity hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed" id="trivia-start-button" type="submit">Comenzar trivia</button>
@@ -120,18 +197,27 @@ function renderShell() {
             </div>
             <p class="font-body text-body-lg text-light-primary dark:text-dark-primary text-pretty" id="trivia-question"></p>
             <div class="flex flex-col gap-gutter-sm" id="trivia-options"></div>
+            <div class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm" id="trivia-feedback" hidden aria-live="polite">
+              <p class="font-label text-label-lg text-light-primary dark:text-dark-primary" id="trivia-feedback-verdict"></p>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="trivia-feedback-answer"></p>
+              <button class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-md border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-md w-fit" id="trivia-feedback-next" type="button">Siguiente</button>
+            </div>
             <p class="form-status" data-state="info" id="trivia-game-status" role="status"></p>
           </div>
 
           <div class="platform-card flex flex-col gap-gutter-md" hidden id="trivia-result">
             <p class="font-label text-label-md text-light-secondary dark:text-dark-secondary-accent">Partida completada</p>
-            <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">Resultado</h3>
+            <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" id="trivia-result-title">Resultado</h3>
             <div class="grid grid-cols-2 gap-gutter-md">
               <div><span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant block">Aciertos</span><span class="font-headline text-headline-md text-light-primary dark:text-dark-primary" id="trivia-result-score"></span></div>
               <div><span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant block">Tiempo total</span><span class="font-headline text-headline-md text-light-primary dark:text-dark-primary" id="trivia-result-time"></span></div>
             </div>
             <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="trivia-result-date"></p>
             <p class="font-body text-body-md text-light-secondary dark:text-dark-secondary-accent" id="trivia-result-record"></p>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant block">Insignias</span>
+              <div class="flex flex-wrap gap-gutter-xs" id="trivia-result-badges"></div>
+            </div>
             <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" id="trivia-result-visibility"></p>
             <div class="flex flex-wrap gap-gutter-sm">
               <button class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg" id="trivia-play-again" type="button">Jugar otra vez</button>
@@ -294,6 +380,13 @@ function clearTimer() {
 }
 
 function updateTimer() {
+  if (state.practice) {
+    const fill = document.getElementById('trivia-timer-fill');
+    const label = document.getElementById('trivia-timer-label');
+    if (fill) fill.style.width = '100%';
+    if (label) label.textContent = 'Sin límite';
+    return;
+  }
   const remaining = Math.max(0, state.deadline - performance.now());
   const fill = document.getElementById('trivia-timer-fill');
   const label = document.getElementById('trivia-timer-label');
@@ -311,6 +404,13 @@ function updateTimer() {
 function beginTimer(seconds) {
   clearTimer();
   state.seconds = seconds;
+  if (state.practice) {
+    const fill = document.getElementById('trivia-timer-fill');
+    const label = document.getElementById('trivia-timer-label');
+    if (fill) fill.style.width = '100%';
+    if (label) label.textContent = 'Sin límite';
+    return;
+  }
   state.deadline = performance.now() + seconds * 1000;
   updateTimer();
   state.timerId = window.setInterval(updateTimer, 60);
@@ -330,6 +430,11 @@ function showQuestion(question, meta) {
   state.index = meta.index;
   state.score = meta.score;
   state.seconds = meta.seconds;
+  state.practice = Boolean(meta.practice ?? state.practice);
+  const feedbackPanel = document.getElementById('trivia-feedback');
+  if (feedbackPanel) feedbackPanel.hidden = true;
+  const feedbackNext = document.getElementById('trivia-feedback-next');
+  if (feedbackNext) feedbackNext.disabled = false;
 
   if (startForm()) {
     document.querySelectorAll('#trivia-start-form input, #trivia-start-form select, #trivia-start-form button').forEach((control) => {
@@ -384,7 +489,13 @@ function resetToStart() {
     answerPending: false,
     timerId: null,
     deadline: 0,
+    practice: false,
+    streak: 0,
+    bestStreak: 0,
   };
+  pendingTriviaResult = null;
+  const feedbackPanel = document.getElementById('trivia-feedback');
+  if (feedbackPanel) feedbackPanel.hidden = true;
 
   if (startForm()) {
     document.querySelectorAll('#trivia-start-form input, #trivia-start-form select, #trivia-start-form button').forEach((control) => {
@@ -395,6 +506,83 @@ function resetToStart() {
   if (resultPanel()) resultPanel().hidden = true;
   if (placeholder()) placeholder().hidden = false;
   setStatus(document.getElementById('trivia-game-status'), '');
+}
+
+function isMissingRpc(error) {
+  return Boolean(error) && (
+    error.code === 'PGRST202'
+    || /could not find the function|does not exist/i.test(`${error.message || ''}`)
+  );
+}
+
+function showFeedback(feedback, done) {
+  const panel = document.getElementById('trivia-feedback');
+  const verdict = document.getElementById('trivia-feedback-verdict');
+  const answer = document.getElementById('trivia-feedback-answer');
+  const next = document.getElementById('trivia-feedback-next');
+  if (!panel || !verdict || !answer || !next) return;
+
+  const correctIndex = Number(feedback?.correct_index);
+  const correctText = state.question?.options?.[correctIndex] || '—';
+  const selectedIndex = feedback?.selected_index;
+  const selectedText = selectedIndex === null || selectedIndex === undefined
+    ? ''
+    : state.question?.options?.[selectedIndex] || '—';
+
+  if (feedback?.correct) {
+    verdict.textContent = '¡Correcto!';
+    verdict.className = 'font-label text-label-lg text-light-primary dark:text-dark-primary';
+    answer.textContent = `Respuesta correcta: ${correctText}`;
+  } else if (selectedIndex === null || selectedIndex === undefined) {
+    verdict.textContent = 'Sin respuesta';
+    verdict.className = 'font-label text-label-lg text-light-secondary dark:text-dark-secondary-accent';
+    answer.textContent = `La respuesta correcta era: ${correctText}`;
+  } else {
+    verdict.textContent = 'Incorrecto';
+    verdict.className = 'font-label text-label-lg text-light-secondary dark:text-dark-secondary-accent';
+    answer.textContent = `Tu respuesta: ${selectedText}. La respuesta correcta era: ${correctText}`;
+  }
+
+  next.textContent = done ? 'Ver resultado' : 'Siguiente';
+  next.disabled = false;
+  panel.hidden = false;
+}
+
+async function advanceAfterFeedback() {
+  if (!state.answerPending) return;
+  const nextButton = document.getElementById('trivia-feedback-next');
+  if (nextButton?.disabled) return;
+  if (nextButton) nextButton.disabled = true;
+  const panel = document.getElementById('trivia-feedback');
+  if (panel) panel.hidden = true;
+
+  const result = pendingTriviaResult;
+  if (result) {
+    pendingTriviaResult = null;
+    showResult(result);
+    return;
+  }
+
+  const { data, error } = await supabase.rpc('begin_trivia_question', {
+    p_attempt_id: state.attemptId,
+  });
+
+  if (error) {
+    console.error('No se pudo iniciar la siguiente pregunta:', error);
+    if (panel) panel.hidden = false;
+    if (nextButton) nextButton.disabled = false;
+    setStatus(document.getElementById('trivia-game-status'), 'No se pudo cargar la siguiente pregunta. Inténtalo de nuevo.', 'error');
+    return;
+  }
+
+  showQuestion(data.question, {
+    total: data.total,
+    index: data.index,
+    score: data.score,
+    seconds: data.seconds,
+    practice: data.practice,
+    topic: state.topic,
+  });
 }
 
 async function submitAnswer(selectedIndex, timedOut = false) {
@@ -411,14 +599,39 @@ async function submitAnswer(selectedIndex, timedOut = false) {
 
   setStatus(
     document.getElementById('trivia-game-status'),
-    timedOut ? 'Tiempo agotado. Pasando a la siguiente pregunta…' : 'Registrando respuesta…'
+    timedOut ? 'Tiempo agotado.' : 'Registrando respuesta…'
   );
 
-  const { data, error } = await supabase.rpc('submit_trivia_answer', {
+  let response = await supabase.rpc('submit_trivia_answer_feedback', {
     p_attempt_id: state.attemptId,
     p_question_id: state.question.id,
     p_selected_index: selectedIndex,
   });
+
+  if (response.error && isMissingRpc(response.error)) {
+    response = await supabase.rpc('submit_trivia_answer', {
+      p_attempt_id: state.attemptId,
+      p_question_id: state.question.id,
+      p_selected_index: selectedIndex,
+    });
+    if (!response.error) {
+      if (response.data.done) {
+        state.answerPending = false;
+        showResult(response.data);
+        return;
+      }
+      showQuestion(response.data.question, {
+        total: response.data.total,
+        index: response.data.index,
+        score: response.data.score,
+        seconds: response.data.seconds,
+        topic: state.topic,
+      });
+      return;
+    }
+  }
+
+  const { data, error } = response;
 
   if (error) {
     console.error('No se pudo registrar la respuesta:', error);
@@ -427,21 +640,35 @@ async function submitAnswer(selectedIndex, timedOut = false) {
       'No se pudo registrar la respuesta. Revisa tu conexión e inténtalo de nuevo.',
       'error'
     );
+    state.answerPending = false;
+    document.querySelectorAll('#trivia-options button').forEach((button) => {
+      button.disabled = false;
+    });
     return;
   }
 
-  if (data.done) {
-    showResult(data);
-    return;
+  const feedback = data.feedback || {
+    correct: false,
+    correct_index: null,
+    selected_index: selectedIndex,
+  };
+  state.score = Number(data.score ?? state.score);
+  if (feedback.correct) {
+    state.streak = Number(state.streak || 0) + 1;
+    state.bestStreak = Math.max(Number(state.bestStreak || 0), state.streak);
+  } else {
+    state.streak = 0;
   }
 
-  showQuestion(data.question, {
-    total: data.total,
-    index: data.index,
-    score: data.score,
-    seconds: data.seconds,
-    topic: state.topic,
-  });
+  const scoreEl = document.getElementById('trivia-game-score');
+  if (scoreEl) scoreEl.textContent = String(state.score);
+
+  pendingTriviaResult = data.done ? data : null;
+  showFeedback(feedback, Boolean(data.done));
+  setStatus(
+    document.getElementById('trivia-game-status'),
+    timedOut ? 'Tiempo agotado.' : 'Respuesta registrada.'
+  );
 }
 
 async function shareLastResult() {
@@ -470,17 +697,20 @@ async function shareLastResult() {
 
 function showResult(result) {
   lastResult = result;
+  const practice = Boolean(result.practice || state.practice);
   clearTimer();
   state.active = false;
   disableOptions();
   if (gamePanel()) gamePanel().hidden = true;
   if (resultPanel()) resultPanel().hidden = false;
 
+  const title = document.getElementById('trivia-result-title');
   const score = document.getElementById('trivia-result-score');
   const time = document.getElementById('trivia-result-time');
   const date = document.getElementById('trivia-result-date');
   const visibility = document.getElementById('trivia-result-visibility');
 
+  if (title) title.textContent = practice ? 'Práctica completada' : 'Resultado';
   if (score) score.textContent = `${result.score} / ${result.total}`;
   if (time) time.textContent = formatTime(result.total_time_ms);
   if (date) date.textContent = `Fecha del test: ${formatDate(result.completed_at)}`;
@@ -515,11 +745,22 @@ function showResult(result) {
       record.textContent = `Tu mejor marca personal en este tema: ${previous.score}/${previous.total}.`;
     }
   }
+
+  renderTriviaBadges(awardTriviaBadges({
+    score: result.score,
+    total: result.total,
+    practice,
+  }));
+
   if (visibility) {
-    const profile = getAuthState().profile;
-    visibility.textContent = profile?.ranking_visible
-      ? 'Tu nombre se mostrará en el ranking. Puedes ocultarlo con el ojo junto a tu nombre o en Mi cuenta.'
-      : 'Aparecerás como Anónimo. Puedes mostrar tu nombre con el ojo junto a tu nombre o en Mi cuenta.';
+    if (practice) {
+      visibility.textContent = 'Modo práctica: este intento no participa en el ranking.';
+    } else {
+      const profile = getAuthState().profile;
+      visibility.textContent = profile?.ranking_visible
+        ? 'Tu nombre se mostrará en el ranking. Puedes ocultarlo con el ojo junto a tu nombre o en Mi cuenta.'
+        : 'Aparecerás como Anónimo. Puedes mostrar tu nombre con el ojo junto a tu nombre o en Mi cuenta.';
+    }
   }
 
   if (resultPanel()) resultPanel().scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -751,6 +992,7 @@ async function startTrivia() {
 
   const topic = document.getElementById('trivia-topic')?.value;
   const count = getSelectedCount();
+  const mode = getSelectedMode();
   const status = document.getElementById('trivia-start-status');
 
   if (!topic) {
@@ -780,15 +1022,38 @@ async function startTrivia() {
     return;
   }
 
+  if (mode === 'practice') {
+    const { error: practiceError } = await supabase.rpc('mark_trivia_practice', {
+      p_attempt_id: data.attempt_id,
+    });
+    if (practiceError) {
+      console.error('No se pudo activar el modo práctica:', practiceError);
+      setStatus(
+        status,
+        isMissingRpc(practiceError)
+          ? 'El modo práctica estará disponible cuando se aplique la actualización. Por ahora puedes jugar con ranking.'
+          : 'No se pudo activar el modo práctica. Inténtalo de nuevo.',
+        'info'
+      );
+      if (startButton()) startButton().disabled = false;
+      return;
+    }
+  }
+
   setStatus(status, '');
   state.active = true;
   state.attemptId = data.attempt_id;
+  state.practice = mode === 'practice';
+  state.streak = 0;
+  state.bestStreak = 0;
+  pendingTriviaResult = null;
 
   showQuestion(data.question, {
     total: data.total,
     index: data.index,
     score: data.score,
     seconds: data.seconds,
+    practice: state.practice,
     topic: data.topic,
   });
 }
@@ -840,6 +1105,7 @@ function bindEvents() {
     renderRankingPage();
   });
   document.getElementById('trivia-share')?.addEventListener('click', shareLastResult);
+  document.getElementById('trivia-feedback-next')?.addEventListener('click', advanceAfterFeedback);
 
   window.addEventListener('keydown', (event) => {
     if (!state.active || state.answerPending) return;

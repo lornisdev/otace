@@ -119,6 +119,7 @@ function setStatus(element, message, state = 'info') {
 
 const ATTEMPT_STATUS_LABELS = {
   completed: 'Completado',
+  practice: 'Práctica',
   abandoned: 'Abandonado',
   in_progress: 'En curso',
 };
